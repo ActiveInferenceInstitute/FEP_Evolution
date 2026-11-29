@@ -1,0 +1,16 @@
+{
+  "seed": 4107,
+  "pools": 5,
+  "contacts_per_pool": 4,
+  "cycles": 64,
+  "time_samples": 120,
+  "waves": 2,
+  "replicates": 4,
+  "bump_concentration": 2.0,
+  "observation_sd": 0.25,
+  "gamma_shape": 2.0,
+  "gamma_rate": 2.0,
+  "screening_low_precision": 0.5,
+  "screening_high_precision": 8.0,
+  "screening_threshold": 0.5
+}

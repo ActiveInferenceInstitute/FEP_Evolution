@@ -1,0 +1,730 @@
+{
+  "schema_version": 1,
+  "scope": "curated-concept-concordance",
+  "sources": {
+    "active_inference_ontology": {
+      "repository": "ActiveInferenceInstitute/Active_Inference_Ontology",
+      "revision": "bf0a5cc0a6d2e9804b98ee6475b7327384843e8a",
+      "files": {
+        "ontology.source.json": "5ce48583956ebf20769464864332cf66519dc51303bbe973862577a3288a0f59",
+        "GNN/act_inf_ontology_terms.json": "a63f6ab25d8f3ba8fb7922913ad9a39e02949ba09329ff8113381bb35c57a2e0",
+        "GNN/declared-labels.json": "8872b232f8a5cf4f5b962790bdc9ce2dcf173f902035cc4419b45b064b5a3998"
+      }
+    },
+    "cognitive": {
+      "repository": "ActiveInferenceInstitute/cognitive",
+      "revision": "1898b520129a200786b2f190a33da49c05762d9a",
+      "files": {
+        "knowledge_base/cognitive/generative_model.md": "030a911b7a76bd6449faeee034959778dd7a39e3b91a8725b730b996775d4904",
+        "knowledge_base/free_energy_principle/cognitive/learning.md": "9f12cb54035d661a023d11c3f67cca7c891de0c901cf27747d3f6bfedee3175c",
+        "knowledge_base/free_energy_principle/mathematics/expected_free_energy.md": "e3cb723197c7c97cfe56f8eaca481b5fb6d8fe48f6789db2b1f82a78cfc38686",
+        "knowledge_base/free_energy_principle/mathematics/information_geometry.md": "e6c6c6dbf721e5126726c5a2ee7f0609bd35a79194e5ff484b1ff992878de3f9",
+        "knowledge_base/free_energy_principle/mathematics/markov_blankets.md": "388343652c9bf8e31d07fcd16e62cdee8983955485946d69330305bb30755fc8",
+        "knowledge_base/free_energy_principle/mathematics/variational_free_energy.md": "7e21c0f8b4686459c80e4716bf8f7fe3837080092ce45db678b8a08eda76c33d",
+        "knowledge_base/mathematics/bayesian_generative_models.md": "b809cafd7b682c7474b6e42844a509c0ba1b43acab72263212c0f3f45874aa4b",
+        "knowledge_base/mathematics/precision_parameter.md": "95fc228460c41dfabea5e57e32a811965f71791691ef4fa5f4402a43cdfd0df0",
+        "knowledge_base/mathematics/replicator_dynamics.md": "6cdf4e7da2baf456f155cc5f479390ee2b9c653d1b7fb10c900c0504a7510426",
+        "knowledge_base/ontology/biological_ontology.md": "59e51f027f0320f77fa4fd71990817fa5a157d49f8473dabdb073d68f6313af9",
+        "knowledge_base/mathematics/renormalization_group.md": "5076f02fef3e38dff8de2970c22dbadb4263415a9b38ab54ab7589295148423c",
+        "knowledge_base/biology/niche_construction.md": "be18c86aa3b140007b5ac688bb6c6248725403f0f645207609378b3ee5a27ef9",
+        "knowledge_base/biology/population_genetics.md": "92d837bfc3cead94ad5f2233e8e4334a709fc2acb61c9b46d28df9caa0803807",
+        "knowledge_base/biology/quantitative_genetics.md": "d6ebb6269ee3ab29190b0fa8fd5442b0a8aec53ab0e2f19c720e5ad2ec1afe41"
+      }
+    }
+  },
+  "mappings": [
+    {
+      "id": "generative_model",
+      "label": "Generative model",
+      "local_paths": [
+        "models/evolution_agent.md",
+        "src/synthesis/active_inference.py"
+      ],
+      "local_definition": "The GNN-authored categorical A, B, C and D tables define beliefs used by the controller.",
+      "ontology": {
+        "path": "ontology.source.json",
+        "term_id": "term-generative-model",
+        "label": "Generative Model",
+        "relation": "close",
+        "qualification": "definition_present"
+      },
+      "cognitive": {
+        "path": "knowledge_base/cognitive/generative_model.md",
+        "heading": "1. Probability Model",
+        "relation": "related"
+      },
+      "boundary": "Agent assumptions remain separate from the physical world and the reproductive map."
+    },
+    {
+      "id": "generative_process",
+      "label": "Generative process",
+      "local_paths": [
+        "src/synthesis/active_inference.py"
+      ],
+      "local_definition": "The supplied physical world kernels generate observations and state transitions.",
+      "ontology": {
+        "path": "ontology.source.json",
+        "term_id": "term-generative-process",
+        "label": "Generative Process",
+        "relation": "close",
+        "qualification": "definition_present"
+      },
+      "cognitive": {
+        "path": "knowledge_base/mathematics/bayesian_generative_models.md",
+        "heading": "Generative Process",
+        "relation": "related"
+      },
+      "boundary": "A correct dictionary link does not establish that the agent model matches the world."
+    },
+    {
+      "id": "hidden_state",
+      "label": "Hidden state",
+      "local_paths": [
+        "models/evolution_agent.md"
+      ],
+      "local_definition": "The unobserved environmental state indexes categorical beliefs and transition kernels.",
+      "ontology": {
+        "path": "ontology.source.json",
+        "term_id": "term-hidden-state",
+        "label": "Hidden State",
+        "relation": "close",
+        "qualification": "definition_present"
+      },
+      "cognitive": {
+        "path": "knowledge_base/cognitive/generative_model.md",
+        "heading": "1. State Space Model",
+        "relation": "related"
+      },
+      "boundary": "Population type frequency and an individual hidden-state belief are separate variables."
+    },
+    {
+      "id": "observation",
+      "label": "Observation",
+      "local_paths": [
+        "models/evolution_agent.md"
+      ],
+      "local_definition": "An observed cue is a categorical outcome supplied to conditioning.",
+      "ontology": {
+        "path": "ontology.source.json",
+        "term_id": "term-observation",
+        "label": "Observation",
+        "relation": "related",
+        "qualification": "definition_present"
+      },
+      "cognitive": {
+        "path": "knowledge_base/cognitive/generative_model.md",
+        "heading": "1. State Space Model",
+        "relation": "related"
+      },
+      "boundary": "The ontology describes observation partly as belief updating; this project distinguishes the datum from its update."
+    },
+    {
+      "id": "likelihood",
+      "label": "Likelihood",
+      "local_paths": [
+        "models/evolution_agent.md",
+        "src/synthesis/probability.py"
+      ],
+      "local_definition": "The A table supplies conditional outcome probabilities given hidden states.",
+      "ontology": {
+        "path": "ontology.source.json",
+        "term_id": "term-likelihood",
+        "label": "Likelihood",
+        "relation": "related",
+        "qualification": "definition_present"
+      },
+      "cognitive": {
+        "path": "knowledge_base/mathematics/bayesian_generative_models.md",
+        "heading": "Joint Distribution",
+        "relation": "related"
+      },
+      "boundary": "The canonical target now has a primary definition; matrix normalization is checked elsewhere."
+    },
+    {
+      "id": "transition",
+      "label": "Transition kernel",
+      "local_paths": [
+        "models/evolution_agent.md"
+      ],
+      "local_definition": "B indexes next state, previous state and action in that order.",
+      "ontology": {
+        "path": "ontology.source.json",
+        "term_id": "term-transition",
+        "label": "transition",
+        "relation": "related",
+        "qualification": "definition_present"
+      },
+      "cognitive": {
+        "path": "knowledge_base/cognitive/generative_model.md",
+        "heading": "1. State Space Model",
+        "relation": "related"
+      },
+      "boundary": "A transition label cannot certify array orientation or a transmission mechanism."
+    },
+    {
+      "id": "prior",
+      "label": "Prior belief",
+      "local_paths": [
+        "models/evolution_agent.md",
+        "src/synthesis/probability.py"
+      ],
+      "local_definition": "D supplies the initial hidden-state probability law before observing a cue.",
+      "ontology": {
+        "path": "ontology.source.json",
+        "term_id": "term-prior",
+        "label": "Prior",
+        "relation": "close",
+        "qualification": "definition_present"
+      },
+      "cognitive": {
+        "path": "knowledge_base/cognitive/generative_model.md",
+        "heading": "2. Prior Beliefs",
+        "relation": "related"
+      },
+      "boundary": "Inherited population frequencies are not automatically an organism prior."
+    },
+    {
+      "id": "posterior",
+      "label": "Posterior belief",
+      "local_paths": [
+        "src/synthesis/probability.py",
+        "src/synthesis/gnn_runtime.py"
+      ],
+      "local_definition": "Conditioning normalizes the product of prior mass and an observed-outcome likelihood.",
+      "ontology": {
+        "path": "ontology.source.json",
+        "term_id": "term-posterior",
+        "label": "Posterior",
+        "relation": "close",
+        "qualification": "definition_present"
+      },
+      "cognitive": {
+        "path": "knowledge_base/mathematics/bayesian_generative_models.md",
+        "heading": "Inference Methods",
+        "relation": "related"
+      },
+      "boundary": "Posterior normalization requires positive evidence; production inference uses the admitted GNN runner."
+    },
+    {
+      "id": "preference",
+      "label": "Outcome preference",
+      "local_paths": [
+        "models/evolution_agent.md",
+        "src/synthesis/active_inference.py"
+      ],
+      "local_definition": "Raw C utilities are softmax-normalized into preferred outcome probabilities.",
+      "ontology": {
+        "path": "ontology.source.json",
+        "term_id": "term-preference",
+        "label": "Preference",
+        "relation": "close",
+        "qualification": "definition_present"
+      },
+      "cognitive": {
+        "path": "knowledge_base/free_energy_principle/mathematics/expected_free_energy.md",
+        "heading": "Decomposition 1: Epistemic and Pragmatic Value",
+        "relation": "related"
+      },
+      "boundary": "Preferences need not equal offspring output, survival probabilities or observed fitness."
+    },
+    {
+      "id": "policy",
+      "label": "Policy",
+      "local_paths": [
+        "src/synthesis/planning.py"
+      ],
+      "local_definition": "A bounded contingent plan assigns actions to possible observation histories.",
+      "ontology": {
+        "path": "ontology.source.json",
+        "term_id": "term-policy",
+        "label": "Policy",
+        "relation": "related",
+        "qualification": "definition_present"
+      },
+      "cognitive": {
+        "path": "knowledge_base/free_energy_principle/mathematics/expected_free_energy.md",
+        "heading": "Sophisticated Inference",
+        "relation": "related"
+      },
+      "boundary": "A contingent observation-dependent plan is richer than the vocabulary definition as a sequence of actions."
+    },
+    {
+      "id": "policy_selection",
+      "label": "Policy selection",
+      "local_paths": [
+        "src/synthesis/active_inference.py",
+        "src/synthesis/planning.py"
+      ],
+      "local_definition": "A normalized exponential weighting converts declared action scores into action probabilities.",
+      "ontology": {
+        "path": "ontology.source.json",
+        "term_id": "term-policy-selection",
+        "label": "Policy selection",
+        "relation": "close",
+        "qualification": "definition_present"
+      },
+      "cognitive": {
+        "path": "knowledge_base/free_energy_principle/mathematics/expected_free_energy.md",
+        "heading": "Policy Selection",
+        "relation": "related"
+      },
+      "boundary": "This score rule is the implemented controller convention, not a general optimal-control theorem."
+    },
+    {
+      "id": "action",
+      "label": "Action",
+      "local_paths": [
+        "models/evolution_agent.md"
+      ],
+      "local_definition": "A discrete intervention indexes an action-conditioned transition law.",
+      "ontology": {
+        "path": "ontology.source.json",
+        "term_id": "term-action",
+        "label": "Action",
+        "relation": "close",
+        "qualification": "definition_present"
+      },
+      "cognitive": {
+        "path": "knowledge_base/cognitive/generative_model.md",
+        "heading": "2. Action",
+        "relation": "related"
+      },
+      "boundary": "Changing an agent action does not itself specify ecological inheritance or a population-level objective."
+    },
+    {
+      "id": "precision",
+      "label": "Policy precision",
+      "local_paths": [
+        "src/synthesis/active_inference.py",
+        "src/synthesis/synaptic_study.py"
+      ],
+      "local_definition": "Policy precision scales action-score differences before softmax; Gaussian sensory precision is a distinct inverse variance.",
+      "ontology": {
+        "path": "ontology.source.json",
+        "term_id": "term-precision",
+        "label": "Precision",
+        "relation": "related",
+        "qualification": "definition_present"
+      },
+      "cognitive": {
+        "path": "knowledge_base/mathematics/precision_parameter.md",
+        "heading": "Policy vs sensory/state precisions",
+        "relation": "related"
+      },
+      "boundary": "The ontology defines Precision; policy and sensory precisions are not interchangeable parameters."
+    },
+    {
+      "id": "learning",
+      "label": "Parameter learning",
+      "local_paths": [
+        "src/synthesis/learning.py"
+      ],
+      "local_definition": "Observed-state Dirichlet counts update categorical likelihood parameters.",
+      "ontology": {
+        "path": "ontology.source.json",
+        "term_id": "term-learning",
+        "label": "Learning",
+        "relation": "close",
+        "qualification": "definition_present"
+      },
+      "cognitive": {
+        "path": "knowledge_base/free_energy_principle/cognitive/learning.md",
+        "heading": "Dirichlet Learning",
+        "relation": "related"
+      },
+      "boundary": "Supervised conjugate updates and approximate latent fractional counts have different evidential status."
+    },
+    {
+      "id": "variational_free_energy",
+      "label": "Variational free energy",
+      "local_paths": [
+        "src/synthesis/probability.py"
+      ],
+      "local_definition": "The finite objective is expected log recognition mass minus expected joint log probability for a fixed observation.",
+      "ontology": {
+        "path": "ontology.source.json",
+        "term_id": "term-variational-free-energy",
+        "label": "Variational Free Energy",
+        "relation": "close",
+        "qualification": "definition_present"
+      },
+      "cognitive": {
+        "path": "knowledge_base/free_energy_principle/mathematics/variational_free_energy.md",
+        "heading": "Formal Definition",
+        "relation": "related"
+      },
+      "boundary": "This information-theoretic quantity is not a measured thermodynamic free energy or a reproductive rate."
+    },
+    {
+      "id": "expected_free_energy",
+      "label": "Expected free energy",
+      "local_paths": [
+        "src/synthesis/active_inference.py"
+      ],
+      "local_definition": "One-step action scores combine outcome risk with expected likelihood ambiguity.",
+      "ontology": {
+        "path": "ontology.source.json",
+        "term_id": "term-expected-free-energy",
+        "label": "Expected Free Energy",
+        "relation": "close",
+        "qualification": "definition_present"
+      },
+      "cognitive": {
+        "path": "knowledge_base/free_energy_principle/mathematics/expected_free_energy.md",
+        "heading": "Decomposition 2: Risk and Ambiguity",
+        "relation": "related"
+      },
+      "boundary": "Decompositions depend on the stipulated predictive law and preference normalization; no universal fitness identity follows."
+    },
+    {
+      "id": "ambiguity",
+      "label": "Likelihood ambiguity",
+      "local_paths": [
+        "src/synthesis/active_inference.py"
+      ],
+      "local_definition": "Ambiguity is the predictive-state-weighted entropy of the outcome likelihood columns.",
+      "ontology": {
+        "path": "ontology.source.json",
+        "term_id": "term-ambiguity",
+        "label": "Ambiguity",
+        "relation": "related",
+        "qualification": "definition_present"
+      },
+      "cognitive": {
+        "path": "knowledge_base/free_energy_principle/mathematics/expected_free_energy.md",
+        "heading": "Decomposition 2: Risk and Ambiguity",
+        "relation": "related"
+      },
+      "boundary": "The controlled vocabulary uses a broader ambiguity sense; the numerical definition is conditional entropy."
+    },
+    {
+      "id": "entropy",
+      "label": "Entropy",
+      "local_paths": [
+        "src/synthesis/probability.py"
+      ],
+      "local_definition": "Finite Shannon entropy is evaluated with natural logarithms and the zero-mass convention.",
+      "ontology": {
+        "path": "ontology.source.json",
+        "term_id": "term-entropy",
+        "label": "Entropy",
+        "relation": "related",
+        "qualification": "definition_present"
+      },
+      "cognitive": {
+        "path": "knowledge_base/free_energy_principle/mathematics/variational_free_energy.md",
+        "heading": "Information-Theoretic Interpretation",
+        "relation": "related"
+      },
+      "boundary": "The target now has a primary definition; nats, thermodynamic entropy and demographic variation remain distinct."
+    },
+    {
+      "id": "relative_entropy",
+      "label": "Relative entropy",
+      "local_paths": [
+        "src/synthesis/probability.py",
+        "formal/Evolution.lean"
+      ],
+      "local_definition": "Numerical KL compares two finite laws and diverges for positive mass outside reference support.",
+      "ontology": {
+        "path": "ontology.source.json",
+        "term_id": "term-relative-entropy",
+        "label": "relative entropy",
+        "relation": "close",
+        "qualification": "definition_present"
+      },
+      "cognitive": {
+        "path": "knowledge_base/free_energy_principle/mathematics/information_geometry.md",
+        "heading": "KL Divergence as Divergence Function",
+        "relation": "related"
+      },
+      "boundary": "The admitted Lean upstream totalizes real division; zero-support claims require separate hypotheses."
+    },
+    {
+      "id": "markov_blanket",
+      "label": "Markov blanket",
+      "local_paths": [
+        "docs/evolutionary_bridges.md"
+      ],
+      "local_definition": "A proposed biological boundary would require explicit conditional independence between internal and external variables.",
+      "ontology": {
+        "path": "ontology.source.json",
+        "term_id": "term-markov-blanket",
+        "label": "Markov Blanket",
+        "relation": "related",
+        "qualification": "definition_present"
+      },
+      "cognitive": {
+        "path": "knowledge_base/free_energy_principle/mathematics/markov_blankets.md",
+        "heading": "Conditional Independence Structure",
+        "relation": "related"
+      },
+      "boundary": "No organism, population or niche boundary is certified as a Markov blanket by this concordance or the finite controller."
+    },
+    {
+      "id": "evolution",
+      "label": "Evolution",
+      "local_paths": [
+        "src/synthesis/selection.py",
+        "src/synthesis/finite_population.py"
+      ],
+      "local_definition": "The project models specified type-frequency changes under selection, mutation and finite sampling.",
+      "ontology": {
+        "path": "ontology.source.json",
+        "term_id": "term-evolution",
+        "label": "Evolution",
+        "relation": "related",
+        "qualification": "definition_present"
+      },
+      "cognitive": {
+        "path": "knowledge_base/mathematics/replicator_dynamics.md",
+        "heading": "Relation to Active Inference",
+        "relation": "related"
+      },
+      "boundary": "A canonical Evolution entry and an algebraic analogy do not establish universal free-energy minimization."
+    },
+    {
+      "id": "fitness",
+      "label": "Reproductive weight",
+      "local_paths": [
+        "src/synthesis/active_inference.py",
+        "src/synthesis/biological_settings.py"
+      ],
+      "local_definition": "Declared episode consequences supply type-specific reproductive multipliers for the chosen population update.",
+      "ontology": {
+        "path": "ontology.source.json",
+        "term_id": "term-fitness",
+        "label": "fitness",
+        "relation": "related",
+        "qualification": "definition_present"
+      },
+      "cognitive": {
+        "path": "knowledge_base/ontology/biological_ontology.md",
+        "heading": "Population and Ecosystem Biology",
+        "relation": "related"
+      },
+      "boundary": "The target now has a primary definition; arithmetic offspring and geometric temporal growth are different summaries, and neither is automatically model evidence."
+    },
+    {
+      "id": "selection",
+      "label": "Selection",
+      "local_paths": [
+        "src/synthesis/selection.py",
+        "formal/Evolution.lean"
+      ],
+      "local_definition": "Selection reweights parental type masses by nonnegative reproductive weights with positive mean.",
+      "ontology": {
+        "path": "ontology.source.json",
+        "term_id": "term-selection",
+        "label": "selection",
+        "relation": "related",
+        "qualification": "definition_present"
+      },
+      "cognitive": {
+        "path": "knowledge_base/mathematics/replicator_dynamics.md",
+        "heading": "Interpretations",
+        "relation": "related"
+      },
+      "boundary": "Likelihood reweighting equals Bayes only under the explicit correspondence; mutation, drift and frequency dependence change the process."
+    },
+    {
+      "id": "bayesian_inference",
+      "label": "Bayesian conditioning",
+      "local_paths": [
+        "src/synthesis/probability.py",
+        "formal/Evolution.lean"
+      ],
+      "local_definition": "Conditioning updates a prior through a declared observation kernel with positive predictive evidence.",
+      "ontology": {
+        "path": "ontology.source.json",
+        "term_id": "term-bayesian-inference",
+        "label": "Bayesian Inference",
+        "relation": "close",
+        "qualification": "definition_present"
+      },
+      "cognitive": {
+        "path": "knowledge_base/mathematics/bayesian_generative_models.md",
+        "heading": "Inference Methods",
+        "relation": "related"
+      },
+      "boundary": "The shared normalized-product form is not evidence that a biological population represents organism beliefs."
+    },
+    {
+      "id": "information_geometry",
+      "label": "Information geometry",
+      "local_paths": [
+        "formal/Evolution.lean"
+      ],
+      "local_definition": "An imported upstream signature relates replicator dynamics and a natural gradient under its declared geometry.",
+      "ontology": {
+        "path": "ontology.source.json",
+        "term_id": "term-information-geometry",
+        "label": "Information Geometry",
+        "relation": "related",
+        "qualification": "definition_present"
+      },
+      "cognitive": {
+        "path": "knowledge_base/free_energy_principle/mathematics/information_geometry.md",
+        "heading": "Natural Gradient Descent",
+        "relation": "related"
+      },
+      "boundary": "An imported reference signature does not prove a new downstream evolutionary equivalence or biological implementation."
+    },
+    {
+      "id": "coarse_graining",
+      "label": "Coarse-graining",
+      "local_paths": [
+        "src/synthesis/renormalization.py",
+        "src/synthesis/rg_memory.py"
+      ],
+      "local_definition": "A specified projection aggregates fine states and supports tests for exact generator closure and residual memory.",
+      "ontology": {
+        "path": "ontology.source.json",
+        "term_id": "term-coarse-graining",
+        "label": "Coarse graining",
+        "relation": "related",
+        "qualification": "definition_present"
+      },
+      "cognitive": {
+        "path": "knowledge_base/mathematics/renormalization_group.md",
+        "heading": "Renormalization Groups: Overview and Principles",
+        "relation": "related"
+      },
+      "boundary": "A finite projection can discard predictive information. Renormalization additionally requires an explicit scale transformation and a declared flow or iteration."
+    },
+    {
+      "id": "niche_construction",
+      "label": "Niche construction",
+      "local_paths": [
+        "models/ecosystem_agent.md",
+        "src/synthesis/ecosystem_transition.py"
+      ],
+      "local_definition": "Joint actions modify a persistent shared resource that changes subsequent cues and reproductive outcomes.",
+      "ontology": {
+        "path": "ontology.source.json",
+        "term_id": "term-niche-construction",
+        "label": "Niche construction",
+        "relation": "related",
+        "qualification": "definition_present"
+      },
+      "cognitive": {
+        "path": "knowledge_base/biology/niche_construction.md",
+        "heading": "The Niche Construction Perspective",
+        "relation": "related"
+      },
+      "boundary": "The reciprocal pathway is stipulated in a synthetic world. It provides no evidence for genomic encoding of a generative model or a common free-energy objective across organisms."
+    },
+    {
+      "id": "finite_population_census",
+      "label": "Finite population census",
+      "local_paths": [
+        "src/synthesis/finite_population.py",
+        "src/synthesis/ecosystem_transition.py"
+      ],
+      "local_definition": "A law on counts or frequencies of inherited types at one reproductive census.",
+      "ontology": {
+        "path": "ontology.source.json",
+        "term_id": "term-population",
+        "label": "population",
+        "relation": "related",
+        "qualification": "definition_present"
+      },
+      "cognitive": {
+        "path": "knowledge_base/biology/population_genetics.md",
+        "heading": "3. Genetic Drift",
+        "relation": "related"
+      },
+      "boundary": "The upstream example uses 2N diploid gene copies. Our N counts haploid offspring slots. Neither population law is an agent belief."
+    },
+    {
+      "id": "shared_history_variance",
+      "label": "Shared-history census variance",
+      "local_paths": [
+        "src/synthesis/ecosystem_transition.py",
+        "models/ecosystem_agent.md"
+      ],
+      "local_definition": "Variance of the selected parent probability contributes marginal covariance to conditionally independent offspring draws.",
+      "ontology": {
+        "path": "ontology.source.json",
+        "term_id": "term-variance",
+        "label": "Variance",
+        "relation": "related",
+        "qualification": "definition_present"
+      },
+      "cognitive": {
+        "path": "knowledge_base/biology/population_genetics.md",
+        "heading": "3. Genetic Drift",
+        "relation": "related"
+      },
+      "boundary": "A binomial at the mean parent probability omits shared-history covariance. Variance here is measured on census fractions, with no identification as sensory precision."
+    },
+    {
+      "id": "phenotypic_switching",
+      "label": "Inherited and expressed phenotype",
+      "local_paths": [
+        "models/phenotypic_switching.md",
+        "src/synthesis/switching_growth.py"
+      ],
+      "local_definition": "An inherited type can be carried into a lifetime, modified by a cue-conditioned action, and transmitted by an explicit offspring law.",
+      "ontology": {
+        "path": "ontology.source.json",
+        "term_id": "term-phenotype",
+        "label": "phenotype",
+        "relation": "related",
+        "qualification": "definition_present"
+      },
+      "cognitive": {
+        "path": "knowledge_base/biology/quantitative_genetics.md",
+        "heading": "Prediction of response to selection",
+        "relation": "related"
+      },
+      "boundary": "Action-dependent switching and breeding-value response are different constructions. Inheritance of the expressed type is supplied by the finite study."
+    },
+    {
+      "id": "additive_trait_covariance",
+      "label": "Additive covariance and trait response",
+      "local_paths": [
+        "src/synthesis/selection.py",
+        "src/synthesis/biological_settings.py",
+        "formal/Evolution.lean"
+      ],
+      "local_definition": "Additive genetic covariance maps a specified selection gradient to a predicted multivariate response under the quantitative-genetic model.",
+      "ontology": {
+        "path": "ontology.source.json",
+        "term_id": "term-genetic",
+        "label": "genetic",
+        "relation": "related",
+        "qualification": "definition_present"
+      },
+      "cognitive": {
+        "path": "knowledge_base/biology/quantitative_genetics.md",
+        "heading": "Variance components and heritability",
+        "relation": "related"
+      },
+      "boundary": "Phenotypic covariance determines the regression normal equation. Selection association alone supplies neither additive inheritance nor identification of a causal trait effect."
+    },
+    {
+      "id": "conditional_offspring_law",
+      "label": "Conditional offspring law",
+      "local_paths": [
+        "src/synthesis/ecosystem_transition.py",
+        "src/synthesis/evolutionary_information.py",
+        "formal/Evolution.lean"
+      ],
+      "local_definition": "A normalized conditional law specifies descendant type, given the stated ancestor or shared reproductive history.",
+      "ontology": {
+        "path": "ontology.source.json",
+        "term_id": "term-conditional-probability",
+        "label": "Conditional Probability",
+        "relation": "related",
+        "qualification": "definition_present"
+      },
+      "cognitive": {
+        "path": "knowledge_base/mathematics/bayesian_generative_models.md",
+        "heading": "Joint Distribution",
+        "relation": "related"
+      },
+      "boundary": "Conditioning in a reproductive law does not make its input an agent observation or its probability a GNN posterior."
+    }
+  ]
+}

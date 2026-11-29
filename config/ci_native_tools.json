@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "platform": "linux-x86_64",
+  "archives": [
+    {
+      "name": "pandoc",
+      "version": "3.14",
+      "url": "https://github.com/jgm/pandoc/releases/download/3.14/pandoc-3.14-linux-amd64.tar.gz",
+      "sha256": "c5f4720cdefb3f7bdc5d07202ef579feef0d1370773c873804dd8fdaa8c4f1b8",
+      "bin_directory": "pandoc-3.14/bin",
+      "max_download_bytes": 60000000,
+      "max_unpacked_bytes": 200000000,
+      "authority": "https://github.com/jgm/pandoc/releases/tag/3.14"
+    },
+    {
+      "name": "pandoc-crossref",
+      "version": "0.3.26",
+      "url": "https://github.com/lierdakil/pandoc-crossref/releases/download/v0.3.26b/pandoc-crossref-Linux-X64.tar.xz",
+      "sha256": "4ba5c4b2e265a72f6f7eff490d7e4f17dbffd0e24be8fad45121b060f91aa8c9",
+      "bin_directory": ".",
+      "max_download_bytes": 20000000,
+      "max_unpacked_bytes": 80000000,
+      "authority": "https://github.com/lierdakil/pandoc-crossref/releases/tag/v0.3.26b"
+    },
+    {
+      "name": "texlive",
+      "version": "2026",
+      "bundle": "TinyTeX v2026.11",
+      "url": "https://github.com/rstudio/tinytex-releases/releases/download/v2026.11/TinyTeX-linux-x86_64-v2026.11.tar.xz",
+      "sha256": "50e68059058db770a28bcca44d5a323cb57fc10d470017c858404aafeaac9dd7",
+      "bin_directory": ".TinyTeX/bin/x86_64-linux",
+      "max_download_bytes": 200000000,
+      "max_unpacked_bytes": 1500000000,
+      "authority": "https://github.com/rstudio/tinytex-releases/releases/tag/v2026.11"
+    }
+  ],
+  "required_tex_files": [
+    "article.cls",
+    "xcolor.sty",
+    "geometry.sty",
+    "amsmath.sty",
+    "amssymb.sty",
+    "iftex.sty",
+    "textcomp.sty",
+    "unicode-math.sty",
+    "lmodern.sty",
+    "upquote.sty",
+    "microtype.sty",
+    "parskip.sty",
+    "color.sty",
+    "fancyvrb.sty",
+    "longtable.sty",
+    "booktabs.sty",
+    "array.sty",
+    "caption.sty",
+    "calc.sty",
+    "etoolbox.sty",
+    "graphicx.sty",
+    "babel.sty",
+    "natbib.sty",
+    "subcaption.sty",
+    "float.sty",
+    "bookmark.sty",
+    "xurl.sty",
+    "seqsplit.sty",
+    "newunicodechar.sty",
+    "needspace.sty",
+    "listings.sty",
+    "fvextra.sty",
+    "latinmodern-math.otf",
+    "lineno.sty",
+    "url.sty",
+    "keyval.sty",
+    "fontenc.sty",
+    "inputenc.sty"
+  ],
+  "supplements": [
+    {
+      "name": "fvextra",
+      "version": "1.14.0",
+      "revision": 78296,
+      "url": "https://ftp.snt.utwente.nl/pub/software/tex/systems/texlive/tlnet/archive/fvextra.r78296.tar.xz",
+      "sha256": "d466fcc7ac073a7d3831523b0d8a954c9d220072572900143d9a75611af3525b",
+      "sha512": "71b919cc6ec2d22e2093296fea01f14e412ba6ca3212af508034a1a5d4a592217124c14636e7d8794f3919935bae5f1239a8761ca57904bed6f30e3667b99dff",
+      "max_download_bytes": 1000000,
+      "max_unpacked_bytes": 5000000,
+      "tlpdb_record": "name fvextra\ncategory Package\nrevision 78296\nshortdesc Extensions and patches for fancyvrb\nrelocated 1\nlongdesc This package provides several extensions to fancyvrb, including\nlongdesc automatic line breaking and improved math mode. It also patches\nlongdesc some fancyvrb internals. Parts of fvextra were originally\nlongdesc developed as part of pythontex and minted.\ndepend fancyvrb\ndepend lineno\ndepend upquote\ncontainersize 16936\ncontainerchecksum 71b919cc6ec2d22e2093296fea01f14e412ba6ca3212af508034a1a5d4a592217124c14636e7d8794f3919935bae5f1239a8761ca57904bed6f30e3667b99dff\ndoccontainersize 908360\ndoccontainerchecksum e3495d3b0a3130e687e7b021609516e277fd21eaa69bf229a75d8cf3c3eb21e8a57a719c0734d86157584a46b06e446eafa059e5f886d5cbfaa7ef41a6be8283\ndocfiles size=233\n RELOC/doc/latex/fvextra/CHANGELOG.md\n RELOC/doc/latex/fvextra/README details=\"Readme\"\n RELOC/doc/latex/fvextra/fvextra.pdf details=\"Package documentation\"\nsrccontainersize 66128\nsrccontainerchecksum a50783b20991a31aa332d190082e0f88c7a436c6314e723577dab347cd75b5324a3a07c157f437d7de35107be0b9ceb0681ae53b2426b2a54eae98879bcbcf04\nsrcfiles size=92\n RELOC/source/latex/fvextra/fvextra.dtx\n RELOC/source/latex/fvextra/fvextra.ins\nrunfiles size=32\n RELOC/tex/latex/fvextra/fvextra.sty\ncatalogue-contact-home https://github.com/gpoore/fvextra\ncatalogue-ctan /macros/latex/contrib/fvextra\ncatalogue-license lppl1.3\ncatalogue-topics verbatim tagged-pdf-incompatible\ncatalogue-version 1.14.0",
+      "tex_files": [
+        {
+          "member": "tex/latex/fvextra/fvextra.sty",
+          "sha256": "e91f5114fb99355111835093f4f736fa1d4887fafd09910a65db0dd1ac347fab"
+        }
+      ]
+    },
+    {
+      "name": "newunicodechar",
+      "version": "1.2",
+      "revision": 77682,
+      "url": "https://ftp.snt.utwente.nl/pub/software/tex/systems/texlive/tlnet/archive/newunicodechar.r77682.tar.xz",
+      "sha256": "cfa21600693b3b92150e9d7131691971752b2c65443ed0417db1e1ad92a42261",
+      "sha512": "ff100306cbb53c21ca6e8cd4e90aeac224079474de59732f52e88d93a70facdca219ade483c75d25ec303d28bd19bdd375facdb5d596ce94f255a795bd038563",
+      "max_download_bytes": 1000000,
+      "max_unpacked_bytes": 5000000,
+      "tlpdb_record": "name newunicodechar\ncategory Package\nrevision 77682\nshortdesc Definitions of the meaning of Unicode characters\nrelocated 1\nlongdesc The package provides a friendly interface for defining the\nlongdesc meaning of Unicode characters. The document should be processed\nlongdesc by (pdf)LaTeX with the unicode option of inputenc or inputenx,\nlongdesc or by XeLaTeX/LuaLaTeX. The command provided is\nlongdesc \\newunicodechar{<char>}{<code>} where <char> is a\nlongdesc directly-typed Unicode character, and <code> is its\nlongdesc replacement.\ncontainersize 2112\ncontainerchecksum ff100306cbb53c21ca6e8cd4e90aeac224079474de59732f52e88d93a70facdca219ade483c75d25ec303d28bd19bdd375facdb5d596ce94f255a795bd038563\ndoccontainersize 389624\ndoccontainerchecksum 23e86dee781107a5c240103bb2f8b81dae89e3f941b8f2988967db5bcf47170113b64d23df6ed787f5c7583a9bd522949f4da6c5c9211592b57383781407cad9\ndocfiles size=96\n RELOC/doc/latex/newunicodechar/README details=\"Readme\"\n RELOC/doc/latex/newunicodechar/newunicodechar.pdf details=\"Package documentation\"\nsrccontainersize 6964\nsrccontainerchecksum 37cd5fe3fe549655d7272cdf56612553fc860969bced8a22e334fc83b7b49ef9a3eb0a0aa7a998e3f810f492dbde8e5919054bbfbf75f1998ebd0c8f038ea931\nsrcfiles size=6\n RELOC/source/latex/newunicodechar/newunicodechar.dtx\n RELOC/source/latex/newunicodechar/newunicodechar.ins\nrunfiles size=2\n RELOC/tex/latex/newunicodechar/newunicodechar.sty\ncatalogue-ctan /macros/latex/contrib/newunicodechar\ncatalogue-license lppl1.3c\ncatalogue-topics inputenc unicode tagged-pdf-partially\ncatalogue-version 1.2",
+      "tex_files": [
+        {
+          "member": "tex/latex/newunicodechar/newunicodechar.sty",
+          "sha256": "ba2b7810e73cc8a670f4e89b6f952d025152228496ead8dc2a92bfd77e05aae4"
+        }
+      ]
+    },
+    {
+      "name": "xurl",
+      "version": "0.10",
+      "revision": 77682,
+      "url": "https://ftp.snt.utwente.nl/pub/software/tex/systems/texlive/tlnet/archive/xurl.r77682.tar.xz",
+      "sha256": "b08e894cb7063f06a980e61506064ecbfa1b373b7fdc49b4c82bd80c15aaed23",
+      "sha512": "b2e3dc0671924515fe44fc3f5e370e7c6df0485e00578dfe997ed12d916a4541578b015e9dfb5b60d4f2ba17c4216d5a956ba0c9c7edb8bba71969a353c630e0",
+      "max_download_bytes": 1000000,
+      "max_unpacked_bytes": 5000000,
+      "tlpdb_record": "name xurl\ncategory Package\nrevision 77682\nshortdesc Allow URL breaks at any alphanumerical character\nrelocated 1\nlongdesc This package loads url by default and defines possible URL\nlongdesc breaks for all alphanumerical characters, as well as = / . : *\nlongdesc - ~ ' \" All arguments which are valid for url can be used and\nlongdesc will be passed on to this package. For more information read\nlongdesc the documentation of url itself.\ncontainersize 1612\ncontainerchecksum b2e3dc0671924515fe44fc3f5e370e7c6df0485e00578dfe997ed12d916a4541578b015e9dfb5b60d4f2ba17c4216d5a956ba0c9c7edb8bba71969a353c630e0\ndoccontainersize 49156\ndoccontainerchecksum 57b34f0f79efee8dc3d09e9646151d3451c899742e232534ca29302774b00582828649cb7c97d6d64cebcdb577ef85d59cc9dd9d7037ea58e8152384c0fb1d0f\ndocfiles size=16\n RELOC/doc/latex/xurl/Changes\n RELOC/doc/latex/xurl/README.md details=\"Readme\"\n RELOC/doc/latex/xurl/xurl.pdf details=\"Package documentation\"\n RELOC/doc/latex/xurl/xurl.tex\nrunfiles size=2\n RELOC/tex/latex/xurl/xurl.sty\ncatalogue-ctan /macros/latex/contrib/xurl\ncatalogue-license lppl1.3\ncatalogue-topics verbatim tagged-pdf\ncatalogue-version 0.10",
+      "tex_files": [
+        {
+          "member": "tex/latex/xurl/xurl.sty",
+          "sha256": "5cf09de8dd52b5e77a12145d4987ab4df75a304174d224aa9562eed3dd141ef3"
+        }
+      ]
+    }
+  ],
+  "texlive_metadata_url": "https://ftp.snt.utwente.nl/pub/software/tex/systems/texlive/tlnet/tlpkg/texlive.tlpdb.xz",
+  "texlive_metadata_sha256": "3699c5a87192fe5481e66eff84b5fc58e547946c000d5e7511df4ddfa4173d49"
+}

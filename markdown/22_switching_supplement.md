@@ -1,0 +1,25 @@
+# Native switching and growth controls
+
+## Complete source-owned design
+
+\autoref{tbl:switching-configuration} lists the complete design of the switching study.
+
+{{switching.configuration}}
+
+: Source-owned design of the switching study: seed, horizon, replication, and the grids of environmental persistence, world cue reliability, switch cost, policy precision and blind switch rate, with the offspring factors. {#tbl:switching-configuration}
+
+The authored GNN likelihood and prior remain unchanged across the world-reliability regimes. The hidden state is mismatch relative to the inherited phenotype; its retain/switch dynamics are distinct from the external environmental transition. Policy-table reuse is recorded separately from the independent all-model audit. The expected phenotype abundances start equally weighted. Per-generation numerical normalization is accompanied by retained log mass, so it does not replace the reproductive process with a fixed-size census.
+
+## Regime-specific finite-horizon contrasts
+
+{{switching.table}}
+
+: Native-minus-cue-blind finite-horizon log-growth contrasts for the declared persistence, cue reliability, and switching-cost grid. Columns give environmental persistence, world cue reliability, switching cost, the winning native precision, and the winning blind switch rate. The exact contrast is an enumerated expectation, shown as zero when its magnitude is below display tolerance. The estimate and its Monte Carlo standard error describe the separate paired simulation estimator. The access contrast lets the cue-conditioned class also use any tested cue-blind policy. {#tbl:switching-regime-contrasts}
+
+Each row compares the best native precision in the declared grid with the best cue-blind switching rate in its declared grid. Selection of those candidates uses exact expected finite-horizon log abundance. The paired Monte Carlo standard error then uses their differences on the same independent environmental histories; the individual organisms inside an expected abundance vector are not replicates. Cross-regime rows share underlying uniforms and are not independent empirical environments. The native precision grid and the constant blind-switch grid are different policy classes, so the restricted contrast can be negative. A decision-theoretic value of information access instead gives the informed class the option to ignore the cue. With free access and identical actions, payoffs, and horizon, that class contains every blind policy and its optimum weakly dominates the blind optimum. The access contrast reports this comparison on the tested grids. The blind rate is a scalar, so its grid error can be measured. Refining the constant switch rate over {{switching.blind_refinement_points}} equally spaced values raises the best cue-blind growth by at most {{switching.max_blind_grid_shortfall}} in any regime. Against that refined blind optimum the native contrast ranges from {{switching.worst_native_minus_blind_refined}} to {{switching.best_native_minus_blind_refined}}. The native side is measured the same way. Policies at any nonnegative precision follow from the retained controller scores by the same softmax, and this local construction reproduces the retained native policies at every configured precision to within {{switching.native_policy_reconstruction_error}}. Evaluating exact finite-horizon growth over {{switching.native_refinement_points}} equally spaced precisions from zero to {{switching.native_precision_ceiling}} raises the best native growth by at most {{switching.max_native_grid_shortfall}} in any regime; larger precisions are outside the declared range and are not searched. With each side refined, the native contrast ranges from {{switching.worst_native_minus_blind_both_refined}} to {{switching.best_native_minus_blind_both_refined}}.
+
+## Interpretation and further applications
+
+Classical growth and diversification motivate the construction [@cohen1966] [@levins1962], while experimental switching studies identify biological mechanisms and measurements that a fitted application would need [@acar2008] [@beaumont2009]. The present inherited carrier is binary phenotype, with a reset internal mismatch prior and external world-dependent offspring factors. It has no evolving neural parameters, finite-population extinction, density feedback, or empirically estimated switching rate.
+
+A measured application would require time-resolved environmental exposure, cue or sensory measurements, phenotype switching, and a reproductive endpoint matched to the population census. Environmental schedules and sensing costs could then discriminate cue use from diversification without current information. Extensions could calibrate likelihoods, alter priors, or add learned or inherited memory as explicit model changes, then test their predictive effects. The current exact history evaluator benchmarks the specified process; it does not supply a decision oracle or establish that biological populations optimize its finite-horizon objective.

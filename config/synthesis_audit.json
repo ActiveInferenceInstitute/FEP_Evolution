@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "model": "models/evolution_environment.md",
+  "precision": 4.0,
+  "reproduction": [[0.8, 0.9], [1.2, 1.1], [1.7, 1.5]],
+  "action_cost": [0.02, 0.12],
+  "scope": "Synthetic one-lifetime resource-context controller; no empirical fit or population-coupled ecological inheritance."
+}

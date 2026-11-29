@@ -1,0 +1,5 @@
+# Auto detect text files and perform LF normalization
+* text=auto
+
+# git archive replaces the placeholder with the commit timestamp.
+config/commit_timestamp.txt export-subst

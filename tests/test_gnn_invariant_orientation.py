@@ -1,0 +1,77 @@
+"""A symmetric tensor has no alternate orientation; other ambiguities still fail."""
+
+import os
+from pathlib import Path
+
+import numpy as np
+import pytest
+from pydantic import JsonValue
+
+from synthesis.gnn_orientation import invariant_canonical_transition
+from synthesis.probability import FloatArray
+from synthesis.source_admission import UpstreamError
+from synthesis.upstream import load_gnn_model
+
+MODEL = Path(__file__).resolve().parents[1] / "models/phenotypic_switching.md"
+
+
+def test_fully_invariant_authored_xor_tensor_executes_without_guessing_axes() -> None:
+    model = load_gnn_model(MODEL, Path(os.environ["GNN_ROOT"]))
+    assert invariant_canonical_transition(
+        model.B, ["next_state", "previous_state", "action"], True, (2, 2, 2)
+    )
+    np.testing.assert_array_equal(model.B[:, :, 0], np.eye(2))
+    np.testing.assert_array_equal(model.B[:, :, 1], np.fliplr(np.eye(2)))
+
+
+@pytest.mark.parametrize("declaration", ["", "# B[previous_state,next_state,action]"])
+def test_missing_or_contradictory_authored_axis_declaration_is_rejected(
+    tmp_path: Path, declaration: str
+) -> None:
+    path = tmp_path / "undeclared.md"
+    _ = path.write_text(
+        MODEL.read_text().replace("# B[next_state,previous_state,action]", declaration)
+    )
+    with pytest.raises(UpstreamError, match="orientation"):
+        _ = load_gnn_model(path, Path(os.environ["GNN_ROOT"]))
+
+
+def test_noninvariant_doubly_stochastic_tensor_does_not_receive_the_exception(
+    tmp_path: Path,
+) -> None:
+    content = (
+        MODEL.read_text()
+        .replace("[2,1,", "[3,1,")
+        .replace("[2,2,2,", "[3,3,3,")
+        .replace("[2,2,", "[3,3,")
+        .replace("[2,type=", "[3,type=")
+    )
+    content = content.replace(
+        "A = [[0.9, 0.1], [0.1, 0.9]]",
+        "A = [[0.8, 0.1, 0.1], [0.1, 0.8, 0.1], [0.1, 0.1, 0.8]]",
+    )
+    content = content.replace(
+        "B = [[[1.0, 0.0], [0.0, 1.0]], [[0.0, 1.0], [1.0, 0.0]]]",
+        "B = [[[1,0,0],[0,0,1],[0,1,0]], [[0,1,0],[1,0,0],[0,0,1]], [[0,0,1],[0,1,0],[1,0,0]]]",
+    )
+    content = content.replace("C = [1.0, 0.0]", "C = [1.0, 0.0, 0.0]").replace(
+        "D = [0.5, 0.5]",
+        "D = [0.3333333333333333, 0.3333333333333333, 0.3333333333333333]",
+    )
+    content = (
+        content.replace("num_hidden_states: 2", "num_hidden_states: 3")
+        .replace("num_obs: 2", "num_obs: 3")
+        .replace("num_actions: 2", "num_actions: 3")
+    )
+    path = tmp_path / "ambiguous.md"
+    _ = path.write_text(content)
+    with pytest.raises(UpstreamError, match="orientation"):
+        _ = load_gnn_model(path, Path(os.environ["GNN_ROOT"]))
+
+
+def test_shape_and_exact_equality_are_required_without_tolerance() -> None:
+    matrix: FloatArray = np.stack((np.eye(2), np.fliplr(np.eye(2))), axis=2)
+    canonical: JsonValue = ["next_state", "previous_state", "action"]
+    assert not invariant_canonical_transition(matrix, canonical, True, (3, 3, 2))
+    matrix[0, 0, 1] += 1e-15
+    assert not invariant_canonical_transition(matrix, canonical, True, (2, 2, 2))

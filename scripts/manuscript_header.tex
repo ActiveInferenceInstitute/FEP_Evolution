@@ -1,0 +1,112 @@
+\usepackage{needspace}
+\usepackage{graphicx}
+\providecommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{https://doi.org/#1}}}
+\AtBeginDocument{\setlength{\bibhang}{1.27cm}}
+\renewcommand{\maketitle}{}
+\setcounter{tocdepth}{3}
+\setlength{\footskip}{6mm}
+\setkeys{Gin}{width=\linewidth,height=0.78\textheight,keepaspectratio}
+\widowpenalty=10000
+\clubpenalty=10000
+\AddToHook{cmd/section/before}{\Needspace{8\baselineskip}}
+\AddToHook{cmd/subsection/before}{\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsubsection/before}{\Needspace{6\baselineskip}}
+
+% The native template uses Unicode math; preserve bold italic vector symbols.
+\ifdefined\symbfit\let\boldsymbol\symbfit\fi
+
+% Every hyperref color class is the cover's red: URLs, citations, internal
+% cross-references, footnote marks and the contents entries alike.
+\AtBeginDocument{%
+  \hypersetup{colorlinks=true,allcolors=red,linkcolor=red,citecolor=red,%
+    urlcolor=red,filecolor=red,menucolor=red,runcolor=red,anchorcolor=red}%
+}
+
+% The authored body places contents after the three graphical pages.
+% Retain the class implementation and defer the template automatic call.
+\makeatletter
+\newcommand{\fepPartContentsLine}[2]{%
+  \Needspace{2.35\baselineskip}%
+  \addvspace{0.47\baselineskip}%
+  \begingroup
+    \bfseries
+    \@dottedtocline{1}{0em}{1.9em}{#1}{#2}%
+  \endgroup
+  \nobreak
+}
+\newcommand{\fepDomainContentsLine}[2]{%
+  \Needspace{1.92\baselineskip}%
+  \addvspace{0.13\baselineskip}%
+  \begingroup
+    \bfseries
+    \@dottedtocline{2}{0.95em}{3em}{#1}{#2}%
+  \endgroup
+  \nobreak
+}
+\newcommand{\fepDetailContentsLine}[2]{%
+  \begingroup
+    \small
+    \@dottedtocline{3}{2.15em}{4.15em}{#1}{#2}%
+  \endgroup
+}
+\let\fepClassTableOfContents\tableofcontents
+\newcommand{\fepTableOfContents}{%
+  \begingroup
+    \c@tocdepth=3\relax
+    \def\@dotsep{3.5}%
+    \def\@pnumwidth{2.6em}%
+    \def\@tocrmarg{3em}%
+    \let\l@section\fepPartContentsLine
+    \let\l@subsection\fepDomainContentsLine
+    \let\l@subsubsection\fepDetailContentsLine
+    \fepClassTableOfContents
+  \endgroup
+}
+\renewcommand{\tableofcontents}{}
+
+% This marker runs only while the native contents file is read.
+\DeclareRobustCommand{\fepCompactSupplementContents}{\c@tocdepth=2\relax}
+\newcommand{\fepBeginSupplementContents}{%
+  \addtocontents{toc}{\protect\fepCompactSupplementContents}%
+  \setcounter{tocdepth}{2}%
+}
+\makeatother
+
+% The pinned template emits one name line and three contact fields for this
+% manuscript. Keep its metadata and links, with the contact fields on one line.
+\newcommand{\fepCoverCaptionText}{}
+\newcommand{\fepCoverColophonText}{}
+\newcommand{\fepCoverContactFont}{\fontsize{9}{11}\selectfont}
+\newcommand{\fepCoverContactSeparator}{\enspace\textbar\enspace}
+\newcommand{\fepCoverFirstContact}{%
+  \fepCoverContactFont
+  \let\par\fepCoverContactSeparator
+  \aftergroup\fepSetSecondCoverContact
+}
+\newcommand{\fepCoverSecondContact}{%
+  \fepCoverContactFont
+  \let\par\fepCoverContactSeparator
+  \aftergroup\fepSetLastCoverContact
+}
+\newcommand{\fepSetSecondCoverContact}{\let\small\fepCoverSecondContact}
+\newcommand{\fepSetLastCoverContact}{\let\small\fepCoverContactFont}
+\newcommand{\fepCoverSpace}{\par\vspace{0.55\baselineskip}}
+\AddToHook{env/titlepage/begin}{%
+  \setlength{\parskip}{0pt}%
+  \renewcommand{\large}{\fontsize{11}{13}\selectfont}%
+  \let\small\fepCoverFirstContact
+  \let\vfill\fepCoverSpace
+}
+\AddToHook{env/titlepage/end}{%
+  \ifx\fepCoverCaptionText\empty\else
+    \begin{minipage}{0.94\textwidth}
+      \centering\fepCoverContactFont\sffamily\fepCoverCaptionText\par
+    \end{minipage}\par
+  \fi
+  \ifx\fepCoverColophonText\empty\else
+    \par\smallskip
+    \begin{minipage}{0.94\textwidth}
+      \centering\fepCoverContactFont\sffamily\fepCoverColophonText\par
+    \end{minipage}\par
+  \fi
+}

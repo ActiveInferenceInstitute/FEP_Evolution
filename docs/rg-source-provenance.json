@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-11-06",
+  "source_records": [
+    {
+      "bytes": 279269,
+      "sha256": "2b53777c2679caf9a55281e12cb0b71d6d3486cff8288ec73058b03c353a93d1",
+      "kind": "source_copy",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10378262/fullTextXML"
+    },
+    {
+      "bytes": 21411,
+      "sha256": "5cd8273ff79f8a7944dbb661cb4d44c9179a07523e01e12eb68c8db373aee65c",
+      "kind": "access_challenge_response",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10378262/",
+      "article_content_present": false
+    },
+    {
+      "bytes": 4369969,
+      "sha256": "a4b306a449030607b8f5ab71f2af39fe97f95df23092cede9b579785f2d7a778",
+      "kind": "source_copy",
+      "source_url": "https://mdpi-res.com/d_attachment/entropy/entropy-25-00964/article_deploy/entropy-25-00964-v2.pdf?version=1687741685"
+    },
+    {
+      "bytes": 1735,
+      "sha256": "6bd904f71c69fe093f34a0a927cd378267168e593d977ebd6aa4604162a81658",
+      "kind": "source_copy",
+      "source_url": "https://api.crossref.org/works/10.1143/PTP.33.423"
+    },
+    {
+      "bytes": 7850,
+      "sha256": "4eaa106f0977a379b018b432e73ae86baa2538937c321c75f49cffd0d175ed91",
+      "kind": "source_copy",
+      "source_url": "https://api.crossref.org/works/10.1016/0550-3213(84)90287-6"
+    },
+    {
+      "bytes": 12337,
+      "sha256": "f3a66a1ab7b9c76e6fc2481400e9f09a8aaa45a66b00407c113e26b27d254cd5",
+      "kind": "source_copy",
+      "source_url": "https://github.com/spm/spm/blob/8bad2aac8c35b42cc6ea913250953928461a8a99/toolbox/DEM/DEM_demo_dendrite.m",
+      "copy_semantics": "UTF8 source text returned by GitHub connector; research copy, not an imported source-admission pin."
+    },
+    {
+      "bytes": 18093,
+      "sha256": "640d90f6ee401241ff62834d0d1b33f83049e99b8bfdfa04ed1b0a1635dde3e7",
+      "kind": "source_copy",
+      "source_url": "https://github.com/spm/spm/blob/8bad2aac8c35b42cc6ea913250953928461a8a99/LICENCE",
+      "copy_semantics": "UTF8 source text returned by GitHub connector; research copy, not an imported source-admission pin."
+    },
+    {
+      "bytes": 3748,
+      "sha256": "afe135665dd395c6dfb8872ed8c552ce7dc2da1c96ef1824e0afb245689780b9",
+      "kind": "source_copy",
+      "source_url": "https://github.com/spm/spm/blob/8bad2aac8c35b42cc6ea913250953928461a8a99/spm_log_evidence.m",
+      "copy_semantics": "UTF8 source text returned by GitHub connector; research copy, not an imported source-admission pin."
+    },
+    {
+      "bytes": 1437,
+      "sha256": "5589c12ec78f28033765d852ef94f0c0e39752663846e2dab557809453f6a31b",
+      "kind": "source_copy",
+      "source_url": "https://github.com/spm/spm/blob/8bad2aac8c35b42cc6ea913250953928461a8a99/spm_lotka_volterra.m",
+      "copy_semantics": "UTF8 source text returned by GitHub connector; research copy, not an imported source-admission pin."
+    },
+    {
+      "bytes": 488431,
+      "sha256": "34937ac9e2141392ceac60ce0c8b088b44bbea5fb8a150a016fae5d178d19a21",
+      "kind": "source_copy",
+      "source_url": "https://www.nobelprize.org/uploads/2018/06/wilson-lecture-2.pdf"
+    }
+  ],
+  "published_pdf_pages_visually_inspected": [
+    8,
+    9,
+    10,
+    11,
+    13,
+    14,
+    16,
+    17,
+    18
+  ],
+  "published_text_scope": "ArticleXML inspected for section/equation structure and central analytic/limitation sections; PDF extraction used with visible-page correction.",
+  "no_original_author_code_execution": true,
+  "custody": "Apart from the publisher PDF, source copies and reading artifacts are not bundled with this repository. URLs and exact source hashes provide the portable reference identity."
+}

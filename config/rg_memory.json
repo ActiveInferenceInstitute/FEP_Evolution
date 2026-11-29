@@ -1,0 +1,9 @@
+{
+  "intervals": 96,
+  "quadrature_order": 64,
+  "laplace_parameters": [0.2, 1.0, 5.0],
+  "max_fine_states": 32,
+  "max_time": 8.0,
+  "rate_time_bound": 256.0,
+  "initial_slip_epsilon": 0.25
+}

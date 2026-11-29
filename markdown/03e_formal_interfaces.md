@@ -1,0 +1,101 @@
+## Price accounting for reproductive selection and trait transmission
+
+Price accounting starts from an ancestral population law, reproductive weights, and assigned descendant observables. The active-inference construction can supply an inherited behavioral phenotype, but its reproductive weighting and transmission remain additional mechanisms. We distinguish the normalized law after selection from the descendant law after transmission, and distinguish accounting for a supplied map from identifying that map from biological data.
+
+### Selection and transmission terms of the Price partition
+
+Selection first reweights the ancestral law by the reproductive weights, with the normalized law after selection displayed in Equation {{eqref.selection}} of the Bayesian conditioning methods. Transmission then applies the descendant-by-ancestor kernel {{sym.M}}:
+
+{{eq.mutation}}
+
+Mutation may introduce a type absent from ancestor support; conditioning preserves a zero prior atom. Finite sampling draws a multinomial count vector of total haploid size {{sym.population}} from the transmitted law. Its conditional mean is the deterministic update. Population size is fixed, so abundance regulation and density-dependent reproduction are outside this experiment. Wright is cited for historical population-genetic context [@wright1931], while this kernel is defined and tested directly.
+
+Ancestor traits {{sym.z}} and assigned mean descendant traits {{sym.descendant_z}} determine the finite Price partition:
+
+{{eq.price}}
+
+The covariance uses the full ancestor probability law. A sample-covariance correction changes the identity. Descendant assignment is required for the transmission term, and positive mean reproductive output is required to define the descendant distribution. Price's original article provides historical attribution [@price1970]; algebraic closure here is checked independently.
+
+The accounting unit determines the result. For a fixed group label, total covariance gives a within-group term averaged over the ancestral mass of groups and a between-group term calculated from group mean traits and group mean weights [@price1972]. These terms use a single parental census and the same global reproductive normalization. Normalizing weights separately inside every group would change the between-group comparison. Heywood's partition further distinguishes a regression of descendant phenotype on parental phenotype from other transmission contributions [@heywood2005]. The finite kernel here can supply the conditional descendant mean directly. A biological estimate would require an ancestry assignment and a rule for measuring the same trait in each generation.
+
+### Composition of sequential updates and changed fitness evaluation
+
+Sequential selection on a common carrier composes through pointwise multiplication of weights, as stated in Equation {{eqref.sequential_selection}}.
+
+Nonnegative weights, positive first-stage mean, and positive product mean license these normalizers. Transmission of an observable through a composite kernel similarly equals successive row expectations, taken from the later descendant kernel back through the earlier one. These declarations permit developmental and inheritance stages to be composed without replacing their carrier definitions.
+
+The new changed-evaluation declaration proves the decomposition displayed in Equation {{eqref.changing_fitness_accounting}} of the formal assumptions on changed fitness evaluation. Its terms separate fixed-evaluation selection, transmission under that evaluation, and the change of function used on descendants. A separate potential theorem requires nonnegative selection covariance and nondecreasing row-expected potential under transmission. Only under those hypotheses does it establish a nonnegative total change.
+
+### Reproductive value in an age-structured census
+
+A discrete-time matrix projection can assign expected births and surviving individuals to destination age classes. Use a primitive nonnegative reference projection {{sym.age_projection}}, with source classes in columns, destination classes in rows and the census interval fixed [@leslie1945]. Its positive left Perron vector {{sym.age_value}} assigns each stage its reproductive value in the common reference environment. Multiplication by that vector gives expected total value at the next census even when the stage composition is away from its stable distribution [@engen2009reproductive].
+
+{{eq.stage_reproductive_value}}
+
+To apply the rectangular Price identity, let the source and destination census carriers include the trait and stage. Let {{sym.census_contribution}} map parental states to expected counts in descendant states, including survival assigned to the original individual. Reweight the ancestral law by parental stage value, then define a relative-to-parent contribution and a value-weighted conditional descendant law from the expected counts. Parent and descendant stage values are taken from the same reference projection and may repeat across carriers of the same stage.
+
+{{eq.reproductive_value_price_weights}}
+
+A zero expected-output source contributes no descendant weight, and its conditional kernel column can be chosen arbitrarily. Positive total weighted output defines the successor law. Substitution into Equation {{eqref.rectangular_price}} yields Price accounting for the normalized first-moment projection. A random finite census can have a different expected normalized law. A constant stage-value vector recovers ordinary census weighting.
+
+A {{stage_value.stages}}-stage census with juvenile and adult classes makes the construction exact. The reference projection has Perron multiplier {{stage_value.growth_ref}} and relative stage values {{stage_value.juvenile_ref}} for juveniles and {{stage_value.adult_ref}} for adults, so an adult is worth {{stage_value.ratio_ref}} times a juvenile. Rescaling {{sym.age_value}} by any positive constant leaves this ratio unchanged, because the constant appears on each side of the left-eigenvector identity in Equation {{eqref.stage_reproductive_value}} and in the normalized weights. A continuation environment with a different projection has multiplier {{stage_value.growth_alt}}, and the ratio becomes {{stage_value.ratio_alt}}, so the ranking of the {{stage_value.stages}} stages reverses as \autoref{tbl:stage-value-reversal} records.
+
+{{layout.keep_with_next}}
+
+{{stage_value.table}}
+
+: Exact {{stage_value.stages}}-stage projections with source stages in columns, their Perron multipliers, normalized left Perron vectors and resulting stage rankings under {{stage_value.environments}} continuation environments. {#tbl:stage-value-reversal}
+
+Reproductive value is therefore a property of a stage together with its continuation environment. A value-weighted census statistic computed in either environment need not transfer to the other, and the stage ordering cannot be read from either projection's entries without the left eigenvector.
+
+An inference-sensitive action could affect entries for births and entries for survival. A candidate model would first use the physical cue and action law to predict the vital rates by stage. Calibrating the reference projection requires stage-specific survival, transition and recruitment records. In this construction, the stage value weights future demographic contribution in the reference environment; the controller's expected-free-energy score helps determine action under its own generative law.
+
+A shared reference projection supplies a neutral test [@grafen2015class]. Suppose inherited labels are copied to every assigned descendant, including surviving individuals, and each label follows the same stage projection. By Equation {{eqref.stage_reproductive_value}}, every label's projected value is multiplied by the same reference growth factor. Its share of total reproductive value is therefore invariant for arbitrary initial stage distributions by label. The expected raw headcount fraction may move as the stage mix changes. Rescaling the reproductive-value vector cancels in every relative value, whereas changing the continuation environment changes the vector itself and can change the ranking of stages. A stage-weighted comparison therefore names the projection, its left eigenvector, the common continuation environment, the starting stage, and the single interval over which an intervention acts. This common-projection condition belongs to the stage-weighted extension; the fixed-tree sampling probabilities and the general Price identity do not require it. These statements concern projections of expected counts. Stochastic reproduction requires a separate treatment of the normalized census.
+
+A declared time-varying reference also gives a finite-horizon test. Fix a terminal stage-value vector and propagate it backward, multiplying by the transpose of each reference projection. For a source stage with positive continuation value, expected descendant value measured at the next census then equals the assigned source value. This follows from evaluating the same expected terminal contribution a single step nearer the endpoint. The construction uses a common terminal unit across schedules and can depend on the specified future environment. Lion and Gandon derive an adjoint for reproductive value in a continuous-time periodic resident model [@liongandon2022periodic]. Their periodic invasion analysis concerns a different horizon from the finite endpoint here.
+
+### Environmental histories and pooled descendant censuses
+
+Let independent cohorts experience exogenously assigned histories. At a fixed census interval, predict the expected contribution of each parent to descendant stage value by averaging the physical cue and action laws and the vital rates in each history. Record those expected values on a common scale, with fixed starting cohort size or explicit offsets for different starting sizes. Suppose each included history gives positive expected total value. A first sampling design selects a cohort according to the pre-reproduction history distribution and then draws a parent from its value-weighted law. A second design draws from the expected descendant contributions pooled across histories and assigns the draw to its parent. In the second design, the history frequency is proportional to its assignment probability times its expected total value.
+
+Within a history, the selected parent law equals a Bayesian posterior under the same ancestral prior when the contribution is proportional to the likelihood of a specified observation on occupied support. A positive history-specific scale cancels in this conditional calculation. For agreement of the joint posterior over parents and histories, proportionality requires a common factor on the occupied joint support. A likelihood justified by an independent sampling protocol gives this joint correspondence empirical content. The controller's internal likelihood concerns the observations it predicts, while pooled descendant ascertainment concerns which contributions are sampled.
+
+### Lineage-path sampling from the founder or descendant census
+
+Fix a realized binary tree from a single founder to a common terminal census. All branches reach the census in this first construction. Chronological sampling starts at the founder and chooses a daughter with equal probability at each division. Retrospective sampling picks a terminal leaf uniformly and traces its unique path to the founder. Write {{sym.path}} for a path, {{sym.lineage_divisions}} for its division count, and {{sym.lineage_leaves}} for the number of census leaves. The chronological law {{sym.p}} and retrospective law {{sym.selection_law}} then satisfy [@genthonlacoste2020lineages]:
+
+{{eq.retrospective_tree_sampling}}
+
+Each chronological probability is a product of daughter-choice probabilities. Its inverse removes the sampling weight and leaves a single count per path, so the normalization is the realized size of this terminal census. For a tree with unequal positive branch-choice probabilities, the same counting argument uses the inverse product of those probabilities along each path. At any internal node reached under the retrospective law, the conditional probability of following a daughter toward the terminal leaf is that daughter's share of the node's terminal descendants. This depends on reproduction after the decision point. The log ratio in Equation {{eqref.retrospective_tree_sampling}} is a sampling contrast between path laws, with the same algebra as Equation {{eqref.selection_information}}. The controller's own posterior is a separate law over states used to predict observations.
+
+With several realized trees under exogenously assigned environmental histories, sample either a history and then a leaf within its tree or a leaf from all census trees pooled. Use a single founder per tree and the same terminal census time. The first protocol keeps the original history probabilities and divides each path weight by its own tree size. The second uses a joint normalizer and weights each history in proportion to its original probability times its leaf count. For stochastic trees within each history, conditioning on the realized tree or averaging over the possible trees must be specified before selecting the normalizer.
+
+### Linkage of {{witness.linked.loci}} loci as a test of allele-level selection
+
+Consider a deterministic population tracked through its haplotypes at {{witness.linked.loci}} biallelic loci. Selection multiplies each haplotype's frequency by its positive expected output and divides by total expected output. After projecting onto the focal locus, its odds are multiplied by the ratio of the alleles' mean outputs across their respective backgrounds. When the focal alleles are present, this ratio is sufficient for the single-step focal update. A common focal-only weighting works for every haplotype distribution exactly when output is constant within each focal allele's backgrounds. To see necessity, hold an allele's background distribution fixed and vary the other's at fixed focal frequency. This is the {{witness.linked.loci}}-locus case of Equation {{eqref.coarse_graining}}. If output is proportional to a likelihood for a common observation, the same conditional means give the effective coarse likelihoods under the current prior.
+
+For a separate recombination step, assume random pairing and Mendelian transmission, with no selection or segregation distortion during that step. Each resulting haplotype frequency is a mixture of its input frequency and the product of its allele frequencies. The recombination fraction weights the product term [@lewontinkojima1960] [@bartonturelli1991]. The single-locus marginals are invariant through this step. Its changes to the association between loci can still alter the next selection response. We use exact finite rational calculations for paired input laws with matched marginals and different haplotype associations.
+
+### Haploid allele transmission as a classical control
+
+The haploid setting follows a focal stress-tolerance allele and an alternative allele in a clonal haploid population. Fixed reproductive outputs represent a controlled exposure; forward mutation removes the focal allele and back mutation recreates it. Long-term microbial evolution experiments illustrate the need to measure distinct life-history and fitness components, but their data are not used to estimate this configuration [@lenski1991].
+
+{{eq.allele_response}}
+
+The initial focal frequency is {{bio.config.microbial.frequency}}, reproductive weights are {{bio.config.microbial.fitness}}, and forward and backward mutation probabilities are {{bio.config.microbial.forward_mutation}} and {{bio.config.microbial.backward_mutation}}. The Price partition separates the selection covariance from the transmission contribution. Mutation is applied after selection, so its contribution depends on the selected rather than the original frequency. Stored trajectories hold fitness and mutation fixed; changing exposure, density regulation, and evolving fitness would require a different model. Neutral and selection-only controls isolate the specified mechanisms.
+
+### Inherited policy precision mapped to reproduction
+
+The inherited-precision setting couples an actual cue-conditioned controller to conventional selection accounting. Clonal types inherit policy precisions {{bio.config.active_inference.precisions}} with initial frequencies {{bio.config.active_inference.frequencies}}. Their likelihoods, transitions, and preferences are extracted from {{models.file.biological_forager}} and coincide, so the inherited difference is the strength of action selection. The physical episode law enumerates cues, actions, and subsequent states separately for every precision.
+
+This example uses arithmetic mean cost-adjusted lifetime offspring as its reproductive weight. Expected log growth is retained separately. Perfect clonal transmission equates inherited and expressed precision; the finite Price selection covariance then gives the exact change in mean precision. No additive diploid genetic covariance or Gaussian breeder closure is inferred for this finite carrier. Varying a behavioral parameter does not by itself identify a genetic gradient, and equality between fitness and free energy is not assumed.
+
+A transmission intervention holds the episode laws and offspring weights fixed. Each column of the configured transmission matrix gives the probabilities of descendant precision classes conditional on the reproductive parent's class. The intervention assumes this law is independent of the episode conditional on parent class. Transporting the selected distribution and applying the rectangular Price equation give paired evaluations of the response. The corresponding formal proposition composes the controller-predictive action–state law with the separately supplied transmission kernel. Its application to the census requires agreement with the physical episode law after cue averaging and world transition. An exact construction indexes the ancestral law by type and cue, weights each cue by its physical probability for that type, and keeps the parental trait and the transmission kernel constant across cues of the same type. Matching the unconditioned model tables alone does not replace this conditioning step. If the world and controller differ, the numerical census still follows Equation {{eqref.rectangular_price}} with its own world-conditioned reproductive weights.
+
+### Cue availability and fixed-behavior reproductive perturbations
+
+The ecological comparison varies cue strength over {{bioensemble.config.cue_strengths}} and additional final-action cost over {{bioensemble.config.additional_costs}} log-offspring units. Cue strength interpolates the physical observation likelihood and the agent likelihood between uniform observations and their respective configured matrices. This is a matched change in cue availability and the inherited observation model, not an isolated intervention on belief accuracy. Preferences, transitions and inherited precisions retain their declared values.
+
+At each cue setting, the controller's posterior and action law determine the episode probabilities for each inherited precision. The cost intervention then changes reproductive output for the final action while holding that behavior fixed. The plotted high-minus-low precision advantage is the difference in arithmetic mean offspring between the last and first configured carriers. It measures a specified ecological contrast rather than an intrinsic benefit of confidence or information seeking. Its grid values are exact finite episode enumerations; they do not carry Monte Carlo sampling bands.
+
+This episode-level grid changes information availability and payoff without introducing persistent shared environmental state. It is kept distinct from the coupled ecological-inheritance process. The finite Price target requires normalized ancestral weighting and an explicit descendant assignment; a measured covariance or a successful controller alone does not identify causal selection, transmission fidelity, or a genetic mechanism.

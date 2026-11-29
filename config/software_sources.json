@@ -1,0 +1,213 @@
+{
+  "schema_version": 1,
+  "observed_at": "2026-11-08T18:33:09.930762+00:00",
+  "python_version": "3.15.2",
+  "packages": [
+    {
+      "name": "basedpyright",
+      "selected_version": "1.40.2",
+      "latest_stable_version": "1.40.2",
+      "requires_python": ">=3.10",
+      "metadata_url": "https://pypi.org/pypi/basedpyright/json",
+      "metadata_sha256": "8e4ca9a5bc1860eba99807a258d072d2d6b27f11c699e0c5a32a478b175addaf"
+    },
+    {
+      "name": "jax",
+      "selected_version": "0.12.0.1",
+      "latest_stable_version": "0.12.0.1",
+      "requires_python": ">=3.12",
+      "metadata_url": "https://pypi.org/pypi/jax/json",
+      "metadata_sha256": "6e60595cf7d6ccf50e7c64f42f44f803d12fb6f6ec9b19821d898b81013ad17e"
+    },
+    {
+      "name": "jaxlib",
+      "selected_version": "0.12.0.1",
+      "latest_stable_version": "0.12.0.1",
+      "requires_python": ">=3.12",
+      "metadata_url": "https://pypi.org/pypi/jaxlib/json",
+      "metadata_sha256": "6aa0e8e0a195836eb410318ff499ddc71299952e6f420e656e57d33a2ecc957c"
+    },
+    {
+      "name": "matplotlib",
+      "selected_version": "3.11.2",
+      "latest_stable_version": "3.11.2",
+      "requires_python": ">=3.11",
+      "metadata_url": "https://pypi.org/pypi/matplotlib/json",
+      "metadata_sha256": "6eb1ddeb8f868a44ee9017e2228f2adbf86c55080b43279f38b4b1ffde79891a"
+    },
+    {
+      "name": "numpy",
+      "selected_version": "2.5.4",
+      "latest_stable_version": "2.5.4",
+      "requires_python": ">=3.12",
+      "metadata_url": "https://pypi.org/pypi/numpy/json",
+      "metadata_sha256": "b433c2327cadf3d9872156b22061dfae8968bd1ee5e4768ac267e5411ad74620"
+    },
+    {
+      "name": "packaging",
+      "selected_version": "26.3",
+      "latest_stable_version": "26.3",
+      "requires_python": ">=3.9",
+      "metadata_url": "https://pypi.org/pypi/packaging/json",
+      "metadata_sha256": "9d7a2885e9e79296598f8c943e0a94c2468e21c800abd26ed13c633465a78835"
+    },
+    {
+      "name": "pillow",
+      "selected_version": "13.0.0",
+      "latest_stable_version": "13.0.0",
+      "requires_python": ">=3.11",
+      "metadata_url": "https://pypi.org/pypi/pillow/json",
+      "metadata_sha256": "56cd02ba0c8d44417b3f5e6b5bff96861810d89a4f14ba2863a91f619f86a842"
+    },
+    {
+      "name": "pydantic",
+      "selected_version": "2.14.3",
+      "latest_stable_version": "2.14.3",
+      "requires_python": ">=3.10",
+      "metadata_url": "https://pypi.org/pypi/pydantic/json",
+      "metadata_sha256": "a90227bd380ce3e88bf894774cc6ea8e2d81abc092a0ad9209f5e192c08e9c14"
+    },
+    {
+      "name": "pytest-cov",
+      "selected_version": "7.1.0",
+      "latest_stable_version": "7.1.0",
+      "requires_python": ">=3.9",
+      "metadata_url": "https://pypi.org/pypi/pytest-cov/json",
+      "metadata_sha256": "948eef18f1b95bc13a3467c4328bb4246bd698225e42a01107edd1f5d89fae15"
+    },
+    {
+      "name": "pytest",
+      "selected_version": "9.2.0",
+      "latest_stable_version": "9.2.0",
+      "requires_python": ">=3.10",
+      "metadata_url": "https://pypi.org/pypi/pytest/json",
+      "metadata_sha256": "57f548cb785c5d41f5292b34e956c60c7a44cfa06ab1fd17e6969b6208a3cb60"
+    },
+    {
+      "name": "ruff",
+      "selected_version": "0.17.4",
+      "latest_stable_version": "0.17.4",
+      "requires_python": ">=3.7",
+      "metadata_url": "https://pypi.org/pypi/ruff/json",
+      "metadata_sha256": "3bd7351fb3fda55b29d59a3bd6b0a75fb41b882cd06328714c2a05cba6e5140c"
+    },
+    {
+      "name": "scipy-stubs",
+      "selected_version": "1.18.1.1",
+      "latest_stable_version": "1.18.1.1",
+      "requires_python": ">=3.12",
+      "metadata_url": "https://pypi.org/pypi/scipy-stubs/json",
+      "metadata_sha256": "f4fd3271977c957c650542939f7dd2d3558aec89e4e41679874bc5750c1dea38"
+    },
+    {
+      "name": "scipy",
+      "selected_version": "1.18.1",
+      "latest_stable_version": "1.18.1",
+      "requires_python": ">=3.12",
+      "metadata_url": "https://pypi.org/pypi/scipy/json",
+      "metadata_sha256": "afa4557864c507c15a932447e266d09551deb9a23bf8c451a6832b49e1fe3130"
+    },
+    {
+      "name": "typing-extensions",
+      "selected_version": "4.16.0",
+      "latest_stable_version": "4.16.0",
+      "requires_python": ">=3.9",
+      "metadata_url": "https://pypi.org/pypi/typing-extensions/json",
+      "metadata_sha256": "2e567d7ca1b1c70a8e8f23b7204a8bd51b0bacd39e2fe53b33b153cff255ac68"
+    },
+    {
+      "name": "pyyaml",
+      "selected_version": "6.0.3",
+      "latest_stable_version": "6.0.3",
+      "requires_python": ">=3.8",
+      "metadata_url": "https://pypi.org/pypi/pyyaml/json",
+      "metadata_sha256": "d0c463a86ed24144dd112fd1fe43b7c208e52c7d3903c2f51c84acfb5b10c749"
+    },
+    {
+      "name": "markdown-it-py",
+      "selected_version": "4.2.0",
+      "latest_stable_version": "4.2.0",
+      "requires_python": ">=3.10",
+      "metadata_url": "https://pypi.org/pypi/markdown-it-py/json",
+      "metadata_sha256": "093d54bb83e6c89afa23d4a62bc054a390b94888729f1589c0c0d2e1950db1b8"
+    },
+    {
+      "name": "pypdf",
+      "selected_version": "7.0.0",
+      "latest_stable_version": "7.0.0",
+      "requires_python": ">=3.10",
+      "metadata_url": "https://pypi.org/pypi/pypdf/json",
+      "metadata_sha256": "33d353e5c2da8a1a3a16ddb1020342287f47da49c7903510a4f37c1ec162afe3"
+    },
+    {
+      "name": "defusedxml",
+      "selected_version": "0.7.1",
+      "latest_stable_version": "0.7.1",
+      "requires_python": ">=2.7, !=3.0.*, !=3.1.*, !=3.2.*, !=3.3.*, !=3.4.*",
+      "metadata_url": "https://pypi.org/pypi/defusedxml/json",
+      "metadata_sha256": "77e1fa1122827b5627570913c5a65ff6226b41589dd596a6dbee53a556b5ca9e"
+    }
+  ],
+  "tools": [
+    {
+      "name": "Python",
+      "version": "3.15.2",
+      "policy": "latest-stable",
+      "authority": "https://www.python.org/downloads/release/python-3152/"
+    },
+    {
+      "name": "uv",
+      "version": "0.13.7",
+      "policy": "latest-stable",
+      "authority": "https://pypi.org/project/uv/0.13.7/"
+    },
+    {
+      "name": "Lean",
+      "version": "4.36.0",
+      "policy": "current-upstream-pin",
+      "authority": "https://github.com/ActiveInferenceInstitute/fep_formal/blob/688354fe061a670f7f53b87804d0de2eb6c5859a/lean/lean-toolchain"
+    },
+    {
+      "name": "Mathlib",
+      "version": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "policy": "current-upstream-pin",
+      "authority": "https://github.com/ActiveInferenceInstitute/fep_formal/blob/688354fe061a670f7f53b87804d0de2eb6c5859a/lean/lake-manifest.json"
+    },
+    {
+      "name": "docxology/template",
+      "version": "b0bb1b2f8e8b97d2e4b05315b8682e25fe4df0f4",
+      "policy": "current-upstream-pin",
+      "authority": "https://github.com/docxology/template/commit/b0bb1b2f8e8b97d2e4b05315b8682e25fe4df0f4"
+    },
+    {
+      "name": "Pandoc",
+      "version": "3.14",
+      "policy": "latest-stable",
+      "authority": "https://github.com/jgm/pandoc/releases/tag/3.14"
+    },
+    {
+      "name": "Pandoc Crossref",
+      "version": "0.3.26",
+      "policy": "latest-stable",
+      "authority": "https://github.com/lierdakil/pandoc-crossref/releases/tag/v0.3.26b"
+    },
+    {
+      "name": "XeTeX",
+      "version": "0.999998",
+      "policy": "latest-stable",
+      "authority": "https://www.tug.org/texlive/"
+    },
+    {
+      "name": "BibTeX",
+      "version": "0.99e",
+      "policy": "latest-stable",
+      "authority": "https://www.tug.org/texlive/"
+    },
+    {
+      "name": "TeX Live",
+      "version": "2026",
+      "policy": "latest-stable",
+      "authority": "https://www.tug.org/texlive/"
+    }
+  ]
+}
