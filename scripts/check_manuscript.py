@@ -15,6 +15,11 @@ from src.synthesis.manuscript import (
     load_manifest,
 )
 from src.synthesis.manuscript_structure import manuscript_sources
+from src.synthesis.metadata_abstract import (
+    TEMPLATE,
+    MetadataAbstractError,
+    check_metadata,
+)
 from src.synthesis.publication import PublicationError
 from src.synthesis.scholarship import ScholarshipError, render_citations
 from src.synthesis.visual_references import validate_visual_references
@@ -51,6 +56,10 @@ def check_manuscript(output: Path, *, root: Path = ROOT) -> None:
         uses.extend(section_uses)
     reconstructed = "\n\n".join(rendered_sections)
     _ = validate_visual_references(reconstructed)
+    # A tree that has the abstract template must carry that abstract in its
+    # citation and archive metadata; a tree without one has no abstract to carry.
+    if (source_root / TEMPLATE).exists():
+        check_metadata(source_root, reconstructed)
     encoded = reconstructed.encode("utf-8")
     if tuple(uses) != manifest.uses:
         raise InjectionError("Manifest token uses differ from current templates")
@@ -83,6 +92,7 @@ def main(arguments: Sequence[str]) -> int:
     except (
         DomainStructureError,
         InjectionError,
+        MetadataAbstractError,
         PublicationError,
         ScholarshipError,
         OSError,

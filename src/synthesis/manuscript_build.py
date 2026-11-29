@@ -11,6 +11,7 @@ from .domain_structure import validate_domain_outline
 from .frontmatter import validate_graphical_abstract_pages
 from .manuscript import ManuscriptRegistry, TokenUse
 from .manuscript_structure import manuscript_sources
+from .metadata_abstract import check_metadata
 from .publication import (
     CoverAssets,
     load_publication,
@@ -47,6 +48,7 @@ def render_manuscript(output: Path, registry: ManuscriptRegistry) -> None:
     content = "\n\n".join(rendered)
     validate_equation_labels(content)
     visuals = validate_visual_references(content)
+    check_metadata(ROOT, content)
     publication = load_publication(ROOT)
     registry.write_manifest(output / "manuscript-variables.json", tuple(uses), content)
     manuscript = output / "manuscript.md"

@@ -38,6 +38,7 @@ with explicit assumptions (Python package `fep-evolution`). See
 ## Rules
 
 - Docs state no count, version, pin, threshold or result by hand. Point to [`docs/counts.json`](docs/counts.json), to a generated block (`<!-- generated:NAME -->`, written by `python -m synthesis.doc_tables`) or to the config file that owns the value. Regenerate the counts file with `python -m synthesis.doc_counts`; tests regenerate each and fail on a difference, and the docs gate rejects a stray number or spelled quantity in prose.
+- The abstract in [`CITATION.cff`](CITATION.cff) and the description in [`.zenodo.json`](.zenodo.json) are the monograph's own abstract. Rewrite them from a rendered manuscript with `python -m synthesis.metadata_abstract OUTPUT`; the manuscript build and its check fail when either copy differs from the rendered abstract.
 
 - Install with `uv sync --frozen --extra integration --group dev`, as in the [README](README.md#install-and-reproduce), and run with `--frozen --no-sync` so the lockfile is authoritative.
 - Keep coverage at or above the configured floor and keep the receipt and manuscript checks passing. Use the full offline gate for release acceptance and verify the exact integrated revision through the [release workflow](docs/workflow.md). Hosted workflows provide optional compatibility evidence.
