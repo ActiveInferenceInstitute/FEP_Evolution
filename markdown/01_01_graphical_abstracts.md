@@ -1,0 +1,1 @@
+{{document.graphical_abstracts}}

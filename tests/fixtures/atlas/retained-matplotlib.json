@@ -1,0 +1,7 @@
+{
+  "source": "output/biology-20261016-final/figures/multiscale_structure.svg",
+  "retained_artifact_sha256": "0a9ede30673e00b970c7cea030e9775f4025cd00c0d4667370596eff2436afa1",
+  "fixture_bytes": 9969,
+  "purpose": "Real previously retained Matplotlib SVG for offline HTML embedding and identifier-isolation regressions. Historical rendering format only; no current scientific validation is attributed to this fixture.",
+  "storage_note": "Keep .svg in the reproduction source_hashes input suffixes so the receipt binds these test fixture bytes."
+}

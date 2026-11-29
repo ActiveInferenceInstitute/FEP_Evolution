@@ -1,0 +1,59 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the monograph given as the preferred citation; the same DOI identifies the source archive."
+type: software
+title: "Recovering Classical Evolutionary Ecology from Generative Models: Selection, Drift, and Coarse-Graining under Active Inference"
+version: 0.1.0
+doi: 10.5281/zenodo.24522522
+url: "https://doi.org/10.5281/zenodo.24522522"
+repository-code: "https://github.com/ActiveInferenceInstitute/FEP_Evolution"
+license: Apache-2.0
+abstract: "Monograph and reproducible source for an analytical concordance between classical evolutionary ecology and active inference: selection, Price accounting, drift, quantitative-genetic response, growth and switching, learning, coarse-graining and ecological inheritance, each studied in finite models with Lean-checked identities and one behavioral comparison on public mouse foraging records."
+authors:
+  - family-names: Friedman
+    given-names: Daniel Ari
+    affiliation: Active Inference Institute
+    orcid: "https://orcid.org/0000-0001-6232-9096"
+preferred-citation:
+  type: book
+  title: "Recovering Classical Evolutionary Ecology from Generative Models: Selection, Drift, and Coarse-Graining under Active Inference"
+  version: 0.1.0
+  doi: 10.5281/zenodo.24522522
+  url: "https://doi.org/10.5281/zenodo.24522522"
+  repository-code: "https://github.com/ActiveInferenceInstitute/FEP_Evolution"
+  license: Apache-2.0
+  publisher:
+    name: Zenodo
+  authors:
+    - family-names: Friedman
+      given-names: Daniel Ari
+      affiliation: Active Inference Institute
+      orcid: "https://orcid.org/0000-0001-6232-9096"
+keywords:
+  - active inference
+  - free energy principle
+  - evolutionary ecology
+  - Price equation
+  - selection and drift
+  - coarse-graining
+  - renormalization
+  - patch foraging
+  - Generalized Notation Notation
+  - Lean
+references:
+  - type: dataset
+    title: "Stochastic Foraging Task, Freely Moving"
+    doi: 10.5281/zenodo.15104572
+    license: CC-BY-4.0
+    authors:
+      - family-names: Webb
+        given-names: James
+      - family-names: Steffan
+        given-names: Paul
+      - family-names: Hayden
+        given-names: Benjamin
+      - family-names: Lee
+        given-names: Daeyeol
+      - family-names: Kemere
+        given-names: Caleb
+      - family-names: McGinley
+        given-names: Matthew

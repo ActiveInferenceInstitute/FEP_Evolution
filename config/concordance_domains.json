@@ -1,0 +1,86 @@
+{
+  "schema_version": 2,
+  "overviews": {
+    "introduction": {
+      "source": "02_introduction.md",
+      "title": "From classical biological laws to multiscale generative models"
+    },
+    "methods": {
+      "source": "03_00_methods_design.md",
+      "title": "Study design from biological units to testable predictions"
+    },
+    "results": {
+      "source": "07_formal_analysis.md",
+      "title": "Analytical recoveries and the status of their evidence"
+    },
+    "discussion": {
+      "source": "05_discussion.md",
+      "title": "Scope, evidence, and tests across biological settings"
+    }
+  },
+  "domains": [
+    {
+      "id": "inference",
+      "title": "Bayesian conditioning, reproductive selection, and variational free energy",
+      "methods": "03_methodology.md",
+      "results": "07_formal_analysis.md",
+      "graphical_page": 3
+    },
+    {
+      "id": "price",
+      "title": "Price accounting for reproductive selection and trait transmission",
+      "methods": "03e_formal_interfaces.md",
+      "results": "04_experimental_results.md",
+      "graphical_page": 2
+    },
+    {
+      "id": "wright_fisher",
+      "title": "Wright–Fisher sampling, genetic drift, and fixation in finite populations",
+      "methods": "03g_finite_population_methods.md",
+      "results": "04f_finite_population_results.md",
+      "graphical_page": 2
+    },
+    {
+      "id": "lande_arnold",
+      "title": "Lande–Arnold selection gradients and the inherited response",
+      "methods": "03a_biological_settings.md",
+      "results": "04a_biological_results.md",
+      "graphical_page": 2
+    },
+    {
+      "id": "growth",
+      "title": "Kelly–Cohen growth and cue-driven switching in fluctuating environments",
+      "methods": "03f_switching_methods.md",
+      "results": "04e_switching_results.md",
+      "graphical_page": 3
+    },
+    {
+      "id": "learning",
+      "title": "Generative filtering, precision learning, and synaptic adaptation",
+      "methods": "03b_multiscale_gnn.md",
+      "results": "04b_multiscale_results.md",
+      "graphical_page": 3
+    },
+    {
+      "id": "moran",
+      "title": "Moran dynamics, renormalization, and the limits of coarse prediction",
+      "methods": "03h_coarse_graining_methods.md",
+      "results": "04g_coarse_graining_results.md",
+      "graphical_page": 4
+    },
+    {
+      "id": "ecology",
+      "title": "Ecological inheritance and population change through shared resources",
+      "methods": "03c_ecosystem_methods.md",
+      "results": "04c_ecosystem_results.md",
+      "graphical_page": 4
+    },
+    {
+      "id": "operators",
+      "title": "Classical stochastic channels, operator embeddings, and measurement order",
+      "methods": "03d_operator_methods.md",
+      "results": "04d_operator_results.md",
+      "graphical_page": 4
+    }
+  ]
+}

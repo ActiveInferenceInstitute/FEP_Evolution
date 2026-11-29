@@ -1,0 +1,41 @@
+{
+  "title": "Recovering Classical Evolutionary Ecology from Generative Models: Selection, Drift, and Coarse-Graining under Active Inference",
+  "upload_type": "publication",
+  "publication_type": "book",
+  "description": "Monograph and reproducible source for an analytical concordance between classical evolutionary ecology and active inference: selection, Price accounting, drift, quantitative-genetic response, growth and switching, learning, coarse-graining and ecological inheritance, each studied in finite models with Lean-checked identities and one behavioral comparison on public mouse foraging records. The archive holds the monograph PDF, the generating code, configuration, the derived empirical table and the Lean target.",
+  "creators": [
+    {
+      "name": "Friedman, Daniel Ari",
+      "affiliation": "Active Inference Institute",
+      "orcid": "0000-0001-6232-9096"
+    }
+  ],
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "keywords": [
+    "active inference",
+    "free energy principle",
+    "evolutionary ecology",
+    "Price equation",
+    "selection and drift",
+    "coarse-graining",
+    "renormalization",
+    "patch foraging",
+    "Generalized Notation Notation",
+    "Lean"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.15104572",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/ActiveInferenceInstitute/FEP_Evolution",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    }
+  ],
+  "language": "eng",
+  "access_right": "open"
+}

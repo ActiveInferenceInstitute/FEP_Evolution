@@ -1,0 +1,21 @@
+{
+  "title": "Recovering Classical Evolutionary Ecology from Generative Models",
+  "subtitle": "Selection, Drift, and Coarse-Graining under Active Inference",
+  "author": "Daniel Ari Friedman",
+  "affiliations": [
+    "Active Inference Institute"
+  ],
+  "author_role": "Conceptualization, methodology, software, formal analysis, visualization, and writing",
+  "funding_statement": "This work received no funding.",
+  "competing_interests_statement": "The author declares no competing interests.",
+  "acknowledgments": "The author thanks the community and the Active Inference Institute, and many researchers, especially Karl Friston, Chris Fields, John Campbell and Alexandra Mikhailova.",
+  "email": "daniel@activeinference.institute",
+  "orcid": "0000-0001-6232-9096",
+  "author_source": "https://github.com/ActiveInferenceInstitute/fep_formal/blob/688354fe061a670f7f53b87804d0de2eb6c5859a/CITATION.cff",
+  "version": "0.1.0",
+  "doi": "10.5281/zenodo.24522522",
+  "repository_url": "https://github.com/ActiveInferenceInstitute/FEP_Evolution",
+  "license": "Apache-2.0",
+  "margin_mm": 8,
+  "font_size": "11pt"
+}

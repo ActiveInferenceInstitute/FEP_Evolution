@@ -1,0 +1,11 @@
+{
+  "seed": 62011,
+  "generations": 12,
+  "replicates": 64,
+  "initial_resource": 1,
+  "initial_type1_count": 1,
+  "precision": [0.0, 6.0],
+  "abundance_probability": [[0.10, 0.45, 0.80], [0.25, 0.60, 0.95]],
+  "reproduction": [[0.90, 0.75], [1.60, 1.15]],
+  "action_cost": [0.0, 0.04]
+}

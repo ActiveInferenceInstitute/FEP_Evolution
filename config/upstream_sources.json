@@ -1,0 +1,68 @@
+{
+  "gnn": {
+    "revision": "a8ab38787d4e87797eb4bea107721a9d3e21747b",
+    "sha256": {
+      "src/gnn/__init__.py": "908848847f2fb938f65b3ea0b17252ab6d2129ad2f0b427bca8761a81083d10d",
+      "src/gnn/extract/__init__.py": "693d9b2afd1a5dac67003b60c6c57bb3e2521a715d26506c8b6027c55d9741d8",
+      "src/gnn/utils/__init__.py": "c948c6cc2e6ed378c4ef959b00e37b42aa358fd9f549ef3b3e7381e899eba02e",
+      "src/gnn/utils/runtime_safety/__init__.py": "50545392d380534a3fdd0060314a426f31c737f9ec0dc9f4397ed947a18ee4b7",
+      "src/gnn/utils/runtime_safety/safe_eval.py": "54dcec0a6cad18bf20d72f7d2f43ea5859a64f4f802f2789766b31001895c67c",
+      "src/gnn/extract/pomdp_state.py": "5abeb65724da91aa22297fcfe4b79172fc1d6bef59e19a898b46eeddbde80200",
+      "src/gnn/extract/pomdp_support.py": "c77d109e390061fe6ea5281b9858fd472c801e7b740c3834d3fed8b9f82ea7a8",
+      "src/gnn/extract/pomdp_sections.py": "ea58a304c83a01e7f28ce30bbf94fb5bfd438f7123b0dbdad7ed188a9cab6878",
+      "src/gnn/extract/pomdp_parameters.py": "90021cc5a513660ff8e1311224b0d34d3e16a892e76d3defaf061c8bce04585a",
+      "src/gnn/extract/pomdp_orientation.py": "ddad6cc147634312ba8dab0510281aebea89aff9d9398a4420518df1c941b5d4",
+      "src/gnn/extract/pomdp_stochastic.py": "99817db09b408a5239ae501d2b92a03d6080450ebb14f7bd5f640e11683688f0",
+      "src/gnn/extract/pomdp_extractor.py": "f63be4699b3fa40932d4484096b62595c2297944f822f20d883d72ba73975349",
+      "src/gnn/execute/jax/semantic_runner.py": "b682f0be03ead79846166cbcf02a9319043b17c9e16e6c8fba634df59c76d107",
+      "src/gnn/ontology/act_inf_ontology_terms.json": "a9639fbabc2e227adcf00450aad23638ceaaa384caea29824ae2d063a4559d1c",
+      "pyproject.toml": "bbeef795282938cad66d84c5371cd9b6f2dc315c8e970173dd0ca26e852b7fef",
+      "CITATION.cff": "d425d5b0db7a3e50c3aead34e3599e747f3edf1f246841ce7fc26259a5cfd5ce"
+    },
+    "version": "5.1.0",
+    "repository": "ActiveInferenceInstitute/Generalized_Notation_Notation",
+    "default_branch": "main",
+    "verification_url": "https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/commit/a8ab38787d4e87797eb4bea107721a9d3e21747b",
+    "verified_at": "2026-11-21T22:55:36.952300+00:00"
+  },
+  "fep_formal": {
+    "revision": "688354fe061a670f7f53b87804d0de2eb6c5859a",
+    "repository": "ActiveInferenceInstitute/fep_formal",
+    "version": "2.1.0",
+    "revision_status": "verified main source after paired-read calibration PR 271 with release metadata for v2.1.0",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib_revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "modules": [
+      "finite_probability",
+      "finite_information",
+      "active_inference",
+      "information_geometry",
+      "geometric_optimization",
+      "controlled_markov",
+      "temporal_inference",
+      "finite_markov_dynamics"
+    ],
+    "sha256": {
+      "lean/FepSketches/finite_probability.lean": "5e56d40d623ac93653c89f0fa9e2502ecd7207f0dfc06a4afe97ed999eea45b2",
+      "src/fep_formal/formal/finite_probability.lean": "5e56d40d623ac93653c89f0fa9e2502ecd7207f0dfc06a4afe97ed999eea45b2",
+      "lean/FepSketches/finite_information.lean": "91bbd43b29d34f3db4a8e979a41a8a6f17ba39af75e58f1b3ac4c90c699207ec",
+      "src/fep_formal/formal/finite_information.lean": "91bbd43b29d34f3db4a8e979a41a8a6f17ba39af75e58f1b3ac4c90c699207ec",
+      "lean/FepSketches/active_inference.lean": "260417ac91c6e0b31b29212ce85c8d643a1ecb10909d4acafa0b53f5504cbf07",
+      "src/fep_formal/formal/active_inference.lean": "260417ac91c6e0b31b29212ce85c8d643a1ecb10909d4acafa0b53f5504cbf07",
+      "lean/FepSketches/information_geometry.lean": "0b9fddad4758c9e165e9fe13f0fe4ddca57d71d025c92d85068b93835acab88f",
+      "src/fep_formal/formal/information_geometry.lean": "0b9fddad4758c9e165e9fe13f0fe4ddca57d71d025c92d85068b93835acab88f",
+      "lean/FepSketches/geometric_optimization.lean": "7b3a6c0313946b9708a472dcbe43e8678cec1f33e36c3b8873dcd29b57a4e1b0",
+      "src/fep_formal/formal/geometric_optimization.lean": "7b3a6c0313946b9708a472dcbe43e8678cec1f33e36c3b8873dcd29b57a4e1b0",
+      "lean/lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+      "lean/lake-manifest.json": "2697ffddd1e028c0452543c172356302f33b0e18cfb38208a1dca1bb281458d1",
+      "pyproject.toml": "0889a9ecb6890e355d7456acc5330e8a26f1e6ac9d3239d3b4bd6848cc21320e",
+      "CITATION.cff": "6e96bcecd2613291110f9efb4b9bc48fa177843f8a1569c69641485c200b28da",
+      "lean/FepSketches/controlled_markov.lean": "6cf6aa0a04704074d38dba03663349833544ef24fda92e7ad0c6ae6e77eb659a",
+      "src/fep_formal/formal/controlled_markov.lean": "6cf6aa0a04704074d38dba03663349833544ef24fda92e7ad0c6ae6e77eb659a",
+      "lean/FepSketches/temporal_inference.lean": "8e685f26f38e1a7cfe2a6cd01a3161f3683abcdb357f59b1d68f3f0b250e5baf",
+      "src/fep_formal/formal/temporal_inference.lean": "8e685f26f38e1a7cfe2a6cd01a3161f3683abcdb357f59b1d68f3f0b250e5baf",
+      "lean/FepSketches/finite_markov_dynamics.lean": "4aba3bdbb7dee16d002fb1bebf9c952738e129f6b1458c7ae211e3d9a36a43f7",
+      "src/fep_formal/formal/finite_markov_dynamics.lean": "4aba3bdbb7dee16d002fb1bebf9c952738e129f6b1458c7ae211e3d9a36a43f7"
+    }
+  }
+}

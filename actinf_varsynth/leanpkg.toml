@@ -1,0 +1,6 @@
+# Historical metadata only. Lean 4 uses lakefile.lean and lean-toolchain.
+# The obsolete floating Lean 3 dependency declarations have been retired.
+[package]
+name = "actinf_varsynth"
+version = "0.1.0"
+lean_version = "leanprover/lean4:v4.35.0"

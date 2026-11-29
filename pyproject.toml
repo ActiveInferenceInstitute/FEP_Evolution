@@ -1,0 +1,75 @@
+# fep-evolution project configuration
+#
+# Packaging, test, lint and type-check configuration. The README is the entry
+# point to the documentation.
+#
+# Repository: https://github.com/ActiveInferenceInstitute/FEP_Evolution
+
+[project]
+name = "fep-evolution"
+version = "0.1.0"
+description = "Source, finite numerical methods, Lean proofs and manuscript for Recovering Classical Evolutionary Ecology from Generative Models: Selection, Drift, and Coarse-Graining under Active Inference"
+authors = [{ name = "Daniel Ari Friedman", email = "daniel@activeinference.institute" }]
+license = { text = "Apache-2.0" }
+readme = "README.md"
+requires-python = ">=3.12"
+keywords = ["active-inference", "free-energy-principle", "evolutionary-ecology", "population-genetics", "price-equation", "wright-fisher", "coarse-graining", "renormalization-group", "patch-foraging", "generalized-notation-notation", "lean", "reproducible-research"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Scientific/Engineering :: Mathematics",
+]
+dependencies = [
+  "pydantic>=2.14.3,<3",
+  "typing-extensions>=4.16.0",
+  "numpy>=2.5.4",
+  "matplotlib>=3.11.2",
+  "scipy>=1.18.1",
+  "pyyaml>=6.0.3",
+  "markdown-it-py>=4.2.0",
+  "pypdf>=7.0.0",
+  "defusedxml>=0.7.1",
+]
+
+[project.urls]
+Homepage = "https://doi.org/10.5281/zenodo.24522522"
+Repository = "https://github.com/ActiveInferenceInstitute/FEP_Evolution"
+Documentation = "https://github.com/ActiveInferenceInstitute/FEP_Evolution#readme"
+Issues = "https://github.com/ActiveInferenceInstitute/FEP_Evolution/issues"
+
+[project.optional-dependencies]
+integration = ["jax>=0.12.0.1"]
+
+
+[tool.uv]
+required-version = "==0.13.7"
+
+[tool.ruff]
+# Historical run evidence stays byte-identical; all other sources are checked.
+extend-exclude = [".omo"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+pythonpath = ["src"]
+markers = ["integration: real configured upstream source execution"]
+
+[dependency-groups]
+dev = [
+    "scipy-stubs>=1.18.1.1",
+    "ruff>=0.17.4",
+    "basedpyright>=1.40.2",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+]
+
+
+[tool.basedpyright]
+extraPaths = ["src"]

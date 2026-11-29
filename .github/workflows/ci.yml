@@ -1,0 +1,45 @@
+name: Numerical and GNN validation
+
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+# Superseded manual runs should not queue behind each other.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  numerical:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      PYTHONPATH: ${{ github.workspace }}/src
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.12', '3.13', '3.14', '3.15']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # actions/checkout@v7.0.1
+        with:
+          repository: ActiveInferenceInstitute/Generalized_Notation_Notation
+          ref: a8ab38787d4e87797eb4bea107721a9d3e21747b
+          path: .upstream/gnn
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # astral-sh/setup-uv@v10.4.0
+        with:
+          python-version: ${{ matrix.python }}
+          version: "0.13.7"
+      - run: uv sync --frozen --extra integration --group dev --python "${{ matrix.python }}"
+      - name: Run the numerical verification gate
+        run: >-
+          uv run --frozen --no-sync --python "${{ matrix.python }}"
+          python -m scripts.verify numerical
+        env:
+          GNN_ROOT: ${{ github.workspace }}/.upstream/gnn
+          MPLBACKEND: Agg
+          COVERAGE_FILE: ${{ runner.temp }}/fep-evolution-${{ matrix.python }}.coverage

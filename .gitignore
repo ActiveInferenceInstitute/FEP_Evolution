@@ -1,0 +1,35 @@
+# Python caches and virtual environments
+.venv/
+.venv_test/
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+
+# Test, lint, type-check and coverage products
+.pytest_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# Output directories that the code writes (a run is retained outside the tree)
+output/
+
+# Lean build products are local to each checkout
+.lake/
+
+# Local source checkouts of the pinned upstream repositories
+.upstream/
+
+# Local environment files, editor and agent files
+.env
+.env.*
+.vscode/
+.idea/
+*.swp
+.DS_Store
+.omo/
+.cursorrules
