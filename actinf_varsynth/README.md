@@ -1,6 +1,6 @@
 # actinf_varsynth: exploratory Lean models with Python bindings
 
-A historical exploratory component of this repository: an earlier Lean 4 project, with Python bindings, on variational and Langevin-style models. It is kept for two reasons. Its build and proof audit are exercised by the repository's Lean workflow (`.github/workflows/lean-build.yml`) and by the bindings tests, and its `docs/refs` folder holds the reference article that the [primary-source ledger](../docs/rg-primary-source-ledger.md) cites.
+A historical exploratory component of this repository: an earlier Lean 4 project, with Python bindings, on variational and Langevin-style models. It is kept for two reasons. Its build and proof audit are exercised by the repository's Lean workflow (`.github/workflows/lean-build.yml`) and by the bindings tests, and its `docs/refs` folder holds the reference article that the [primary-source ledger](../docs/research/scholarship/rg-primary-source-ledger.md) cites.
 
 The monograph, its numerical results and its Lean target in [`formal/`](../formal/README.md) do not depend on this package, and nothing here enlarges the monograph's claims. See the [root README](../README.md) for the maintained work.
 
