@@ -1,6 +1,6 @@
 """Exploratory evolution helpers retaining the historical public import paths.
 
-Model-comparison scope is qualified in ``docs/legacy-model-selection.md``.
+Model-comparison scope is qualified in ``docs/development/legacy-model-selection.md``.
 """
 
 from collections.abc import Callable, Sequence

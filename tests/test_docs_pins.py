@@ -16,18 +16,18 @@ DOCS = (
     "AGENTS.md",
     "formal/README.md",
     "data/empirical/README.md",
-    "docs/how-to-use.md",
-    "docs/architecture.md",
-    "docs/workflow.md",
-    "docs/examples-showcase.md",
-    "docs/current-upstream-citations.md",
-    "docs/ontology-concordance.md",
-    "docs/current-reproduction.md",
-    "docs/native-ci.md",
-    "docs/type-checking.md",
-    "docs/gnn-current-integration.md",
-    "docs/template-rendering.md",
-    "docs/biological-settings.md",
+    "docs/guides/how-to-use.md",
+    "docs/development/architecture.md",
+    "docs/development/workflow.md",
+    "docs/guides/examples-showcase.md",
+    "docs/reproduction/current-upstream-citations.md",
+    "docs/reproduction/ontology-concordance.md",
+    "docs/reproduction/current-reproduction.md",
+    "docs/development/native-ci.md",
+    "docs/development/type-checking.md",
+    "docs/reproduction/gnn-current-integration.md",
+    "docs/manuscript/template-rendering.md",
+    "docs/research/methods/biological-settings.md",
 )
 VERSION = re.compile(r"(?<![\w.])v?\d+\.\d+\.\d+(?:\.\d+)*[a-z]?(?![\w])")
 COMMIT = re.compile(r"(?<![\w])(?=[0-9a-f]*\d)[0-9a-f]{7,64}(?![\w])")
@@ -127,7 +127,7 @@ COUNT_DOCS = (
     "AGENTS.md",
     *(
         path.relative_to(ROOT).as_posix()
-        for path in sorted((ROOT / "docs").glob("*.md"))
+        for path in sorted((ROOT / "docs").rglob("*.md"))
     ),
 )
 

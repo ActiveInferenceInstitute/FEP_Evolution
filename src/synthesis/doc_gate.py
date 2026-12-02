@@ -186,7 +186,7 @@ def evergreen_hits(content: str) -> tuple[DocHit, ...]:
 def owned_docs(root: Path = ROOT) -> tuple[str, ...]:
     """Owned documentation files, relative to ``root``, in a stable order."""
     nested = sorted(
-        path.relative_to(root).as_posix() for path in (root / "docs").glob("*.md")
+        path.relative_to(root).as_posix() for path in (root / "docs").rglob("*.md")
     )
     return (*ROOT_DOCS, *(name for name in nested if name not in GENERATED_FILES))
 

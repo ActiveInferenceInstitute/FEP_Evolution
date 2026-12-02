@@ -2,8 +2,8 @@
 
 Finite active inference, evolutionary dynamics, and a reproducible synthesis
 with explicit assumptions (Python package `fep-evolution`). See
-[`README.md`](README.md), [`docs/architecture.md`](docs/architecture.md), and
-[`docs/workflow.md`](docs/workflow.md).
+[`README.md`](README.md), [`docs/architecture.md`](docs/development/architecture.md), and
+[`docs/workflow.md`](docs/development/workflow.md).
 
 ## Layout
 
@@ -41,5 +41,5 @@ with explicit assumptions (Python package `fep-evolution`). See
 - The abstract in [`CITATION.cff`](CITATION.cff) and the description in [`.zenodo.json`](.zenodo.json) are the monograph's own abstract. Rewrite them from a rendered manuscript with `python -m synthesis.metadata_abstract OUTPUT`; the manuscript build and its check fail when either copy differs from the rendered abstract.
 
 - Install with `uv sync --frozen --extra integration --group dev`, as in the [README](README.md#install-and-reproduce), and run with `--frozen --no-sync` so the lockfile is authoritative.
-- Keep coverage at or above the configured floor and keep the receipt and manuscript checks passing. Use the full offline gate for release acceptance and verify the exact integrated revision through the [release workflow](docs/workflow.md). Hosted workflows provide optional compatibility evidence.
+- Keep coverage at or above the configured floor and keep the receipt and manuscript checks passing. Use the full offline gate for release acceptance and verify the exact integrated revision through the [release workflow](docs/development/workflow.md). Hosted workflows provide optional compatibility evidence.
 - Keep `formal/` in step with `src/`; the formal surface is expected to track the implementation.

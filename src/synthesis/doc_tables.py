@@ -662,7 +662,7 @@ def model_inventory() -> str:
     models = build_counts().models
     return _table(
         ["Authored file", "GNN section"],
-        [[f"[`{m.file}`](../{m.file})", f"`{m.kind}`"] for m in models.files],
+        [[f"[`{m.file}`](../../{m.file})", f"`{m.kind}`"] for m in models.files],
     )
 
 
@@ -731,16 +731,16 @@ GENERATORS: Final[dict[str, Callable[[], str]]] = {
     "upstream-pins": upstream_pins,
 }
 DOCS: Final = (
-    "docs/current-reproduction.md",
-    "docs/ecosystem-methods.md",
-    "docs/foraging-models.md",
-    "docs/foraging-records.md",
-    "docs/gnn-current-integration.md",
-    "docs/evolutionary-scholarship.md",
-    "docs/imrad-structure.md",
-    "docs/native-ci.md",
-    "docs/ontology-concordance.md",
-    "docs/variational-synthesis-reproduction-map.md",
+    "docs/reproduction/current-reproduction.md",
+    "docs/research/methods/ecosystem-methods.md",
+    "docs/research/methods/foraging-models.md",
+    "docs/research/methods/foraging-records.md",
+    "docs/reproduction/gnn-current-integration.md",
+    "docs/research/scholarship/evolutionary-scholarship.md",
+    "docs/manuscript/imrad-structure.md",
+    "docs/development/native-ci.md",
+    "docs/reproduction/ontology-concordance.md",
+    "docs/reproduction/variational-synthesis-reproduction-map.md",
 )
 
 
