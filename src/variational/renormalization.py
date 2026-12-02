@@ -3,7 +3,7 @@
 Block averaging and SVD here do not transform a dynamical generator, establish
 closure, or guarantee information preservation. The historical RG names are
 compatibility names only. Executable dynamical renormalization is provided by
-``synthesis.renormalization`` and qualified in ``docs/dynamical-renormalization.md``.
+``synthesis.renormalization`` and qualified in ``docs/research/methods/dynamical-renormalization.md``.
 """
 
 from __future__ import annotations

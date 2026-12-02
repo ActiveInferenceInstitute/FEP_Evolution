@@ -1,5 +1,7 @@
 """The docs state no value by hand, and every relative link and anchor resolves."""
 
+from pathlib import Path
+
 import pytest
 
 from synthesis.doc_gate import (
@@ -31,12 +33,30 @@ def test_doc_states_no_value_by_hand(name: str) -> None:
 
 def test_every_doc_directory_file_is_owned_or_generated() -> None:
     listed = {
-        path.relative_to(ROOT).as_posix() for path in (ROOT / "docs").glob("*.md")
+        path.relative_to(ROOT).as_posix() for path in (ROOT / "docs").rglob("*.md")
     }
     assert listed == {name for name in DOCS if name.startswith("docs/")} | set(
         GENERATED_FILES
     )
     assert all((ROOT / name).is_file() for name in ROOT_DOCS)
+
+
+def test_documentation_index_reaches_the_nested_guides() -> None:
+    docs = ROOT / "docs"
+    nested = {path for path in docs.rglob("*.md") if path.parent != docs}
+    pending = [docs / "README.md"]
+    visited: set[Path] = set()
+    while pending:
+        page = pending.pop()
+        if page in visited:
+            continue
+        visited.add(page)
+        for target in link_targets(page.read_text(encoding="utf-8")):
+            path, _, _ = target.partition("#")
+            destination = (page.parent / path).resolve()
+            if destination in nested:
+                pending.append(destination)
+    assert nested <= visited
 
 
 def test_digits_and_spelled_quantities_are_hits() -> None:
@@ -58,7 +78,7 @@ def test_lexically_exempt_forms_are_not_hits() -> None:
     exempt = (
         "Run `python -m scripts.verify release` with `config/foraging.json`.",
         "```sh\nuv sync --frozen  # 3.15.2\n```",
-        "See [the guide](docs/current-reproduction.md#verify-a-release-candidate).",
+        "See [the guide](docs/reproduction/current-reproduction.md#verify-a-release-candidate).",
         "<!-- generated:x -->\n| a | 12 |\n<!-- /generated:x -->",
         "<!-- a comment with 12 -->",
         "The identity $x_1 + x_2 = 1$ and \\(a^2\\) hold.",

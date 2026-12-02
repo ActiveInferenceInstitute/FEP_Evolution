@@ -2,7 +2,7 @@
 
 These are probability identities with an explicitly supplied reproductive map.
 They introduce neither a generative-model backend nor a physical free energy.
-See docs/evolutionary-information.md for derivations and support conditions.
+See docs/research/evolutionary-information.md for derivations and support conditions.
 """
 
 from dataclasses import dataclass
