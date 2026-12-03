@@ -70,17 +70,25 @@ class FilterChannelModel:
             reduction.stationary, self.stationary, rtol=0, atol=STATIONARY_TOLERANCE
         ):
             raise ProbabilityError("authored stationary law differs from the generator")
-        lifted: FloatArray = (
-            self.block_channel @ reduction.lifting @ reduction.aggregation
-        )
-        if not np.array_equal(lifted, self.block_channel):
-            raise ProbabilityError("block channel is not constant on the blocks")
+        aggregation = reduction.aggregation
+        membership = np.equal(aggregation, 1)
+        if (
+            aggregation.ndim != 2
+            or aggregation.shape[1] != self.block_channel.shape[1]
+            or not np.all(np.logical_or(np.equal(aggregation, 0), membership))
+            or not np.all(np.equal(np.sum(membership, axis=0), 1))
+            or not np.all(membership.any(axis=1))
+        ):
+            raise ProbabilityError("aggregation must define a nonempty partition")
+        for block in range(aggregation.shape[0]):
+            columns: FloatArray = self.block_channel[:, membership[block]]
+            if not np.all(np.equal(columns, columns[:, :1])):
+                raise ProbabilityError("block channel is not constant on the blocks")
         masked: FloatArray = self.hidden_channel @ reduction.lifting
-        if masked.shape[1] < 2 or any(
-            not np.array_equal(
-                np.take(masked, [0], axis=1), np.take(masked, [block], axis=1)
-            )
-            for block in range(1, masked.shape[1])
+        # The projection carries float64 roundoff. A zero absolute tolerance
+        # keeps zero probabilities distinct from positive support.
+        if masked.shape[1] < 2 or not np.allclose(
+            masked, masked[:, :1], rtol=np.finfo(np.float64).eps, atol=0
         ):
             raise ProbabilityError("hidden channel carries block information")
 

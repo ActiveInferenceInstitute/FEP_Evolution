@@ -2,6 +2,7 @@
 
 import os
 from dataclasses import replace
+from math import nextafter
 from pathlib import Path
 
 import numpy as np
@@ -29,6 +30,19 @@ FORMER_OPPOSING_LAW = STATIONARY + np.array([0.125, -0.125, -0.125, 0.125])
 
 def exact_generator() -> GeneratorRG:
     return dict(memory_cases(RGConfig(), RGMemoryConfig()))["exact"]
+
+
+def test_nondefault_generator_checks_authored_blocks_exactly() -> None:
+    config = RGConfig(population_size=4, fast_rates=(1.0, 2.0), times=(0.05, 0.2))
+    settings = RGMemoryConfig(intervals=16, quadrature_order=8)
+    reduction = dict(memory_cases(config, settings))["exact"]
+    model = load_filter_model()
+    model.check_generator(reduction)
+    changed = model.block_channel.copy()
+    shifted = nextafter(float(changed.item(0, 1)), 1.0)
+    changed[:, 1] = [shifted, 1.0 - shifted]
+    with pytest.raises(ProbabilityError, match="constant on the blocks"):
+        replace(model, block_channel=changed).check_generator(reduction)
 
 
 def test_extracted_tables_equal_the_former_python_literals_bit_for_bit() -> None:
