@@ -10,7 +10,11 @@ from pydantic import BaseModel, ConfigDict, Field, TypeAdapter
 
 from scripts.run_lean_build import MODULES, compiled_artifact_hashes
 from synthesis.frontmatter import CONCORDANCE_PAGES
-from synthesis.manuscript_structure import NARRATIVE_FIGURES
+from synthesis.manuscript_structure import (
+    MANUSCRIPT_PREAMBLE,
+    MANUSCRIPT_SECTIONS,
+    NARRATIVE_FIGURES,
+)
 from synthesis.model_audit_receipt import OWNER, SystemsReceipt
 from synthesis.publication import load_publication
 from synthesis.render_tools import RenderToolReceipt, check_render_tool_version
@@ -76,8 +80,8 @@ REQUIRED_INPUTS: Final = frozenset(
         "src/synthesis/foraging_figure.py",
         "config/biological_ensembles.json",
         "config/software_sources.json",
-        "markdown/20_current_atlas.md",
-        "markdown/21_formal_assumptions.md",
+        (MANUSCRIPT_SECTIONS / "20_current_atlas.md").as_posix(),
+        (MANUSCRIPT_SECTIONS / "21_formal_assumptions.md").as_posix(),
         "config/template_source.json",
         "src/synthesis/template_rendering.py",
         "src/synthesis/template_source_imports.py",
@@ -121,10 +125,10 @@ REQUIRED_INPUTS: Final = frozenset(
         "src/synthesis/frontmatter.py",
         "src/synthesis/concordance_abstracts.py",
         "src/synthesis/narrative_figures.py",
-        "markdown/02_introduction.md",
-        "markdown/03_00_methods_design.md",
-        "markdown/03_methodology.md",
-        "markdown/01_01_graphical_abstracts.md",
+        (MANUSCRIPT_SECTIONS / "02_introduction.md").as_posix(),
+        (MANUSCRIPT_SECTIONS / "03_00_methods_design.md").as_posix(),
+        (MANUSCRIPT_SECTIONS / "03_methodology.md").as_posix(),
+        (MANUSCRIPT_SECTIONS / "01_01_graphical_abstracts.md").as_posix(),
         "src/synthesis/manuscript_structure.py",
         "src/synthesis/operator_witness.py",
         "src/synthesis/source_lineage.py",
@@ -137,10 +141,10 @@ REQUIRED_INPUTS: Final = frozenset(
         "scripts/audit_gnn_models.py",
         "src/synthesis/gnn_audit.py",
         "src/synthesis/gnn_audit_export.py",
-        "markdown/03c_ecosystem_methods.md",
-        "markdown/03d_operator_methods.md",
-        "markdown/04c_ecosystem_results.md",
-        "markdown/04d_operator_results.md",
+        (MANUSCRIPT_SECTIONS / "03c_ecosystem_methods.md").as_posix(),
+        (MANUSCRIPT_SECTIONS / "03d_operator_methods.md").as_posix(),
+        (MANUSCRIPT_SECTIONS / "04c_ecosystem_results.md").as_posix(),
+        (MANUSCRIPT_SECTIONS / "04d_operator_results.md").as_posix(),
     }
 )
 REQUIRED_OUTPUTS: Final = frozenset(
@@ -426,7 +430,7 @@ def check_template(output: Path, receipt: Receipt) -> None:
     bindings = dict(receipt.outputs)
     bindings.update(
         {
-            "preamble-source": receipt.local_sources["markdown/00_preamble.md"],
+            "preamble-source": receipt.local_sources[MANUSCRIPT_PREAMBLE.as_posix()],
             "header-source": receipt.local_sources["scripts/manuscript_header.tex"],
             "original-body": receipt.outputs["template-original-body.md"],
             "publication-config": sha256(

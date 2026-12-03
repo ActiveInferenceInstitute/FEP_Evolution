@@ -29,8 +29,8 @@ def domain_book(tmp_path: Path) -> Path:
     raw = (ROOT / "config/concordance_domains.json").read_bytes()
     registry = DomainOutline.model_validate_json(raw)
     (tmp_path / "config").mkdir()
-    markdown = tmp_path / "markdown"
-    markdown.mkdir()
+    markdown = tmp_path / "docs/manuscript/sections"
+    markdown.mkdir(parents=True)
     _ = (tmp_path / "config/concordance_domains.json").write_bytes(raw)
     overviews = registry.overviews
     sections = {
@@ -78,7 +78,7 @@ def test_demotion_cannot_hide_a_missing_major_domain(
         "results": domain.results,
         "discussion": registry.overviews.discussion.source,
     }[part]
-    path = domain_book / "markdown" / name
+    path = domain_book / "docs/manuscript/sections" / name
     _ = path.write_text(
         path.read_text().replace("## " + domain.title, "### " + domain.title)
     )
@@ -89,7 +89,11 @@ def test_demotion_cannot_hide_a_missing_major_domain(
 def test_extra_overview_heading_cannot_shift_all_domain_numbers(
     domain_book: Path,
 ) -> None:
-    path = domain_book / "markdown" / _outline(domain_book).overviews.methods.source
+    path = (
+        domain_book
+        / "docs/manuscript/sections"
+        / _outline(domain_book).overviews.methods.source
+    )
     _ = path.write_text(path.read_text() + _section("Unregistered overview"))
     with pytest.raises(DomainStructureError, match="headings.*methods"):
         _ = validate_domain_outline(domain_book)
@@ -100,7 +104,7 @@ def test_a_domain_needs_genuine_third_level_headings(
     domain_book: Path, replacement: str
 ) -> None:
     domain = _outline(domain_book).domains[2]
-    path = domain_book / "markdown" / domain.methods
+    path = domain_book / "docs/manuscript/sections" / domain.methods
     _ = path.write_text(path.read_text().replace("### A stated claim", replacement))
     with pytest.raises(DomainStructureError, match="third-level headings"):
         _ = validate_domain_outline(domain_book)
@@ -111,7 +115,7 @@ def test_turning_off_subsection_numbering_is_rejected(
     domain_book: Path, attribute: str
 ) -> None:
     domain = _outline(domain_book).domains[2]
-    path = domain_book / "markdown" / domain.methods
+    path = domain_book / "docs/manuscript/sections" / domain.methods
     _ = path.write_text(
         path.read_text().replace(
             "### A stated claim", f"### A stated claim {attribute}"

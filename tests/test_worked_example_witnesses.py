@@ -342,7 +342,7 @@ def test_every_worked_example_token_in_the_templates_is_registered() -> None:
     token = re.compile(r"\{\{(witness\.[A-Za-z0-9_.]+)\}\}")
     used = {
         (path.name, match.group(1))
-        for path in sorted((ROOT / "markdown").glob("*.md"))
+        for path in sorted((ROOT / "docs/manuscript/sections").glob("*.md"))
         for match in token.finditer(path.read_text(encoding="utf-8"))
     }
     assert used
@@ -352,7 +352,7 @@ def test_every_worked_example_token_in_the_templates_is_registered() -> None:
 def test_every_registered_value_is_used_by_a_template_or_a_test() -> None:
     templates = "\n".join(
         path.read_text(encoding="utf-8")
-        for path in sorted((ROOT / "markdown").glob("*.md"))
+        for path in sorted((ROOT / "docs/manuscript/sections").glob("*.md"))
     )
     new_families = (
         "witness.stage.",

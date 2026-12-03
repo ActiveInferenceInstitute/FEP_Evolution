@@ -17,6 +17,7 @@ from synthesis.doc_gate import (
     reader_text,
     scan,
 )
+from synthesis.manuscript_structure import MANUSCRIPT_SECTIONS, manuscript_sources
 
 DOCS = owned_docs()
 
@@ -35,15 +36,28 @@ def test_every_doc_directory_file_is_owned_or_generated() -> None:
     listed = {
         path.relative_to(ROOT).as_posix() for path in (ROOT / "docs").rglob("*.md")
     }
-    assert listed == {name for name in DOCS if name.startswith("docs/")} | set(
-        GENERATED_FILES
+    templates = {
+        path.relative_to(ROOT).as_posix()
+        for path in (
+            *manuscript_sources(ROOT),
+            ROOT / MANUSCRIPT_SECTIONS / "00_preamble.md",
+        )
+    }
+    assert listed == (
+        {name for name in DOCS if name.startswith("docs/")}
+        | set(GENERATED_FILES)
+        | templates
     )
     assert all((ROOT / name).is_file() for name in ROOT_DOCS)
 
 
 def test_documentation_index_reaches_the_nested_guides() -> None:
     docs = ROOT / "docs"
-    nested = {path for path in docs.rglob("*.md") if path.parent != docs}
+    nested = {
+        ROOT / name
+        for name in DOCS
+        if name.startswith("docs/") and (ROOT / name).parent != docs
+    }
     pending = [docs / "README.md"]
     visited: set[Path] = set()
     while pending:

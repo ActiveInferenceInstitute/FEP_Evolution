@@ -133,7 +133,7 @@ def mirror(root: Path, python: str) -> None:
     for relative in (
         "config",
         "models",
-        "markdown",
+        "docs/manuscript/sections",
         "tests",
         "scripts",
         "src/synthesis",
@@ -151,9 +151,8 @@ def mirror(root: Path, python: str) -> None:
         "theorem a : True := trivial\nlemma b : True := trivial\ndef c := 1\n",
         encoding="utf-8",
     )
-    (root / "docs").mkdir()
     for placeholder in (
-        "markdown/a.md",
+        "docs/manuscript/sections/a.md",
         "tests/test_a.py",
         "scripts/a.py",
         "src/synthesis/a.py",

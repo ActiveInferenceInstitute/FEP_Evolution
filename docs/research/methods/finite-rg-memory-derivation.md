@@ -227,7 +227,7 @@ masked-posterior control at lag zero with opposite within-bin deviations.
 Each model assigns probability \(1/2\) to each outcome. The exact
 probabilities of the first bin conditional on the outcomes are \(13/20\)
 and \(7/20\). The reference-lift model assigns \(1/2\) to each. The
-[manuscript results](../../../markdown/04g_coarse_graining_results.md) report
+[manuscript results](../../manuscript/sections/04g_coarse_graining_results.md) report
 the error comparison and the resulting posterior loss in nats.
 
 Read the control directly in `rg-memory/arrays.npz`. The

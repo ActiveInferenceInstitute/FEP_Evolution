@@ -14,7 +14,7 @@ with explicit assumptions (Python package `fep-evolution`). See
 - `actinf_varsynth/` — historical exploratory Lean project with Python bindings, kept for its build checks and reference material ([`actinf_varsynth/README.md`](actinf_varsynth/README.md)).
 - `models/` — the authored GNN models; their files, kinds and counts are generated in [`docs/counts.md`](docs/counts.md).
 - `config/` — declared designs, source pins, reference registry.
-- `markdown/` — manuscript templates; numerals and math come from registry tokens only.
+- `docs/manuscript/sections/` — manuscript templates; numerals and math come from registry tokens only.
 - `docs/` — usage, architecture and workflow guides, method notes and scholarship ledgers, indexed in [`README.md`](README.md).
 - `data/` — reference data and the empirical table.
 - `repo_utilities/` — housekeeping helpers: glossary generation, markdown validation, and build and cleanup wrappers ([`repo_utilities/README.md`](repo_utilities/README.md)).
