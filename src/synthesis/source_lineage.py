@@ -25,7 +25,6 @@ def source_hashes(root: Path = ROOT) -> tuple[tuple[str, str], ...]:
         "src",
         "scripts",
         "tests",
-        "markdown",
         "formal",
         "models",
         "config",

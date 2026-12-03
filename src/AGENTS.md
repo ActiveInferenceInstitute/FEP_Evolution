@@ -36,7 +36,7 @@ them; do not assume their exception classes are interchangeable across layouts.
 
 ## Conventions
 
-Manuscript templates in markdown/ carry no handwritten numerals, spelled-out quantities of the classes in `synthesis/quantity_words.py`, or math. Report modules register values as `ManuscriptValue` tokens collected in `synthesis/report_variables.py`, and symbols and equations come from `synthesis/notation.py`. Arrays in the typed modules are annotated `FloatArray` and read through `.item(...)`. Tests state Given/When/Then, compare against independent hand calculations and never mock the method under test.
+Manuscript templates in `docs/manuscript/sections/` carry no handwritten numerals, spelled-out quantities of the classes in `synthesis/quantity_words.py`, or math. Report modules register values as `ManuscriptValue` tokens collected in `synthesis/report_variables.py`, and symbols and equations come from `synthesis/notation.py`. Arrays in the typed modules are annotated `FloatArray` and read through `.item(...)`. Tests state Given/When/Then, compare against independent hand calculations and never mock the method under test.
 
 ## Validation and source provenance
 

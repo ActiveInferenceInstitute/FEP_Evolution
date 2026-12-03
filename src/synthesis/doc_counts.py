@@ -18,6 +18,8 @@ from typing import ClassVar, Final
 
 from pydantic import BaseModel, ConfigDict, Field, JsonValue, TypeAdapter
 
+from .manuscript_structure import MANUSCRIPT_SECTIONS
+
 ROOT: Final = Path(__file__).resolve().parents[2]
 COUNTS_JSON: Final = "docs/counts.json"
 COUNTS_MD: Final = "docs/counts.md"
@@ -382,7 +384,7 @@ def build_counts(root: Path = ROOT) -> Counts:
         formal=_formal(root, modules),
         manuscript=Manuscript(
             sections=len(_list(order["sections"], "sections")),
-            files=len(list((root / "markdown").glob("*.md"))),
+            files=len(list((root / MANUSCRIPT_SECTIONS).glob("*.md"))),
             references=len(_list(references["references"], "references")),
         ),
         reproduction=_reproduction(root),

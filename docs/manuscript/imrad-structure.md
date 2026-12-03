@@ -39,11 +39,11 @@ states either an interpretation or the empirical test it proposes.
 | Classical stochastic channels, operator embeddings, and measurement order | `.10` | `03d_operator_methods.md` | `04d_operator_results.md` |
 <!-- /generated:concordance-domains -->
 
-[The Introduction](../../markdown/02_introduction.md) places each domain in its
-scholarly context, and [Discussion](../../markdown/05_discussion.md) develops
+[The Introduction](sections/02_introduction.md) places each domain in its
+scholarly context, and [Discussion](sections/05_discussion.md) develops
 its biological interpretation. Results leads with analytical concordance and
 recoverable classical cases, then describes the executable synthetic witness
-and its scope. [The conclusion](../../markdown/06_conclusion.md) supplies the shared
+and its scope. [The conclusion](sections/06_conclusion.md) supplies the shared
 closing synthesis. The formal inventory and numerical supplements remain
 separately qualified. [The domain registry](../../config/concordance_domains.json)
 and [source-order manifest](../../config/manuscript_order.json) bind this outline

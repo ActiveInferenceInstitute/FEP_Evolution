@@ -100,7 +100,7 @@ def test_native_natbib_citations_have_pdf_destinations_and_doi_links(tmp_path):
 def test_manuscript_has_only_gnn_results_and_no_reference_data_surface():
     source = "\n".join(
         path.read_text()
-        for path in (ROOT / "markdown").glob("*.md")
+        for path in (ROOT / "docs/manuscript/sections").glob("*.md")
         if not path.name.startswith("00_")
     )
     assert "spm" not in source.lower()

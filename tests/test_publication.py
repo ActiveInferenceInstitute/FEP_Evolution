@@ -388,7 +388,7 @@ def test_author_statements_are_injected_from_the_publication_record():
     ):
         assert name in values["document.acknowledgments"]
     assert "Active Inference Institute" in values["document.acknowledgments"]
-    body = (root / "markdown/06_conclusion.md").read_text()
+    body = (root / "docs/manuscript/sections/06_conclusion.md").read_text()
     for heading, token in (
         ("## Funding {.unnumbered}", "{{document.funding}}"),
         ("## Competing interests {.unnumbered}", "{{document.competing_interests}}"),
@@ -449,7 +449,7 @@ def test_contents_entries_keep_the_link_color_of_the_document() -> None:
 
 def test_acknowledgements_are_the_last_statement_before_the_references() -> None:
     root = Path(__file__).resolve().parents[1]
-    body = (root / "markdown/06_conclusion.md").read_text()
+    body = (root / "docs/manuscript/sections/06_conclusion.md").read_text()
     statements = [
         "## Author contributions {.unnumbered}",
         "## Funding {.unnumbered}",
