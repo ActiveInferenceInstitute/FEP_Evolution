@@ -2384,10 +2384,9 @@ def write_belief_model(config: ForagingConfig | None = None) -> Path:
     The committed file is the source the study reads; a test requires it to equal
     this output for the committed configuration.
     """
-    path = MODELS / (config or load_foraging_config()).belief_model
-    _ = path.write_text(
-        belief_design(config or load_foraging_config()).render(), encoding="utf-8"
-    )
+    design_config = config or load_foraging_config()
+    path = MODELS / design_config.belief_model
+    _ = path.write_bytes(belief_design(design_config).render().encode("utf-8"))
     return path
 
 

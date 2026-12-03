@@ -13,6 +13,7 @@ from synthesis import foraging_models as fm
 from synthesis.foraging_belief import (
     BELIEF_MODEL,
     MODELS,
+    TABLE_TOLERANCE,
     BeliefDesign,
     count_emission,
     level_grid,
@@ -43,8 +44,29 @@ def grid_rows() -> fm.Rows:
 
 
 def test_committed_file_is_exactly_what_the_configuration_implies() -> None:
-    assert DESIGN.render() == (MODELS / BELIEF_MODEL).read_text(encoding="utf-8")
+    assert DESIGN.render().encode("utf-8") == (MODELS / BELIEF_MODEL).read_bytes()
     assert (MODELS / BELIEF_MODEL).parent == AUDITED_MODELS
+
+
+def test_canonical_tables_agree_with_the_scipy_calculations() -> None:
+    designs = (
+        DESIGN,
+        *(
+            replace(DESIGN, levels=levels)
+            for levels in CONFIG.sensitivity_belief_levels
+        ),
+        *(
+            replace(DESIGN, shape=shape, rate_s=rate)
+            for shape in CONFIG.sensitivity_prior_shapes
+            for rate in CONFIG.sensitivity_prior_rates_s
+        ),
+    )
+    for design in designs:
+        emission, prior = design._serialization_tables()  # pyright: ignore[reportPrivateUsage]
+        np.testing.assert_allclose(
+            emission, design.emission, rtol=0.0, atol=TABLE_TOLERANCE
+        )
+        np.testing.assert_allclose(prior, design.prior, rtol=0.0, atol=TABLE_TOLERANCE)
 
 
 def test_levels_are_recovered_from_the_extracted_emission() -> None:

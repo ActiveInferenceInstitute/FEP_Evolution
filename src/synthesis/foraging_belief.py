@@ -25,11 +25,13 @@ native GNN posterior is checked against it in the dedicated model audit.
 """
 
 import tempfile
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass, replace
 from hashlib import sha256
-from math import exp, log
+from importlib import import_module
+from math import exp, isfinite, log
 from pathlib import Path
-from typing import Final, cast
+from typing import Final, Protocol, cast
 
 import numpy as np
 from pydantic import JsonValue
@@ -51,8 +53,48 @@ final division; it is of order the squared log step times the end density."""
 TOP_MASS_LIMIT: Final = 1e-6
 """Largest decayed posterior mass the top level may hold; more means the grid
 truncates a reported estimate."""
+SERIALIZATION_DIGITS: Final = 80
+"""Private decimal precision for canonical tables before rounding to binary64."""
 TABLE_TOLERANCE: Final = 1e-12
 """Absolute bound between an authored table and the table its design implies."""
+
+
+class _CanonicalReal(Protocol):
+    """Real operations used by the model serializer."""
+
+    def __float__(self) -> float: ...
+    def __neg__(self) -> "_CanonicalReal": ...
+    def __abs__(self) -> "_CanonicalReal": ...
+    def __add__(self, other: "_CanonicalReal | int", /) -> "_CanonicalReal": ...
+    def __sub__(self, other: "_CanonicalReal | int", /) -> "_CanonicalReal": ...
+    def __mul__(self, other: "_CanonicalReal | int", /) -> "_CanonicalReal": ...
+    def __truediv__(self, other: "_CanonicalReal | int", /) -> "_CanonicalReal": ...
+    def __pow__(self, other: "_CanonicalReal", /) -> "_CanonicalReal": ...
+    def __le__(self, other: int, /) -> bool: ...
+    def __gt__(self, other: float, /) -> bool: ...
+
+
+class _CanonicalMath(Protocol):
+    """The real-valued subset of the private mpmath context."""
+
+    dps: int
+    inf: _CanonicalReal
+
+    def mpf(self, value: float, /) -> _CanonicalReal: ...
+    def log(self, value: _CanonicalReal, /) -> _CanonicalReal: ...
+    def exp(self, value: _CanonicalReal, /) -> _CanonicalReal: ...
+    def gamma(self, value: _CanonicalReal, /) -> _CanonicalReal: ...
+    def gammainc(
+        self,
+        shape: _CanonicalReal | int,
+        lower: _CanonicalReal | int,
+        upper: _CanonicalReal,
+        /,
+        *,
+        regularized: bool,
+    ) -> _CanonicalReal: ...
+    def fsum(self, values: Iterable[_CanonicalReal], /) -> _CanonicalReal: ...
+    def isfinite(self, value: _CanonicalReal, /) -> bool: ...
 
 
 def level_grid(levels: int, low: float, high: float) -> FloatArray:
@@ -162,9 +204,75 @@ class BeliefDesign:
         """Count-class emission at the reference exposure."""
         return count_emission(self.nodes, self.exposure_s, self.classes)
 
+    def _serialization_tables(self) -> tuple[FloatArray, FloatArray]:
+        """Evaluate the same laws without platform libm or SIMD rounding."""
+        if self.levels < 2 or not 0.0 < self.low < self.high or not isfinite(self.high):
+            raise ProbabilityError("the rate grid needs two levels and 0 < low < high")
+        if self.classes < 3 or self.exposure_s <= 0.0 or not isfinite(self.exposure_s):
+            raise ProbabilityError("the emission needs three classes and an exposure")
+        if not all(
+            isfinite(value) and value > 0.0 for value in (self.shape, self.rate_s)
+        ):
+            raise ProbabilityError("the prior needs positive parameters and two levels")
+
+        context = cast(Callable[[], _CanonicalMath], import_module("mpmath").MPContext)
+        arithmetic = context()
+        arithmetic.dps = SERIALIZATION_DIGITS
+        low, high, exposure, shape, rate = (
+            arithmetic.mpf(value)
+            for value in (self.low, self.high, self.exposure_s, self.shape, self.rate_s)
+        )
+        lower_log = arithmetic.log(low)
+        step = (arithmetic.log(high) - lower_log) / (self.levels - 1)
+        nodes = [
+            low,
+            *(
+                arithmetic.exp(lower_log + step * index)
+                for index in range(1, self.levels - 1)
+            ),
+            high,
+        ]
+
+        columns: list[list[float]] = []
+        for node in nodes:
+            mean = node * exposure
+            mass = arithmetic.exp(-mean)
+            column = [float(mass)]
+            for count in range(1, self.classes - 1):
+                mass *= mean / count
+                column.append(float(mass))
+            tail = arithmetic.gammainc(self.classes - 1, 0, mean, regularized=True)
+            column.append(float(tail))
+            columns.append(column)
+
+        gamma = arithmetic.gamma(shape)
+        prior_masses = [
+            (rate * node) ** shape * arithmetic.exp(-rate * node) * step / gamma
+            for node in nodes
+        ]
+        low_edge = rate * low * arithmetic.exp(-step / 2)
+        high_edge = rate * high * arithmetic.exp(step / 2)
+        prior_masses[0] += arithmetic.gammainc(shape, 0, low_edge, regularized=True)
+        prior_masses[-1] += arithmetic.gammainc(
+            shape, high_edge, arithmetic.inf, regularized=True
+        )
+        total = arithmetic.fsum(prior_masses)
+        if (
+            not arithmetic.isfinite(total)
+            or total <= 0
+            or abs(total - 1) > NORMALIZATION_SLACK
+        ):
+            raise ProbabilityError("the discretized prior is not close to normalized")
+        emission = np.asarray(columns, dtype=np.float64).T
+        prior = np.array(
+            [float(mass / total) for mass in prior_masses], dtype=np.float64
+        )
+        return emission, prior
+
     def render(self) -> str:
-        """The authored file implied by the design, byte for byte."""
+        """Generate canonical model bytes from the declared design."""
         levels, classes = self.levels, self.classes
+        emission, prior = self._serialization_tables()
         rows = ", ".join(
             "[" + ", ".join("[1]" if i == j else "[0]" for j in range(levels)) + "]"
             for i in range(levels)
@@ -179,10 +287,10 @@ class BeliefDesign:
             rate=repr(self.rate_s),
             top=classes - 2,
             overflow=classes - 1,
-            emission=_matrix(self.emission),
+            emission=_matrix(emission),
             transition="[" + rows + "]",
             preference=_numbers(np.zeros(classes)),
-            prior=_numbers(self.prior),
+            prior=_numbers(prior),
         )
 
 
@@ -454,6 +562,6 @@ def load_generated_belief(
     """
     with tempfile.TemporaryDirectory(prefix="foraging-belief-") as scratch:
         directory = Path(scratch)
-        _ = (directory / name).write_text(design.render(), encoding="utf-8")
+        _ = (directory / name).write_bytes(design.render().encode("utf-8"))
         model = load_belief_model(design, name, models_dir=directory)
     return replace(model, file="generated from the declared design")
