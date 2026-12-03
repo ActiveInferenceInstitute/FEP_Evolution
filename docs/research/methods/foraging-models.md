@@ -31,7 +31,18 @@ Each rule is a logistic hazard `p = 1 / (1 + exp(-z))` with a short parameter ve
 
 ### Belief-state rule
 
-The belief-state rule scores a leave decision by a belief over the initial reward rate of the patch. The belief is the authored categorical model `models/foraging_belief.md`: a grid of rate levels carried by the emission table `A`, a prior over the levels in `D` that discretizes a gamma prior (the midpoint rule on the log-rate grid) with shape and rate `belief_file_shape` and `belief_file_rate_s`, an identity transition `B`, a flat preference and an inert action. The pinned extractor reads the file under strict validation; [the GNN integration note](../../reproduction/gnn-current-integration.md#foraging-belief) states what the loader refuses and how the native audit checks it. The levels are recovered from the extracted `A`, never from the configuration, which only declares the design the file must equal. The file is generated from `config/foraging.json` by `write_belief_model`, and a test requires the committed file to equal the generated text.
+The belief-state rule scores a leave decision by a belief over the initial reward rate of the patch. The belief is the authored categorical model `models/foraging_belief.md`: a grid of rate levels carried by the emission table `A`, a prior over the levels in `D` that discretizes a gamma prior (the midpoint rule on the log-rate grid) with shape and rate `belief_file_shape` and `belief_file_rate_s`, an identity transition `B`, a flat preference and an inert action. The pinned extractor reads the file under strict validation; [the GNN integration note](../../reproduction/gnn-current-integration.md#foraging-belief) states what the loader refuses and how the native audit checks it. The levels are recovered from the extracted `A`, never from the configuration, which only declares the design the file must equal. The file is generated from `config/foraging.json` by `write_belief_model`, and a test requires the committed file to equal the generated `UTF-8` bytes.
+
+The generator evaluates the geometric grid, Poisson count probabilities and
+discretized gamma prior in a private mpmath context at the precision set by
+`SERIALIZATION_DIGITS` in the [renderer](../../../src/synthesis/foraging_belief.py).
+It rounds each table entry to `binary64` before writing Python's
+round-trip decimal representation and uses LF line endings. This avoids
+last-bit differences between platform math libraries and SIMD implementations.
+The scientific checks still compare the generated tables with the SciPy
+calculations and validate them through the pinned GNN extractor. The current
+model was regenerated with this method. The original model and its digest
+remain available in the [release archive](https://github.com/ActiveInferenceInstitute/FEP_Evolution/releases/tag/v0.1.0).
 
 The internal model treats each delivered reward as an event of a Poisson process with intensity `lambda0 exp(-t / tau)`. The initial rate `lambda0` is static within a patch, so the transition is the identity and the decay is not a transition. The decay constant `tau` is a fitted parameter of the rule and is not the task's value. It rescales the exposure of each bin, so no fixed table can carry it, and the fit evaluates the belief in closed form on the extracted tables.
 
