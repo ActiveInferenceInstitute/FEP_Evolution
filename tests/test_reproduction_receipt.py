@@ -116,7 +116,9 @@ def completed_output(tmp_path: Path) -> Path:
         inputs=[
             (
                 "preamble-source",
-                sha256((ROOT / "markdown/00_preamble.md").read_bytes()).hexdigest(),
+                sha256(
+                    (ROOT / "docs/manuscript/sections/00_preamble.md").read_bytes()
+                ).hexdigest(),
             ),
             (
                 "header-source",

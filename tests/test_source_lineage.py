@@ -64,7 +64,7 @@ def test_clean_checkout_and_built_tree_have_identical_scientific_inputs(
         "config/study.json",
         "scripts/produce.sh",
         "tests/control.py",
-        "markdown/results.md",
+        "docs/manuscript/sections/results.md",
         "formal/Result.lean",
         "models/controller.md",
         "repo_utilities/header.tex",

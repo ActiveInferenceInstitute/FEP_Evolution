@@ -284,7 +284,7 @@ def test_new_studies_are_injected_into_all_current_templates_and_preserved(
     assert registry_hits((value.key, value.rendered) for value in registry.values) == ()
     assert untypeset_scientific(registry) == []
     caption_problems: list[str] = []
-    for path in sorted((root / "markdown").glob("*.md")):
+    for path in sorted((root / "docs/manuscript/sections").glob("*.md")):
         if path.name.startswith("00_"):
             continue
         raw = path.read_text()

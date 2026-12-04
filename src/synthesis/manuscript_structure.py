@@ -16,6 +16,8 @@ from pydantic import (
 
 from .manuscript import InjectionError
 
+MANUSCRIPT_SECTIONS: Final = Path("docs/manuscript/sections")
+MANUSCRIPT_PREAMBLE: Final = MANUSCRIPT_SECTIONS / "00_preamble.md"
 NARRATIVE_FIGURES: Final = ("introduction-paradigms", "methods-evidence-flow")
 
 MAX_ORDER_BYTES: Final = 65_536
@@ -57,17 +59,20 @@ class ManuscriptOrder(BaseModel):
 
 
 def manuscript_sources(root: Path) -> tuple[Path, ...]:
-    """Return the complete declared order, or the legacy sorted temporary layout.
+    """Return the complete declared order, or sorted sources in a temporary tree.
 
     Production receipt admission separately requires the order manifest. A
     missing manifest remains compatible with older isolated test fixtures.
     """
-    markdown = root / "markdown"
-    if markdown.is_symlink():
+    sections = root / MANUSCRIPT_SECTIONS
+    if any(
+        path.is_symlink()
+        for path in (sections, sections.parent, sections.parent.parent)
+    ):
         raise ManuscriptStructureError("Manuscript directory must not be a symlink")
     discovered = tuple(
         path
-        for path in sorted(markdown.glob("*.md"))
+        for path in sorted(sections.glob("*.md"))
         if not path.name.startswith("00_")
     )
     if any(not path.resolve().is_relative_to(root.resolve()) for path in discovered):
@@ -101,4 +106,4 @@ def manuscript_sources(root: Path) -> tuple[Path, ...]:
         raise ManuscriptStructureError(
             f"Manuscript order differs from sources: omitted={omitted}; absent={absent}"
         )
-    return tuple(markdown / name for name in order.sections)
+    return tuple(sections / name for name in order.sections)

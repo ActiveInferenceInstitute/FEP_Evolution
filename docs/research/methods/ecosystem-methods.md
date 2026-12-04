@@ -182,7 +182,7 @@ and Monte Carlo standard errors. The full producer exports
 `figures/ecosystem-cue-strength` in PDF, SVG and PNG. The focused invocation
 writes the arrays, summary and `figures/` into its specified output directory. See the
 [usage guide](../../guides/how-to-use.md) for the offline gate that verifies these
-products and the [manuscript results](../../../markdown/04c_ecosystem_results.md)
+products and the [manuscript results](../../manuscript/sections/04c_ecosystem_results.md)
 for their interpretation.
 
 A relabeling control separates cue coding from cue informativeness. Exchanging the cue labels preserves mutual information under the uniform reference prior and reverses what a fixed decoder does with the signal, so the census kernel changes. Exchanging the decoder's cue axis as well is a pure relabeling and restores the authored kernel exactly. `run_cue_sweep` records them as `relabeling_cue_only_change` and `relabeling_restoration_error`. The simultaneous Hoeffding radius is `sqrt(log(2m/alpha)/(2n))` with `n` independent trajectories per arm and `m` predeclared mass coordinates; each summary records its own `simultaneous_coordinates`.

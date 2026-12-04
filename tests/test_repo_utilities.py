@@ -49,7 +49,7 @@ def test_glossary_cli_uses_selected_repository(tmp_path: Path) -> None:
     )
     # Then it documents only the selected source.
     assert result.returncode == 0, result.stderr
-    table = (tmp_path / "markdown/10_symbols_glossary.md").read_text()
+    table = (tmp_path / "docs/manuscript/sections/10_symbols_glossary.md").read_text()
     assert "| `example` | `selected` | function |" in table
     assert "`build_api_index`" not in table
 
@@ -62,8 +62,8 @@ def test_glossary_cli_overrides_paths_and_is_idempotent(tmp_path: Path) -> None:
     source = tmp_path / "selected"
     source.mkdir()
     (source / "right.py").write_text("def right():\n    pass\n")
-    default_output = tmp_path / "markdown/10_symbols_glossary.md"
-    default_output.parent.mkdir()
+    default_output = tmp_path / "docs/manuscript/sections/10_symbols_glossary.md"
+    default_output.parent.mkdir(parents=True)
     default_output.write_text("preserve default\n")
     output = tmp_path / "custom.md"
     output.write_text("# Preserve introduction\n")
@@ -99,7 +99,7 @@ def test_glossary_cli_missing_source_fails_without_output(tmp_path: Path) -> Non
     # Then failure is visible and no misleading empty glossary is created.
     assert result.returncode == 1
     assert str(tmp_path / "src") in result.stderr
-    assert not (tmp_path / "markdown").exists()
+    assert not (tmp_path / "docs/manuscript/sections").exists()
 
 
 def test_existing_glossary_is_preserved(tmp_path: Path) -> None:
@@ -219,8 +219,8 @@ def test_validator_cli_in_isolated_repository(
     script = utilities / "validate_markdown.py"
     shutil.copyfile(REPO / "repo_utilities/validate_markdown.py", script)
     if content is not None:
-        markdown = tmp_path / "markdown"
-        markdown.mkdir()
+        markdown = tmp_path / "docs/manuscript/sections"
+        markdown.mkdir(parents=True)
         (markdown / "document.md").write_text(content)
     command = [sys.executable, str(script)] + (["--strict"] if strict else [])
     # When the actual script runs in a fresh process.

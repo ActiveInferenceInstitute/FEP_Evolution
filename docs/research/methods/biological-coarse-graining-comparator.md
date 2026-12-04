@@ -36,4 +36,4 @@ The finite study supplies exact generator identities and synthetic controls. Thi
 
 ## Placement
 
-The `meshulam2019` record in [config/references.json](../../../config/references.json) carries this source, and the Discussion's renormalization domain ([`markdown/05_discussion.md`](../../../markdown/05_discussion.md)) cites it. The comparison design above is prospective: it names the measurements and held-out predictions that would connect the finite generator study to recordings, and it is not itself a performed study. The measured-versus-synthetic division also appears in the [finite derivation](finite-rg-memory-derivation.md).
+The `meshulam2019` record in [config/references.json](../../../config/references.json) carries this source, and the Discussion's renormalization domain ([`05_discussion.md`](../../manuscript/sections/05_discussion.md)) cites it. The comparison design above is prospective: it names the measurements and held-out predictions that would connect the finite generator study to recordings, and it is not itself a performed study. The measured-versus-synthetic division also appears in the [finite derivation](finite-rg-memory-derivation.md).

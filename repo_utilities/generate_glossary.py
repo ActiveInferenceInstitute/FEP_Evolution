@@ -46,7 +46,9 @@ def main() -> int:
     glossary_md = os.path.abspath(
         os.environ.get(
             "FEP_GLOSSARY_OUTPUT",
-            os.path.join(repo, "markdown", "10_symbols_glossary.md"),
+            os.path.join(
+                repo, "docs", "manuscript", "sections", "10_symbols_glossary.md"
+            ),
         )
     )
 

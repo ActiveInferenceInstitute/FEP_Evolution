@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import Final, Protocol, runtime_checkable
 from uuid import uuid4
 
+from .manuscript_structure import MANUSCRIPT_PREAMBLE
 from .publication import (
     COVER_CAPTION,
     COVER_HEIGHT_FRACTION,
@@ -315,7 +316,7 @@ def render_with_template(
     publication: PublicationConfig,
     template_root: Path,
     *,
-    preamble_path: Path = PROJECT_ROOT / "markdown/00_preamble.md",
+    preamble_path: Path = PROJECT_ROOT / MANUSCRIPT_PREAMBLE,
     header_path: Path = PROJECT_ROOT / "scripts/manuscript_header.tex",
     template_manifest: Path = PROJECT_ROOT / "config/template_source.json",
 ) -> TemplateRenderReceipt:

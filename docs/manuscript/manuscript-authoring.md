@@ -1,6 +1,6 @@
 # Authoring the FEP Evolution manuscript
 
-Edit the Markdown sources under `markdown/`. The explicit section list in [the manuscript order](../../config/manuscript_order.json) controls the combined document. The [domain guide](manuscript-domains.md) defines the corresponding Methods, Results, and Discussion sections. Update those together when a domain moves. The title and author block come from [publication metadata](../../config/publication.json). The full-page graphical concordances follow the cover, ahead of the contents.
+Edit the [manuscript templates](sections/). The explicit section list in [the manuscript order](../../config/manuscript_order.json) controls the combined document. The [domain guide](manuscript-domains.md) defines the corresponding Methods, Results, and Discussion sections. Update those together when a domain moves. The title and author block come from [publication metadata](../../config/publication.json). The full-page graphical concordances follow the cover, ahead of the contents.
 
 ## Notation, results, and citations
 

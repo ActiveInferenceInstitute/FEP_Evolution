@@ -6,7 +6,7 @@ Guidance for the monograph sources and the pinned Template renderer.
 - [Domain concordances and graphical front matter](manuscript-domains.md)
 - [IMRAD structure and domain concordances](imrad-structure.md)
 - [Rendering through the actual docxology template](template-rendering.md)
-- [Authoritative chapter templates](../../markdown/)
+- [Authoritative chapter templates](sections/)
 - [Chapter order](../../config/manuscript_order.json)
 
 [Documentation index](../README.md)
