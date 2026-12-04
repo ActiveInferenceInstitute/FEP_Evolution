@@ -121,7 +121,7 @@ def test_validation_when_partial_document_has_no_citations(registry):
 
 
 def test_manuscript_abstract_has_no_citations():
-    abstract = DEFAULT_REFERENCES.parents[1] / "markdown/01_abstract.md"
+    abstract = DEFAULT_REFERENCES.parents[1] / "docs/manuscript/sections/01_abstract.md"
     assert validate_citations(abstract.read_text(encoding="utf-8")) == ()
 
 
@@ -378,7 +378,9 @@ def test_every_declared_count_is_used_by_its_text_or_a_template():
     raw = json.loads(DEFAULT_REFERENCES.read_text())["references"]
     templates = "\n".join(
         path.read_text()
-        for path in sorted((DEFAULT_REFERENCES.parents[1] / "markdown").glob("*.md"))
+        for path in sorted(
+            (DEFAULT_REFERENCES.parents[1] / "docs/manuscript/sections").glob("*.md")
+        )
     )
     unused = [
         f"{entry['key']}.{name}"

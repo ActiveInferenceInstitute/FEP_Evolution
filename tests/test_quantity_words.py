@@ -275,7 +275,7 @@ def test_citation_keys_and_tokens_with_digits_remain_allowed() -> None:
 
 
 def test_every_template_passes_every_enforced_class() -> None:
-    templates = sorted((ROOT / "markdown").glob("*.md"))
+    templates = sorted((ROOT / "docs/manuscript/sections").glob("*.md"))
     assert templates
     for path in templates:
         if path.name.startswith("00_"):

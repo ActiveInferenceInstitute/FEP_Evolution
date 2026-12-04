@@ -106,11 +106,11 @@ def test_raw_tex_and_unicode_math_are_rejected(template: str) -> None:
 @pytest.fixture
 def manuscript_tree(tmp_path: Path) -> tuple[Path, Path]:
     root, output = tmp_path / "source", tmp_path / "output"
-    (root / "markdown").mkdir(parents=True)
+    (root / "docs/manuscript/sections").mkdir(parents=True)
     (root / "config").mkdir()
     output.mkdir()
     shutil.copyfile(ROOT / "config/references.json", root / "config/references.json")
-    (root / "markdown/00_excluded.md").write_text("Excluded raw $12$.")
+    (root / "docs/manuscript/sections/00_excluded.md").write_text("Excluded raw $12$.")
     sections = (
         ("01_intro.md", "Replicates {{study.n}} [@friston2023]."),
         ("02_methods.md", "Again {{study.n}}."),
@@ -120,10 +120,11 @@ def manuscript_tree(tmp_path: Path) -> tuple[Path, Path]:
     )
     texts, uses = [], []
     for name, raw in sections:
-        path = root / "markdown" / name
+        path = root / "docs/manuscript/sections" / name
         path.write_text(raw)
         text, locations = registry.render(
-            render_citations(raw, root / "config/references.json"), "markdown/" + name
+            render_citations(raw, root / "config/references.json"),
+            "docs/manuscript/sections/" + name,
         )
         texts.append(text)
         uses.extend(locations)
@@ -180,7 +181,7 @@ def test_checker_rejects_invalid_current_templates(
     manuscript_tree: tuple[Path, Path], suffix: str
 ) -> None:
     root, output = manuscript_tree
-    path = root / "markdown/02_methods.md"
+    path = root / "docs/manuscript/sections/02_methods.md"
     path.write_text(path.read_text() + suffix)
     result = run_checker(root, output)
     assert result.returncode == 1
@@ -255,7 +256,7 @@ def test_checker_rejects_template_symlink_outside_root(
     root, output = manuscript_tree
     outside = tmp_path / "outside.md"
     outside.write_text("External template.")
-    (root / "markdown/03_external.md").symlink_to(outside)
+    (root / "docs/manuscript/sections/03_external.md").symlink_to(outside)
     result = run_checker(root, output)
     assert result.returncode == 1
     assert "escapes source root" in result.stderr
@@ -263,7 +264,7 @@ def test_checker_rejects_template_symlink_outside_root(
 
 def test_checker_rejects_missing_templates(manuscript_tree: tuple[Path, Path]) -> None:
     root, output = manuscript_tree
-    (root / "markdown").rename(root / "preserved_templates")
+    (root / "docs/manuscript/sections").rename(root / "preserved_templates")
     result = run_checker(root, output)
     assert result.returncode == 1
     assert "No manuscript templates" in result.stderr

@@ -21,10 +21,12 @@ from typing import Final, cast
 
 import yaml
 
+from .manuscript_structure import MANUSCRIPT_SECTIONS
+
 ROOT: Final = Path(__file__).resolve().parents[2]
 CITATION: Final = "CITATION.cff"
 ARCHIVE: Final = ".zenodo.json"
-TEMPLATE: Final = "markdown/01_abstract.md"
+TEMPLATE: Final = (MANUSCRIPT_SECTIONS / "01_abstract.md").as_posix()
 
 _HEADING: Final = re.compile(r"(?m)^# Abstract\b.*$")
 _NEXT_HEADING: Final = re.compile(r"(?m)^# ")

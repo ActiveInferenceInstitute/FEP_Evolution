@@ -36,6 +36,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Final
 
+from .manuscript_structure import MANUSCRIPT_SECTIONS
 from .quantity_words import CLASSES, ENFORCED, number_form_glyph, prose_of
 
 ROOT: Final = Path(__file__).resolve().parents[2]
@@ -186,7 +187,9 @@ def evergreen_hits(content: str) -> tuple[DocHit, ...]:
 def owned_docs(root: Path = ROOT) -> tuple[str, ...]:
     """Owned documentation files, relative to ``root``, in a stable order."""
     nested = sorted(
-        path.relative_to(root).as_posix() for path in (root / "docs").rglob("*.md")
+        path.relative_to(root).as_posix()
+        for path in (root / "docs").rglob("*.md")
+        if not path.is_relative_to(root / MANUSCRIPT_SECTIONS)
     )
     return (*ROOT_DOCS, *(name for name in nested if name not in GENERATED_FILES))
 

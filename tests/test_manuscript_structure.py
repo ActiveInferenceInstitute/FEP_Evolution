@@ -14,7 +14,7 @@ from synthesis.manuscript_structure import (
 
 @pytest.fixture
 def project(tmp_path: Path) -> Path:
-    (tmp_path / "markdown").mkdir()
+    (tmp_path / "docs/manuscript/sections").mkdir(parents=True)
     (tmp_path / "config").mkdir()
     for name in (
         "00_preamble.md",
@@ -22,7 +22,9 @@ def project(tmp_path: Path) -> Path:
         "04_results.md",
         "05_discussion.md",
     ):
-        _ = (tmp_path / "markdown" / name).write_text("# A source section\n")
+        _ = (tmp_path / "docs/manuscript/sections" / name).write_text(
+            "# A source section\n"
+        )
     return tmp_path
 
 
@@ -32,7 +34,7 @@ def _order(project: Path, sections: list[str]) -> Path:
     return path
 
 
-def test_legacy_temporary_roots_keep_sorted_body_sources(project: Path) -> None:
+def test_temporary_roots_keep_sorted_body_sources(project: Path) -> None:
     assert [path.name for path in manuscript_sources(project)] == [
         "03_methods.md",
         "04_results.md",
@@ -45,8 +47,9 @@ def test_configured_permutation_is_preserved_without_reading_prose(
 ) -> None:
     names = ["04_results.md", "03_methods.md", "05_discussion.md"]
     _ = _order(project, names)
+    _ = (project / "docs/manuscript/README.md").write_text("# Authoring guide\n")
     assert manuscript_sources(project) == tuple(
-        project / "markdown" / name for name in names
+        project / "docs/manuscript/sections" / name for name in names
     )
 
 
@@ -60,7 +63,9 @@ def test_manifest_must_cover_the_complete_current_source_set(
     elif failure == "absent":
         names.append("06_missing.md")
     else:
-        _ = (project / "markdown/06_new.md").write_text("# A new source\n")
+        _ = (project / "docs/manuscript/sections/06_new.md").write_text(
+            "# A new source\n"
+        )
     _ = _order(project, names)
     with pytest.raises(ManuscriptStructureError, match="differs from sources"):
         _ = manuscript_sources(project)
@@ -116,7 +121,7 @@ def test_malformed_and_oversized_manifests_refuse(project: Path, raw: bytes) -> 
 def test_source_symlink_never_enters_the_declared_manuscript(project: Path) -> None:
     outside = project / "outside.md"
     _ = outside.write_text("# Outside source\n")
-    (project / "markdown/06_link.md").symlink_to(outside)
+    (project / "docs/manuscript/sections/06_link.md").symlink_to(outside)
     with pytest.raises(ManuscriptStructureError, match="regular independent"):
         _ = manuscript_sources(project)
 
@@ -133,7 +138,9 @@ def test_symlinked_source_directory_is_not_an_admitted_layout(tmp_path: Path) ->
     actual = tmp_path / "actual"
     actual.mkdir()
     _ = (actual / "03_methods.md").write_text("# Methods\n")
-    (tmp_path / "markdown").symlink_to(actual, target_is_directory=True)
+    sections = tmp_path / "docs/manuscript/sections"
+    sections.parent.mkdir(parents=True)
+    sections.symlink_to(actual, target_is_directory=True)
     with pytest.raises(
         ManuscriptStructureError, match="directory must not be a symlink"
     ):
@@ -143,7 +150,7 @@ def test_symlinked_source_directory_is_not_an_admitted_layout(tmp_path: Path) ->
 def test_symlinked_configuration_directory_is_not_an_admitted_layout(
     tmp_path: Path,
 ) -> None:
-    (tmp_path / "markdown").mkdir()
+    (tmp_path / "docs/manuscript/sections").mkdir(parents=True)
     actual = tmp_path / "actual"
     actual.mkdir()
     (tmp_path / "config").symlink_to(actual, target_is_directory=True)

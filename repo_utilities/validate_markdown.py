@@ -233,7 +233,7 @@ def main() -> int:
         0 on success, 1 on failure or validation issues
     """
     repo_root = _repo_root()
-    markdown_dir = os.path.join(repo_root, "markdown")
+    markdown_dir = os.path.join(repo_root, "docs", "manuscript", "sections")
     if not os.path.isdir(markdown_dir):
         print(f"Markdown directory not found: {markdown_dir}")
         return 1

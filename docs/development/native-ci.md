@@ -25,12 +25,20 @@ The reviewed TinyTeX archive contains the required native engines, format and mo
 For Linux `x86_64` cold setup, run the installer in the locked project environment. Keep this networked preparation separate from offline verification.
 
 ```sh
-PYTHONPATH=src uv run --frozen --no-sync python -m scripts.install_ci_native \
-  --root /fresh/path/fep-native-tools \
-  --receipt /fresh/path/native-bootstrap.json
+native_root=/fresh/path/fep-native-tools
+native_paths=$(mktemp) &&
+  GITHUB_PATH="$native_paths" PYTHONPATH=src \
+    uv run --frozen --no-sync python -m scripts.install_ci_native \
+    --root "$native_root" --receipt /fresh/path/native-bootstrap.json &&
+  native_path=$(paste -s -d : "$native_paths") &&
+  export PATH="$native_path:$PATH" TEXMFHOME="$native_root/texmf-home"
 ```
 
-It refuses an occupied installation root, verifies full bytes before extraction, enforces archive bounds and containment, and preserves failed downloads or partial extraction for diagnosis. Linux runtime prerequisites come from the Ubuntu runner; this is a pinned research-tool closure rather than a bitwise-reproducible operating system image. The installer supports Linux `x86_64` only and never silently substitutes host renderers.
+Continue in the same shell so the renderer uses the installed executables and
+its private TeX tree. The installer writes the executable directories to
+`GITHUB_PATH`, which the hosted workflow already propagates to later steps.
+
+The installer refuses an occupied installation root, verifies full bytes before extraction, enforces archive bounds and containment, and preserves failed downloads or partial extraction for diagnosis. Linux runtime prerequisites come from the Ubuntu runner; this is a pinned research-tool closure rather than a bitwise-reproducible operating system image. The installer supports Linux `x86_64` only and never silently substitutes host renderers.
 
 After installation, every required TeX package or font must resolve inside the new capsule. Pandoc, Crossref, XeTeX and BibTeX are observed using the same strict version and executable-hash checks as the manuscript build, including Crossref's built-with-Pandoc version and TeX Live's year. The bootstrap JSON records the profile, archives, TeX owners, distribution database and actual executables; CI retains it alongside the reproduction artifacts. The renderer independently checks its executables before and after the native render.
 
