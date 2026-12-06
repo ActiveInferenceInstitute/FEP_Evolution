@@ -30,7 +30,7 @@ jobs:
           ref: a8ab38787d4e87797eb4bea107721a9d3e21747b
           path: .upstream/gnn
           persist-credentials: false
-      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # astral-sh/setup-uv@v10.4.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # astral-sh/setup-uv@v10.4.2
         with:
           python-version: ${{ matrix.python }}
           version: "0.13.7"
