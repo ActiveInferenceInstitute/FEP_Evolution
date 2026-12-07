@@ -4,7 +4,7 @@ The [local release gate](../reproduction/current-reproduction.md#verify-a-releas
 
 The workflow definitions use manual dispatch, so hosted jobs draw on the Actions minutes of the account that dispatches them and never start on their own. The workflows cancel a superseded run on the same ref, keep each matrix leg independent, and do not persist the checkout token.
 
-The numerical workflow runs `scripts.verify numerical` for each supported Python minor of its matrix. The native workflow runs `scripts.verify release` with the exact Python patch recorded in `.python-version` and `config/software_sources.json`. The jobs select their installed interpreters through [setup-uv](https://github.com/astral-sh/setup-uv/tree/v10.4.0).
+The numerical workflow runs `scripts.verify numerical` for each supported Python minor of its matrix. The native workflow runs `scripts.verify release` with the exact Python patch recorded in `.python-version` and `config/software_sources.json`. The jobs select their installed interpreters through [setup-uv](https://github.com/astral-sh/setup-uv/tree/v10.4.2).
 
 The native job checks out GNN, fep_formal, cognitive, Active_Inference_Ontology and docxology/template at their admitted revisions. The source manifests define their identities. A prepared local run supplies equivalent checkouts through the root variables and uses its admitted renderer and Lean executables.
 
