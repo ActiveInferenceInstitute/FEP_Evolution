@@ -5,12 +5,15 @@ from pathlib import Path
 
 import numpy as np
 import pytest
+from pydantic import JsonValue
 
-from synthesis.gnn_orientation import CANONICAL_B_ORDER, admitted_canonical_transition
+from synthesis.gnn_orientation import admitted_canonical_transition
 from synthesis.source_admission import UpstreamError
 from synthesis.upstream import load_gnn_model
 
 MODEL = Path(__file__).resolve().parents[1] / "models/phenotypic_switching.md"
+CANONICAL_DECLARATION: JsonValue = ["next_state", "previous_state", "action"]
+OTHER_DECLARATION: JsonValue = ["action", "next_state", "previous_state"]
 
 
 def test_fully_invariant_authored_xor_tensor_executes_without_guessing_axes() -> None:
@@ -80,9 +83,9 @@ def test_other_declared_axis_order_is_rejected(tmp_path: Path) -> None:
 
 def test_admission_requires_an_explicit_canonical_declaration_and_its_shape() -> None:
     matrix = np.stack((np.eye(2), np.fliplr(np.eye(2))), axis=2)
-    assert admitted_canonical_transition(matrix, CANONICAL_B_ORDER, True, (2, 2, 2))
+    assert admitted_canonical_transition(matrix, CANONICAL_DECLARATION, True, (2, 2, 2))
     assert not admitted_canonical_transition(matrix, None, False, (2, 2, 2))
+    assert not admitted_canonical_transition(matrix, OTHER_DECLARATION, True, (2, 2, 2))
     assert not admitted_canonical_transition(
-        matrix, ["action", "next_state", "previous_state"], True, (2, 2, 2)
+        matrix, CANONICAL_DECLARATION, True, (3, 3, 2)
     )
-    assert not admitted_canonical_transition(matrix, CANONICAL_B_ORDER, True, (3, 3, 2))
