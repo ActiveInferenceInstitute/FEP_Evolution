@@ -4,7 +4,7 @@ Currency is recorded as an observation with a version and an exact source identi
 
 | Resource | Citation and interpretation |
 |---|---|
-| GNN | [Version-specific software archive](https://doi.org/10.5281/zenodo.24167564); [concept DOI](https://doi.org/10.5281/zenodo.7803313). The archived release and the executed source commit identify separate artifacts: the pinned commit is later than the tagged release and is not byte-equal to that archive. |
+| GNN | [Concept DOI](https://doi.org/10.5281/zenodo.7803313). The pinned commit is the tagged release commit; that release lists no version-specific archive DOI, so the commit and its owner hashes identify the executed source. |
 | FEP_Formal | [Version-specific software archive](https://doi.org/10.5281/zenodo.23631895), with a [separate preferred article](https://doi.org/10.5281/zenodo.23607007). Actual imports, Lean version and Mathlib commit are bound independently. The formal source pin follows the published merge of the [paired-read calibration pull request](https://github.com/ActiveInferenceInstitute/fep_formal/pull/271). |
 | Active Inference Ontology | [Archived content release](https://doi.org/10.5281/zenodo.7972289). The archive metadata labels its version with a year; this is not a claim of a newer content release. |
 | cognitive | [Versioned repository citation](current-reproduction.md#upstream-source-identities). The inspected source provides the repository citation. |

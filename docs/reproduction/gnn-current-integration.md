@@ -124,14 +124,15 @@ surface.
 <!-- generated:gnn-extractor-files -->
 | Admitted extractor file |
 |---|
-| [`src/gnn/extract/__init__.py`](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/a8ab38787d4e87797eb4bea107721a9d3e21747b/src/gnn/extract/__init__.py) |
-| [`src/gnn/extract/pomdp_state.py`](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/a8ab38787d4e87797eb4bea107721a9d3e21747b/src/gnn/extract/pomdp_state.py) |
-| [`src/gnn/extract/pomdp_support.py`](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/a8ab38787d4e87797eb4bea107721a9d3e21747b/src/gnn/extract/pomdp_support.py) |
-| [`src/gnn/extract/pomdp_sections.py`](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/a8ab38787d4e87797eb4bea107721a9d3e21747b/src/gnn/extract/pomdp_sections.py) |
-| [`src/gnn/extract/pomdp_parameters.py`](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/a8ab38787d4e87797eb4bea107721a9d3e21747b/src/gnn/extract/pomdp_parameters.py) |
-| [`src/gnn/extract/pomdp_orientation.py`](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/a8ab38787d4e87797eb4bea107721a9d3e21747b/src/gnn/extract/pomdp_orientation.py) |
-| [`src/gnn/extract/pomdp_stochastic.py`](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/a8ab38787d4e87797eb4bea107721a9d3e21747b/src/gnn/extract/pomdp_stochastic.py) |
-| [`src/gnn/extract/pomdp_extractor.py`](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/a8ab38787d4e87797eb4bea107721a9d3e21747b/src/gnn/extract/pomdp_extractor.py) |
+| [`src/gnn/extract/__init__.py`](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/574a43ed25670d52e1e6c0a8418ab25cb2f47041/src/gnn/extract/__init__.py) |
+| [`src/gnn/extract/pomdp_axes.py`](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/574a43ed25670d52e1e6c0a8418ab25cb2f47041/src/gnn/extract/pomdp_axes.py) |
+| [`src/gnn/extract/pomdp_state.py`](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/574a43ed25670d52e1e6c0a8418ab25cb2f47041/src/gnn/extract/pomdp_state.py) |
+| [`src/gnn/extract/pomdp_support.py`](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/574a43ed25670d52e1e6c0a8418ab25cb2f47041/src/gnn/extract/pomdp_support.py) |
+| [`src/gnn/extract/pomdp_sections.py`](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/574a43ed25670d52e1e6c0a8418ab25cb2f47041/src/gnn/extract/pomdp_sections.py) |
+| [`src/gnn/extract/pomdp_parameters.py`](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/574a43ed25670d52e1e6c0a8418ab25cb2f47041/src/gnn/extract/pomdp_parameters.py) |
+| [`src/gnn/extract/pomdp_orientation.py`](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/574a43ed25670d52e1e6c0a8418ab25cb2f47041/src/gnn/extract/pomdp_orientation.py) |
+| [`src/gnn/extract/pomdp_stochastic.py`](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/574a43ed25670d52e1e6c0a8418ab25cb2f47041/src/gnn/extract/pomdp_stochastic.py) |
+| [`src/gnn/extract/pomdp_extractor.py`](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/574a43ed25670d52e1e6c0a8418ab25cb2f47041/src/gnn/extract/pomdp_extractor.py) |
 <!-- /generated:gnn-extractor-files -->
 
 GNN embeds a content-release ontology bridge pinned to its own ontology
