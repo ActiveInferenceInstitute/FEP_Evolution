@@ -1,10 +1,8 @@
-"""Typed extraction boundary and an exact, orientation-invariant admission case."""
+"""Typed extraction boundary and an explicitly declared B-axis admission case."""
 
-from itertools import permutations
 from pathlib import Path
-from typing import Protocol, runtime_checkable
+from typing import Final, Protocol, runtime_checkable
 
-import numpy as np
 from pydantic import JsonValue
 
 from .probability import FloatArray
@@ -43,26 +41,28 @@ class CategoricalExtractor(Protocol):
     ) -> CanonicalCategorical: ...
 
 
-def invariant_canonical_transition(
+CANONICAL_B_ORDER: Final = ["next_state", "previous_state", "action"]
+
+
+def admitted_canonical_transition(
     matrix: FloatArray,
     declared: JsonValue,
     explicit: JsonValue,
     expected_shape: tuple[int, int, int],
 ) -> bool:
-    """No guessed orientation: every possible interpretation must be identical.
+    """Admit an undetected B only under an explicit canonical axis declaration.
 
-    Numerical stochasticity cannot distinguish a fully symmetric XOR tensor's
-    axes. Its authored canonical declaration still matters, and exact equality
-    under every permutation ensures no alternate interpretation changes a byte.
-    Doubly-stochastic tensors failing this condition retain the usual rejection.
+    GNN v6 keeps the declared order in ``matrix_provenance['B']`` and leaves
+    ``detected_order`` empty when the values fit more than one layout, as they
+    do for any doubly-stochastic transition. The authored declaration, not a
+    guessed axis, then settles the order, so extraction admits the tensor when
+    the model says ``next_state_previous_state_action`` and the extracted shape
+    agrees. An absent, contradictory or other-order declaration is rejected,
+    and a symmetric tensor with no declaration never passes.
     """
     return (
         explicit is True
-        and declared == ["next_state", "previous_state", "action"]
-        and matrix.shape == expected_shape
+        and declared == CANONICAL_B_ORDER
         and matrix.ndim == 3
-        and all(
-            np.array_equal(matrix, np.transpose(matrix, axes))
-            for axes in permutations(range(3))
-        )
+        and matrix.shape == expected_shape
     )
