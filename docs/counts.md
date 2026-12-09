@@ -106,7 +106,7 @@ Required outputs by suffix:
 
 | Source | Repository | Revision | Version |
 |---|---|---|---|
-| GNN | `ActiveInferenceInstitute/Generalized_Notation_Notation` | `a8ab38787d4e87797eb4bea107721a9d3e21747b` | 5.1.0 |
+| GNN | `ActiveInferenceInstitute/Generalized_Notation_Notation` | `574a43ed25670d52e1e6c0a8418ab25cb2f47041` | 6.0.0 |
 | fep_formal | `ActiveInferenceInstitute/fep_formal` | `688354fe061a670f7f53b87804d0de2eb6c5859a` | 2.1.0 |
 | Ontology | `ActiveInferenceInstitute/Active_Inference_Ontology` | `bf0a5cc0a6d2e9804b98ee6475b7327384843e8a` | none |
 | Cognitive | `ActiveInferenceInstitute/cognitive` | `1898b520129a200786b2f190a33da49c05762d9a` | none |

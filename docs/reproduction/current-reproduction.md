@@ -49,7 +49,7 @@ The AII source identities below are frozen default-branch revisions. The native 
 <!-- generated:upstream-pins -->
 | Source | Admitted commit | Declared version |
 |---|---|---|
-| [GNN](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/tree/a8ab38787d4e87797eb4bea107721a9d3e21747b) | `a8ab38787d4e87797eb4bea107721a9d3e21747b` | `5.1.0` |
+| [GNN](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/tree/574a43ed25670d52e1e6c0a8418ab25cb2f47041) | `574a43ed25670d52e1e6c0a8418ab25cb2f47041` | `6.0.0` |
 | [fep_formal](https://github.com/ActiveInferenceInstitute/fep_formal/tree/688354fe061a670f7f53b87804d0de2eb6c5859a) | `688354fe061a670f7f53b87804d0de2eb6c5859a` | `2.1.0` |
 | [Active Inference Ontology](https://github.com/ActiveInferenceInstitute/Active_Inference_Ontology/tree/bf0a5cc0a6d2e9804b98ee6475b7327384843e8a) | `bf0a5cc0a6d2e9804b98ee6475b7327384843e8a` | recorded by revision only |
 | [cognitive](https://github.com/ActiveInferenceInstitute/cognitive/tree/1898b520129a200786b2f190a33da49c05762d9a) | `1898b520129a200786b2f190a33da49c05762d9a` | recorded by revision only |

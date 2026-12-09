@@ -145,9 +145,9 @@
   "upstream": {
     "gnn": {
       "repository": "ActiveInferenceInstitute/Generalized_Notation_Notation",
-      "revision": "a8ab38787d4e87797eb4bea107721a9d3e21747b",
-      "version": "5.1.0",
-      "verified_at": "2026-11-21T22:55:36.952300+00:00"
+      "revision": "574a43ed25670d52e1e6c0a8418ab25cb2f47041",
+      "version": "6.0.0",
+      "verified_at": "2026-12-07T03:58:28.001062+00:00"
     },
     "fep_formal": {
       "repository": "ActiveInferenceInstitute/fep_formal",
