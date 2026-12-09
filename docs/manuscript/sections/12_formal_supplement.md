@@ -114,7 +114,7 @@ Generalized Notation Notation is qualified at revision:
 
 {{sources.gnn_commit}}
 
-The authored model supplies explicit matrices and transition orientation. The adapter verifies revision and source-owner hashes, executes the headless extractor, and rejects missing matrices, ambiguous orientation, invalid probabilities, and silent normalization.
+The authored model supplies explicit matrices and transition orientation. The adapter verifies revision and source-owner hashes, executes the headless extractor, and rejects missing matrices, orientation that is neither detected nor explicitly declared canonical, invalid probabilities, and silent normalization.
 
 The admitted GNN backend executes posterior updates and action scoring on this model. Raw utility plus mutual information differs from negative local expected free energy by the action-independent normalizer of the utility-derived preferences. Numerical parity applies this conversion on the declared observations and actions. This establishes bounded agreement for the supplied discrete model, not interchangeability of every backend or a proof of arbitrary-horizon planning.
 

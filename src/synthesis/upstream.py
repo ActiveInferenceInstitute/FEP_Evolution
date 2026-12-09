@@ -19,7 +19,7 @@ from pydantic import BaseModel, ConfigDict, Field, JsonValue, TypeAdapter
 from scipy.special import logsumexp, softmax
 
 from .active_inference import CategoricalModel
-from .gnn_orientation import CategoricalExtractor, invariant_canonical_transition
+from .gnn_orientation import CategoricalExtractor, admitted_canonical_transition
 from .probability import bayes_update, entropy, kl_divergence
 from .source_admission import (
     DEFAULT_MANIFEST,
@@ -189,8 +189,9 @@ def load_gnn_model(
 ) -> CategoricalModel:
     """Extract explicit A/B/C/D and convert raw utility C to outcome preferences.
 
-    This bounded profile accepts single-factor discrete models with an unambiguous
-    B orientation. Upstream defaults and silent probability normalization are refused.
+    This bounded profile accepts single-factor discrete models with a detected B
+    orientation or an explicit canonical B-axis declaration. Upstream defaults and
+    silent probability normalization are refused.
     """
     source = verify_source(root, "gnn", manifest)
     with _extractor(source) as extractor:
@@ -214,14 +215,14 @@ def load_gnn_model(
                     f"GNN requires explicit {key} in InitialParameterization"
                 )
         orientation = provenance["B"]
-        invariant = invariant_canonical_transition(
+        admitted = admitted_canonical_transition(
             np.asarray(spec.B_matrix, dtype=np.float64),
             orientation.get("declared_order"),
             orientation.get("declared_order_explicit"),
             (spec.num_states, spec.num_states, spec.num_actions),
         )
         if orientation.get("contradiction") or (
-            orientation.get("detected_order") is None and not invariant
+            orientation.get("detected_order") is None and not admitted
         ):
             raise UpstreamError("Ambiguous or contradictory B orientation")
         canonical = extractor.canonicalize_pomdp(spec)

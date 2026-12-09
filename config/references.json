@@ -445,15 +445,15 @@
       "year": 2026,
       "title": "Generalized_Notation_Notation (GNN)",
       "venue": "Software, GitHub and Zenodo",
-      "locator": "Commit a8ab38787d4e87797eb4bea107721a9d3e21747b; version 5.1.0",
-      "doi": "10.5281/zenodo.24167564",
-      "verification_url": "https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/tree/a8ab38787d4e87797eb4bea107721a9d3e21747b",
-      "accessed": "2026-11-21",
+      "locator": "Commit 574a43ed25670d52e1e6c0a8418ab25cb2f47041; tag v6.0.0; version 6.0.0",
+      "doi": "10.5281/zenodo.7803313",
+      "verification_url": "https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/tree/574a43ed25670d52e1e6c0a8418ab25cb2f47041",
+      "accessed": "2026-12-06",
       "qualification": "full_text",
       "claim_scope": "Pinned software source for actual finite-state posterior and utility-plus-information action scoring, together with authored model extraction and parsing.",
-      "limitations": "Current CITATION.cff and official latest-version Zenodo metadata inspected. This DOI identifies the v5.1.0 release archive; the concept DOI is 10.5281/zenodo.7803313. The Git revision and owner hashes identify the executed extraction and scoring source directly. Runtime evidence applies to the selected entry points and configured models. Commit a8ab387 is {commits_after_tag} commits after the v5.1.0 tag and differs from it in 544 files, so the pinned source is not byte-equal to the archived v5.1.0 release.",
+      "limitations": "The v6.0.0 CITATION.cff and README inspected. No version-specific Zenodo archive DOI is recorded for v6.0.0 in either, so this entry cites the concept DOI 10.5281/zenodo.7803313, which resolves to the latest published record. The Git revision and owner hashes identify the executed extraction and scoring source directly. Runtime evidence applies to the selected entry points and configured models. The pinned commit is the v6.0.0 tag commit ({commits_after_tag} commits after the tag).",
       "counts": {
-        "commits_after_tag": 91
+        "commits_after_tag": 0
       }
     },
     {

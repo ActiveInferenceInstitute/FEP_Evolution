@@ -62,6 +62,7 @@ u=Action
 num_hidden_states: 2
 num_obs: 2
 num_actions: 2
+B_tensor_order: next_state_previous_state_action
 num_timesteps: 1
 
 ## Footer

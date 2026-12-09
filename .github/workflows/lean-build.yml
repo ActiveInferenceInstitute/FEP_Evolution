@@ -39,7 +39,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # actions/checkout@v7.0.1
         with:
           repository: ActiveInferenceInstitute/Generalized_Notation_Notation
-          ref: a8ab38787d4e87797eb4bea107721a9d3e21747b
+          ref: 574a43ed25670d52e1e6c0a8418ab25cb2f47041
           path: .upstream/gnn
           persist-credentials: false
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # actions/checkout@v7.0.1
