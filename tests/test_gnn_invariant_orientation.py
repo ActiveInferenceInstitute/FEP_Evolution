@@ -61,15 +61,9 @@ def test_noninvariant_doubly_stochastic_tensor_is_admitted_by_its_declaration(
     path = tmp_path / "ambiguous.md"
     _ = path.write_text(content)
     model = load_gnn_model(path, Path(os.environ["GNN_ROOT"]))
-    np.testing.assert_array_equal(
-        model.B[:, :, 0], [[1, 0, 0], [0, 1, 0], [0, 0, 1]]
-    )
-    np.testing.assert_array_equal(
-        model.B[:, :, 1], [[0, 0, 1], [1, 0, 0], [0, 1, 0]]
-    )
-    np.testing.assert_array_equal(
-        model.B[:, :, 2], [[0, 1, 0], [0, 0, 1], [1, 0, 0]]
-    )
+    np.testing.assert_array_equal(model.B[:, :, 0], [[1, 0, 0], [0, 1, 0], [0, 0, 1]])
+    np.testing.assert_array_equal(model.B[:, :, 1], [[0, 0, 1], [1, 0, 0], [0, 1, 0]])
+    np.testing.assert_array_equal(model.B[:, :, 2], [[0, 1, 0], [0, 0, 1], [1, 0, 0]])
 
 
 def test_other_declared_axis_order_is_rejected(tmp_path: Path) -> None:
