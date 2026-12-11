@@ -1,0 +1,96 @@
+# AII sidecar — InstituteOS metadata. Schema: aii_platform.aii_sidecar
+meta:
+  sidecar_version: 1.2.1
+  updated: '2026-12-11'
+repo:
+  name: FEP_Evolution
+  slug: fep-evolution
+  full_name: ActiveInferenceInstitute/FEP_Evolution
+  description: Source, finite numerical methods, formal proofs and manuscript for
+    Recovering Classical Evolutionary Ecology from Generative Models.
+institute:
+  category: research-software
+  maturity: released
+  steward: Active Inference Institute
+ecosystem:
+  relations:
+  - repo: ActiveInferenceInstitute/InstituteOS
+    relation: referenced-by
+    note: Federated via the InstituteOS .aii manifest.
+  - repo: ActiveInferenceInstitute/Generalized_Notation_Notation
+    relation: depends-on
+    note: Reads authored GNN models through the pinned v6.0.0 source; pin in config/upstream_sources.json.
+  links:
+    github: https://github.com/ActiveInferenceInstitute/FEP_Evolution
+    doi: https://doi.org/10.5281/zenodo.24522522
+    monograph: https://zenodo.org/records/24522522/files/fep_evolution-0.1.0.pdf
+artifacts:
+- path: README.md
+  kind: doc
+  description: Monograph overview, findings and reproduction entry points.
+- path: CITATION.cff
+  kind: citation
+  description: Citation metadata.
+- path: LICENSE
+  kind: doc
+  description: Apache-2.0 license.
+- path: AGENTS.md
+  kind: doc
+  description: Agent guidance and the repository gate contract.
+- path: pyproject.toml
+  kind: code
+  description: Python package configuration (distribution fep-evolution).
+- path: src
+  kind: code
+  description: Source package for the numerical synthesis and analyses.
+- path: models
+  kind: data
+  description: Authored GNN models behind the results.
+- path: tests
+  kind: test
+  description: Test suite, including count, receipt and manuscript checks.
+- path: docs
+  kind: doc
+  description: Documentation tree, including the reproduction record.
+- path: formal
+  kind: data
+  description: Formal proofs and crosswalk material.
+- path: config
+  kind: data
+  description: Declared upstream pins and study configuration.
+- path: scripts
+  kind: code
+  description: Reproduction, verification and release utilities.
+provenance:
+  license: Apache-2.0
+  citation:
+    doi: 10.5281/zenodo.24522522
+    text: Friedman, D. A. Recovering Classical Evolutionary Ecology from Generative
+      Models (FEP_Evolution 0.1.0).
+  current_release: 0.1.0
+instituteos:
+  tags:
+  - evolutionary-ecology
+  - active-inference
+  - generative-models
+  - coarse-graining
+  - gnn
+  - python
+capabilities:
+- python-package
+- tested
+- gnn
+- manuscript
+- formal-proofs
+- documentation
+tasks:
+  test:
+    cmd: uv run --frozen --no-sync pytest tests/ --cov=src --cov-fail-under=90
+    description: Run the repository test suite with its configured coverage floor.
+docs:
+- README.md
+- AGENTS.md
+- docs/README.md
+- docs/AGENTS.md
+- docs/INTEGRATION.md
+schema: aii-sidecar/v1
