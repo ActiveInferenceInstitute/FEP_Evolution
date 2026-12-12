@@ -34,7 +34,7 @@ The downstream proof declarations reuse the real imported `FiniteLaw`, `FiniteKe
 - The policy identity uses the actual policy prior, EFE and posterior, under upstream `FullSupport`; real precision is mathematically unrestricted. A reproductive reading remains an external model assignment.
 - The expected-output identity uses the actual inference–action joint law, `FullSupport` and action-interface consistency. It is an arithmetic expectation under the supplied initial state and model transitions; an updated cue law, independent world identification and offspring interpretation are additional inputs.
 
-Admission of these declarations, the artifact hashes and the theorem and axiom inventory come from the fresh formal build and its negative controls for the exact source cut, not from this note. The remaining logarithmic candidate gap, sparse-channel equality refinement and complete reproductive-policy alignment keep their analytical status.
+Admission of these declarations, the artifact hashes and the theorem and axiom inventory come from the fresh formal build and its negative controls for the exact source cut, not from this note. The sparse transmission proof characterizes equality by constancy of reproductive weight among occupied ancestors sharing an output. The logarithmic candidate gap and complete reproductive-policy alignment keep their analytical status.
 
 ## Phenotypic switching and variable-environment growth
 

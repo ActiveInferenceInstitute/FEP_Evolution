@@ -93,12 +93,11 @@ tests use a declared numerical tolerance. Mathematical KL is infinite when
 the first law has unsupported mass; this follows the existing numerical
 probability contract. In contrast, the imported Lean `finiteKL` has totalized
 real division and does not encode extended-real support mismatch. The
-finite-log selection/candidate-gap identities and sparse output-channel
-conditional remainder are not proved in Lean. The
-joint-law theorem is narrower: under a strictly positive ancestral reference
-and shared channel, retaining ancestry and output preserves the selection
-KL contrast. It uses the actual upstream finite joint chain rule; it does not
-establish the marginal contraction or sparse equality criterion. See the
+finite-log selection and candidate-gap identities remain analytical. The
+Lean transmission proof allows nonnegative weights of positive mean and
+any shared finite channel. Selection and transmission preserve absolute
+continuity, so the conditional remainder is finite. Equality holds exactly
+when every output groups occupied ancestors of equal weight. See the
 explicit hypotheses and open obligations in [formal/README.md](../../formal/README.md).
 
 ## Stochastic transmission and the Price identity
@@ -214,10 +213,9 @@ The controller model is parsed through the existing hash-admitted imports from
 Its posterior and action scores are actually executed by that upstream's
 semantic runner. [fep_formal](https://github.com/ActiveInferenceInstitute/fep_formal)
 owns the imported formal foundations; this project owns its downstream
-selection–transmission theorems. The numerical KL and variational-gap identities
-for finite-log selection, candidate gaps, and sparse output-channel loss remain
-separately tested numerical methods, with their Lean obligations open. The
-extended target also uses actual imported model-level recognition, policy,
+selection–transmission theorems. The implementation tests the finite-log
+selection and candidate-gap identities independently of the formal
+sparse transmission result. The extended target also uses actual imported model-level recognition, policy,
 and infer-select-act constructions under the hypotheses stated above.
 [cognitive](https://github.com/ActiveInferenceInstitute/cognitive) and
 [Active_Inference_Ontology](https://github.com/ActiveInferenceInstitute/Active_Inference_Ontology)

@@ -29,10 +29,10 @@
     "verified_at": "2026-12-07T03:58:28.001062+00:00"
   },
   "fep_formal": {
-    "revision": "688354fe061a670f7f53b87804d0de2eb6c5859a",
+    "revision": "7a718848963203326d271d6f5bf261f1a3a71645",
     "repository": "ActiveInferenceInstitute/fep_formal",
-    "version": "2.1.0",
-    "revision_status": "verified main source after paired-read calibration PR 271 with release metadata for v2.1.0",
+    "version": "2.2.0",
+    "revision_status": "Verified main source for the finite feedback and channel results. Package metadata and the published software archive have separate identities.",
     "lean_toolchain": "leanprover/lean4:v4.36.0",
     "mathlib_revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
     "modules": [
@@ -42,6 +42,10 @@
       "information_geometry",
       "geometric_optimization",
       "controlled_markov",
+      "variational_duality",
+      "markov_blanket",
+      "native_blanket",
+      "decision_risk",
       "temporal_inference",
       "finite_markov_dynamics"
     ],
@@ -52,20 +56,30 @@
       "src/fep_formal/formal/finite_information.lean": "91bbd43b29d34f3db4a8e979a41a8a6f17ba39af75e58f1b3ac4c90c699207ec",
       "lean/FepSketches/active_inference.lean": "260417ac91c6e0b31b29212ce85c8d643a1ecb10909d4acafa0b53f5504cbf07",
       "src/fep_formal/formal/active_inference.lean": "260417ac91c6e0b31b29212ce85c8d643a1ecb10909d4acafa0b53f5504cbf07",
-      "lean/FepSketches/information_geometry.lean": "0b9fddad4758c9e165e9fe13f0fe4ddca57d71d025c92d85068b93835acab88f",
-      "src/fep_formal/formal/information_geometry.lean": "0b9fddad4758c9e165e9fe13f0fe4ddca57d71d025c92d85068b93835acab88f",
-      "lean/FepSketches/geometric_optimization.lean": "7b3a6c0313946b9708a472dcbe43e8678cec1f33e36c3b8873dcd29b57a4e1b0",
-      "src/fep_formal/formal/geometric_optimization.lean": "7b3a6c0313946b9708a472dcbe43e8678cec1f33e36c3b8873dcd29b57a4e1b0",
+      "lean/FepSketches/information_geometry.lean": "d35f7449b28a16363a49e073740754235347ede11a105373d229b51a191b535f",
+      "src/fep_formal/formal/information_geometry.lean": "d35f7449b28a16363a49e073740754235347ede11a105373d229b51a191b535f",
+      "lean/FepSketches/geometric_optimization.lean": "3226fd4ec390454c12e6b6404dbba7e5b482986667562b48b2caeadd8d3fe873",
+      "src/fep_formal/formal/geometric_optimization.lean": "3226fd4ec390454c12e6b6404dbba7e5b482986667562b48b2caeadd8d3fe873",
       "lean/lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
       "lean/lake-manifest.json": "2697ffddd1e028c0452543c172356302f33b0e18cfb38208a1dca1bb281458d1",
-      "pyproject.toml": "0889a9ecb6890e355d7456acc5330e8a26f1e6ac9d3239d3b4bd6848cc21320e",
-      "CITATION.cff": "6e96bcecd2613291110f9efb4b9bc48fa177843f8a1569c69641485c200b28da",
+      "pyproject.toml": "adaa2418277d739f0ae93b414118b62d60e6eba05eb1bfaab391506fb6423346",
+      "CITATION.cff": "aa646788d333f993327841bc711ff75e05238eb40d66bfbee514f095a6c85622",
       "lean/FepSketches/controlled_markov.lean": "6cf6aa0a04704074d38dba03663349833544ef24fda92e7ad0c6ae6e77eb659a",
       "src/fep_formal/formal/controlled_markov.lean": "6cf6aa0a04704074d38dba03663349833544ef24fda92e7ad0c6ae6e77eb659a",
-      "lean/FepSketches/temporal_inference.lean": "8e685f26f38e1a7cfe2a6cd01a3161f3683abcdb357f59b1d68f3f0b250e5baf",
-      "src/fep_formal/formal/temporal_inference.lean": "8e685f26f38e1a7cfe2a6cd01a3161f3683abcdb357f59b1d68f3f0b250e5baf",
+      "lean/FepSketches/temporal_inference.lean": "1bd6137e5a72efd84f71ab8be5cc4586d077ca6829dac02d626a9a0eccc78613",
+      "src/fep_formal/formal/temporal_inference.lean": "1bd6137e5a72efd84f71ab8be5cc4586d077ca6829dac02d626a9a0eccc78613",
       "lean/FepSketches/finite_markov_dynamics.lean": "4aba3bdbb7dee16d002fb1bebf9c952738e129f6b1458c7ae211e3d9a36a43f7",
-      "src/fep_formal/formal/finite_markov_dynamics.lean": "4aba3bdbb7dee16d002fb1bebf9c952738e129f6b1458c7ae211e3d9a36a43f7"
-    }
+      "src/fep_formal/formal/finite_markov_dynamics.lean": "4aba3bdbb7dee16d002fb1bebf9c952738e129f6b1458c7ae211e3d9a36a43f7",
+      "lean/FepSketches/variational_duality.lean": "60961b3fff6918884f9144d805e5f0b619561052b4e8f50bf0d4b61741579f9f",
+      "src/fep_formal/formal/variational_duality.lean": "60961b3fff6918884f9144d805e5f0b619561052b4e8f50bf0d4b61741579f9f",
+      "lean/FepSketches/markov_blanket.lean": "6e214ee37ba6525d1ca5b44130ceaf4b410e03a0bb18d9b3070c4f8b90280011",
+      "src/fep_formal/formal/markov_blanket.lean": "6e214ee37ba6525d1ca5b44130ceaf4b410e03a0bb18d9b3070c4f8b90280011",
+      "lean/FepSketches/native_blanket.lean": "75390e5966d433782ef1e6dd150a7079bcefac7208f0c0003dcc172a2ecc8860",
+      "src/fep_formal/formal/native_blanket.lean": "75390e5966d433782ef1e6dd150a7079bcefac7208f0c0003dcc172a2ecc8860",
+      "lean/FepSketches/decision_risk.lean": "0e7d1b306be7328b90245cabf0ce273b7a4208128ac81a61d1146b9ee3841530",
+      "src/fep_formal/formal/decision_risk.lean": "0e7d1b306be7328b90245cabf0ce273b7a4208128ac81a61d1146b9ee3841530"
+    },
+    "verification_url": "https://github.com/ActiveInferenceInstitute/fep_formal/commit/7a718848963203326d271d6f5bf261f1a3a71645",
+    "verified_at": "2026-12-12T02:34:11.874137+00:00"
   }
 }
