@@ -165,13 +165,13 @@
       "name": "Lean",
       "version": "4.36.0",
       "policy": "current-upstream-pin",
-      "authority": "https://github.com/ActiveInferenceInstitute/fep_formal/blob/688354fe061a670f7f53b87804d0de2eb6c5859a/lean/lean-toolchain"
+      "authority": "https://github.com/ActiveInferenceInstitute/fep_formal/blob/7a718848963203326d271d6f5bf261f1a3a71645/lean/lean-toolchain"
     },
     {
       "name": "Mathlib",
       "version": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
       "policy": "current-upstream-pin",
-      "authority": "https://github.com/ActiveInferenceInstitute/fep_formal/blob/688354fe061a670f7f53b87804d0de2eb6c5859a/lean/lake-manifest.json"
+      "authority": "https://github.com/ActiveInferenceInstitute/fep_formal/blob/7a718848963203326d271d6f5bf261f1a3a71645/lean/lake-manifest.json"
     },
     {
       "name": "docxology/template",

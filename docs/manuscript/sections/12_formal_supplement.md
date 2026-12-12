@@ -6,17 +6,17 @@ FEP_Formal [@fepformal2026] supplies the following exact foundational interfaces
 
 {{formal.direct_imports}}
 
-The pinned closure also contains {{formal.transitive_imports}}, which enters through the upstream import chain rather than a downstream import and has no downstream use. The information-geometry and geometric-optimization modules are reference-checked only. The target prints a declaration from each, and no downstream proof depends on either module.
+The pinned closure also contains {{formal.transitive_imports}}, which enter through the upstream import chain. The downstream target does not import them directly. The information-geometry and geometric-optimization modules are reference-checked only. The target prints a declaration from each, and no downstream proof depends on either module.
 
 {{formal.imports}}
 
 ## Qualified foundations and downstream results
 
-The formal target uses probability, finite information, active-inference, temporal-inference, and finite Markov dynamics foundations from the qualified fep_formal revision:
+The formal target uses probability, finite information, decision risk, active-inference, temporal-inference, and finite Markov dynamics foundations from the qualified fep_formal revision:
 
 {{sources.formal_commit}}
 
-The paired-read, Doob, smoothing, and coarse-block theorems depend on upstream declarations that were added after the {{formal.release_version}} release. These declarations are present at the pinned revision and absent from the tagged release archive, so the archive alone does not supply them.
+The pinned source declares software version {{formal.release_version}}. The software DOI identifies an earlier archive. The paired-read, Doob, smoothing, coarse-block, and sparse transmission proofs require declarations from the pinned source that the earlier archive lacks.
 
 Downstream results use a finite probability carrier, nonnegative reproductive weights, and positive mean output. The admitted theorem inventory is generated from the formal target:
 
@@ -96,7 +96,7 @@ The likelihood bridge now instantiates the actual imported generative model. `li
 
 ### Joint information and proof admission
 
-`selection_joint_information_preserved` uses the actual upstream finite KL chain rule. With a strictly positive ancestral reference and strictly positive shared channel, the paired ancestor–output law retains the selected-to-ancestor KL contrast. Discarding ancestry changes the comparison. The sparse output-channel remainder and equality criterion in Equation {{eqref.transmission_information_loss}} remain analytical refinements.
+`selection_joint_information_preserved` applies the joint chain rule under strict positivity. `selection_joint_sparse` removes that restriction using `selection_support`. On discarding ancestry, `transmission_loss` and `transmission_contracts` give the conditional remainder in Equation {{eqref.transmission_information_loss}} and its nonnegativity. The equality theorems characterize a sufficient output by agreement of ancestor posteriors, recovery of both distributions by the same reverse kernel, or constancy of reproductive weight among occupied ancestors sharing each output.
 
 The source inventory identifies the declarations. Admission is recorded in the fresh-import receipt. The native runner checks pinned source bytes, freshly compiles selected upstream modules into a downstream overlay, compiles the downstream target, and requires an axiom report for every declared theorem or lemma. Admission permits only the stated standard foundational axioms and rejects missing or duplicate reports and additional axioms. A false proposition must fail compilation. A separate control deliberately compiles a theorem using an untrusted axiom and must then fail admission. The receipt hashes the actual compiler and generated project objects, including auxiliary Lean objects. Transitive dependencies use the qualified build cache. Compiler acceptance and the negative controls apply to the selected source, toolchain and imported foundations.
 
@@ -104,7 +104,7 @@ The source inventory identifies the declarations. Admission is recorded in the f
 
 The upstream real-valued, totalized finite-divergence definition differs from ordinary extended-real Kullback–Leibler divergence on support violations. The numerical code uses the extended-real convention. Their logarithmic formulas can be compared only under the corresponding positivity assumptions; agreement on supported laws does not license an equivalence on disjoint support. For disjoint point masses the pinned totalized divergence evaluates to one, while extended-real divergence is infinite; the posterior-form free energy inherits the finite value.
 
-The model-level VFE equality theorems require positive evidence but allow a sparse posterior in the upstream totalized finite-KL carrier. Ordinary KL is finite when recognition is absolutely continuous with respect to the posterior and infinite otherwise. The new joint-information theorem instead imposes strictly positive reference atoms and channel entries. These are different support contracts and must not be interchanged. The supported logarithmic candidate-gap formula and complete reproductive-policy alignment criterion retain their analytical status.
+The model-level VFE equality theorems require positive evidence but allow a sparse posterior in the upstream totalized finite-KL carrier. Ordinary KL is finite when recognition is absolutely continuous with respect to the posterior and infinite otherwise. For the transmission results, selection itself ensures that every occupied selected atom has positive ancestral probability. A shared channel preserves this support inclusion. The supported logarithmic candidate-gap formula and complete reproductive-policy alignment criterion retain their analytical status.
 
 A variational-free-energy expression defined through posterior divergence and surprisal does not independently derive a joint-energy formula merely by stating its bound. The numerical controls evaluate independent finite expressions. Likewise, expected-free-energy decompositions carry support hypotheses, replicator tangency alone does not establish convergence of an ordinary differential equation, and a natural-gradient interpretation depends on the stated geometric representation.
 

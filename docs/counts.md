@@ -35,13 +35,13 @@ Authored models in total: 14.
 
 | Quantity | Value |
 |---|---|
-| Theorems | 101 |
+| Theorems | 108 |
 | Lemmas | 0 |
 | Definitions | 16 |
 | Abbreviations | 1 |
 | Structures, inductive types and classes | 0 |
 | Unfinished proofs | 0 |
-| Upstream modules | `finite_probability`, `finite_information`, `active_inference`, `information_geometry`, `geometric_optimization`, `controlled_markov`, `temporal_inference`, `finite_markov_dynamics` |
+| Upstream modules | `finite_probability`, `finite_information`, `active_inference`, `information_geometry`, `geometric_optimization`, `controlled_markov`, `variational_duality`, `markov_blanket`, `native_blanket`, `decision_risk`, `temporal_inference`, `finite_markov_dynamics` |
 
 ## Manuscript and sources
 
@@ -107,7 +107,7 @@ Required outputs by suffix:
 | Source | Repository | Revision | Version |
 |---|---|---|---|
 | GNN | `ActiveInferenceInstitute/Generalized_Notation_Notation` | `574a43ed25670d52e1e6c0a8418ab25cb2f47041` | 6.0.0 |
-| fep_formal | `ActiveInferenceInstitute/fep_formal` | `688354fe061a670f7f53b87804d0de2eb6c5859a` | 2.1.0 |
+| fep_formal | `ActiveInferenceInstitute/fep_formal` | `7a718848963203326d271d6f5bf261f1a3a71645` | 2.2.0 |
 | Ontology | `ActiveInferenceInstitute/Active_Inference_Ontology` | `bf0a5cc0a6d2e9804b98ee6475b7327384843e8a` | none |
 | Cognitive | `ActiveInferenceInstitute/cognitive` | `1898b520129a200786b2f190a33da49c05762d9a` | none |
 | Template | `docxology/template` | `b0bb1b2f8e8b97d2e4b05315b8682e25fe4df0f4` | none |

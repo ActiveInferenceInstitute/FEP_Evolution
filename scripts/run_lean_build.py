@@ -15,7 +15,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-UPSTREAM_REV = "688354fe061a670f7f53b87804d0de2eb6c5859a"
+UPSTREAM_REV = "7a718848963203326d271d6f5bf261f1a3a71645"
 MATHLIB_REV = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
 MODULES = (
     "finite_probability",
@@ -24,6 +24,10 @@ MODULES = (
     "information_geometry",
     "geometric_optimization",
     "controlled_markov",
+    "variational_duality",
+    "markov_blanket",
+    "native_blanket",
+    "decision_risk",
     "temporal_inference",
     "finite_markov_dynamics",
 )

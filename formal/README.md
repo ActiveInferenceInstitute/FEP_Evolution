@@ -1,9 +1,10 @@
 # Downstream finite evolution proofs
 
 `Evolution.lean` imports upstream `FepSketches` modules: finite probability,
-finite information, active inference, information geometry, geometric optimization,
-temporal inference, and finite Markov dynamics. The upstream `controlled_markov`
-module enters through their closure. The runner's project import closure is the
+finite information, decision risk, active inference, information geometry,
+geometric optimization, temporal inference, and finite Markov dynamics.
+The upstream `controlled_markov`, `variational_duality`, `markov_blanket`, and
+`native_blanket` modules enter through their closure. The runner's project import closure is the
 `modules` list of the `fep_formal` entry in `config/upstream_sources.json`, and
 [the counts record](../docs/counts.md) reports its length and the declaration
 counts of this file.
@@ -63,6 +64,9 @@ compiler and axiom-control receipt for the exact source hash.
 | `selection_mutation_changed_evaluation` | Mean change splits into fixed-weight variance gain, transmission, and descendant mean change in the evaluation function. Parent and descendant evaluation functions share a carrier. | `FiniteKernel.predictive`, existing downstream variance/Price results |
 | `selection_mutation_potential_nondecreasing` | Mean potential is nondecreasing if its selection covariance is nonnegative and every kernel row has expected potential at least its parent's potential. Neither condition is automatic. | Normalized kernel and downstream Price accounting |
 | `selection_joint_information_preserved` | Applying a shared channel while retaining the ancestral coordinate preserves the KL contrast between selected and ancestral laws. The reference ancestral law and every channel entry are strictly positive. | `FiniteInformation.finiteKL_joint_chain_rule` and `finiteKL_self` |
+| `selection_support`, `selection_joint_sparse` | Nonnegative weights of positive mean give a selected law supported on the prior. Keeping ancestry preserves KL through any common finite channel. | `DecisionRisk.finiteKL_joint_chain_of_relativeSupport` |
+| `transmission_loss`, `transmission_contracts` | Discarding ancestry loses exactly the selected-output average KL of ancestor posteriors. | `DecisionRisk.finiteKL_gap_eq_posterior` |
+| `transmission_eq_iff_posterior`, `transmission_eq_iff_recovery`, `transmission_eq_iff_weights` | Loss vanishes exactly when posteriors agree on selected outputs of positive mass, when a shared reverse kernel recovers the ancestral and selected laws, or when weights coincide across occupied ancestors sharing an output. | `DecisionRisk.finiteKL_eq_iff_posterior`, `DecisionRisk.finiteKL_eq_iff_common_reverse`, and the Bayes joint identity |
 | `likelihood_selection_attains_vfe` | Selection of the actual model-predicted state law by its outcome likelihood attains the model's posterior-form VFE bound. The observed outcome has positive predictive mass. | `ActiveInference.GenerativeModel`, `posteriorState`, `variationalFreeEnergy_posterior` |
 | `likelihood_selection_unique_vfe` | Recognition attains that bound if and only if it equals the likelihood-selected state law. Positive evidence suffices even when the posterior is sparse, under upstream totalized finite KL. | `variationalFreeEnergy_eq_surprisal_iff` |
 | `policy_posterior_eq_selection` | The actual posterior policy law is selection of the actual policy prior by exponential negative EFE weights. Upstream `FullSupport` is explicit; precision may be any real number. | `policyPosterior`, `policyPartition_pos`, `expectedFreeEnergy` |
@@ -89,10 +93,14 @@ for that cue. A biological offspring interpretation needs nonnegative output;
 expected logarithmic growth needs positivity and further temporal assumptions.
 No world-model identification or reproductive optimality follows.
 
-The joint-information result retains ancestry and transmitted output.
-It does not establish a sparse-channel data-processing theorem for the output
-marginal, nor the conditional-KL remainder and equality criterion developed
-analytically elsewhere. Those obligations remain separate.
+The sparse transmission proofs allow zero prior mass, zero weights and
+zero channel entries. An output seen only under the prior contributes
+nothing to the conditional remainder. Every occupied ancestor capable
+of generating that output then has zero weight. Assigning a weight to
+each output that agrees with every contributing ancestor therefore
+handles stochastic overlap and outputs lost under selection.
+The reverse kernel recovers probability laws. It need not recover
+individual ancestral identities.
 
 ## Census covariance, trait projections, and stochastic output
 
@@ -266,13 +274,11 @@ upstream checkout.
 ## Current software identity and native information interface
 
 The admitted main-branch source snapshot is the canonical implementation
-recorded in `config/upstream_sources.json`, with its verification time. Upstream `CITATION.cff` still declares the software version
-recorded in that file and a release date before the pinned commit. Its software DOI
-[10.5281/zenodo.23196891](https://doi.org/10.5281/zenodo.23196891) is the concept
-DOI. The archive of that version is
-[10.5281/zenodo.23631895](https://doi.org/10.5281/zenodo.23631895). The pinned
-source commit postdates them: it follows the tagged release by many commits and
-contains declarations that the release archive lacks. Its preferred
+recorded in `config/upstream_sources.json`, with its verification time. Upstream
+`CITATION.cff` declares the software version recorded in that file. Its
+[concept DOI](https://doi.org/10.5281/zenodo.23196891) covers the software.
+The [archived software](https://doi.org/10.5281/zenodo.23631895) predates
+the pinned source and lacks declarations used here. Its preferred
 article citation uses
 [10.5281/zenodo.23607007](https://doi.org/10.5281/zenodo.23607007).
 The modules of the import closure, toolchain file and Lake manifest match

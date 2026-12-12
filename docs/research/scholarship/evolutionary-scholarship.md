@@ -71,9 +71,9 @@ evidence that this finite kernel equals a measured mutation process.
 
 ## FEP_Formal source identity and precise import boundary
 
-The software citation `fepformal2026` follows the admitted
-`CITATION.cff` at the admitted revision:
-Daniel Ari Friedman, `fep_formal` software (its title is in that file), software DOI `10.5281/zenodo.23631895` (the archive of the declared version; the concept DOI is `10.5281/zenodo.23196891`).
+The software citation `fepformal2026` identifies Daniel Ari Friedman's
+`fep_formal` software. The software DOI `10.5281/zenodo.23631895` identifies
+an earlier archive. The concept DOI is `10.5281/zenodo.23196891`.
 The admitted source revision is the `fep_formal` row of the
 [generated pins](../../reproduction/current-reproduction.md#upstream-source-identities); this revision, rather than the version
 label alone, binds the module statements below. The CFF also contains a separate
@@ -82,7 +82,7 @@ is explicitly for the software, not a claim to have reviewed that article.
 
 The actual imports in [formal/Evolution.lean](../../../formal/Evolution.lean) are
 `FepSketches.finite_probability`, `FepSketches.finite_information`,
-`FepSketches.active_inference`, `FepSketches.information_geometry`,
+`FepSketches.decision_risk`, `FepSketches.active_inference`, `FepSketches.information_geometry`,
 `FepSketches.geometric_optimization`, `FepSketches.temporal_inference` and
 `FepSketches.finite_markov_dynamics`; the table below maps the modules that carry the equations of this note.
 
@@ -90,6 +90,7 @@ The actual imports in [formal/Evolution.lean](../../../formal/Evolution.lean) ar
 |---|---|---|
 | Posterior times evidence equals prior times likelihood | `FEP.FiniteKernel.posterior_mul_predictive`, `finite_probability.lean` | Finite normalized law and kernel, positive predictive probability of the observed outcome. The local `Evolution.selection_eq_posterior` additionally chooses fitness equal to that likelihood. |
 | \(D_{\rm KL}(p\Vert q)=H(p,q)-H(p)\) | `FEP.FiniteInformation.finiteKL_eq_crossEntropy_sub_entropy`, `finite_information.lean` | Finite normalized laws and strictly positive reference mass at every point. The condition prevents interpreting totalized real logarithms at zero as ordinary extended-real KL. |
+| Selection information lost through a shared channel | `FEP.DecisionRisk.finiteKL_gap_eq_posterior`, `decision_risk.lean` | Selection with nonnegative weights of positive mean supplies the required support inclusion. The conditional remainder applies to a common finite channel, including sparse transmission. |
 | EFE equals preference risk plus likelihood ambiguity | `FEP.ActiveInference.expectedFreeEnergy_eq_risk_add_ambiguity`, `active_inference.lean` | A `GenerativeModel` with `FullSupport`: positive predicted states, predicted outcomes and preferences. EFE is defined as pragmatic cost minus mutual information; the epistemic sign is a definition, not a universal theorem about evolution. |
 | Replicator vector is a categorical natural gradient | `FEP.GeometricOptimization.replicator_naturalGradient_equivalence`, `geometric_optimization.lean` | A `CategoricalFisherCarrier` certifies positive law and Fisher lowering on simplex tangents. The result identifies the vector with the natural gradient of centered fitness; it is not a theorem about every mutation-selection process or a discrete solver's convergence. |
 
@@ -98,15 +99,19 @@ The modules and citation file are pinned at the admitted revision:
 <!-- generated:fep-formal-files -->
 | Admitted file |
 |---|
-| [`lean/FepSketches/finite_probability.lean`](https://github.com/ActiveInferenceInstitute/fep_formal/blob/688354fe061a670f7f53b87804d0de2eb6c5859a/lean/FepSketches/finite_probability.lean) |
-| [`lean/FepSketches/finite_information.lean`](https://github.com/ActiveInferenceInstitute/fep_formal/blob/688354fe061a670f7f53b87804d0de2eb6c5859a/lean/FepSketches/finite_information.lean) |
-| [`lean/FepSketches/active_inference.lean`](https://github.com/ActiveInferenceInstitute/fep_formal/blob/688354fe061a670f7f53b87804d0de2eb6c5859a/lean/FepSketches/active_inference.lean) |
-| [`lean/FepSketches/information_geometry.lean`](https://github.com/ActiveInferenceInstitute/fep_formal/blob/688354fe061a670f7f53b87804d0de2eb6c5859a/lean/FepSketches/information_geometry.lean) |
-| [`lean/FepSketches/geometric_optimization.lean`](https://github.com/ActiveInferenceInstitute/fep_formal/blob/688354fe061a670f7f53b87804d0de2eb6c5859a/lean/FepSketches/geometric_optimization.lean) |
-| [`CITATION.cff`](https://github.com/ActiveInferenceInstitute/fep_formal/blob/688354fe061a670f7f53b87804d0de2eb6c5859a/CITATION.cff) |
-| [`lean/FepSketches/controlled_markov.lean`](https://github.com/ActiveInferenceInstitute/fep_formal/blob/688354fe061a670f7f53b87804d0de2eb6c5859a/lean/FepSketches/controlled_markov.lean) |
-| [`lean/FepSketches/temporal_inference.lean`](https://github.com/ActiveInferenceInstitute/fep_formal/blob/688354fe061a670f7f53b87804d0de2eb6c5859a/lean/FepSketches/temporal_inference.lean) |
-| [`lean/FepSketches/finite_markov_dynamics.lean`](https://github.com/ActiveInferenceInstitute/fep_formal/blob/688354fe061a670f7f53b87804d0de2eb6c5859a/lean/FepSketches/finite_markov_dynamics.lean) |
+| [`lean/FepSketches/finite_probability.lean`](https://github.com/ActiveInferenceInstitute/fep_formal/blob/7a718848963203326d271d6f5bf261f1a3a71645/lean/FepSketches/finite_probability.lean) |
+| [`lean/FepSketches/finite_information.lean`](https://github.com/ActiveInferenceInstitute/fep_formal/blob/7a718848963203326d271d6f5bf261f1a3a71645/lean/FepSketches/finite_information.lean) |
+| [`lean/FepSketches/active_inference.lean`](https://github.com/ActiveInferenceInstitute/fep_formal/blob/7a718848963203326d271d6f5bf261f1a3a71645/lean/FepSketches/active_inference.lean) |
+| [`lean/FepSketches/information_geometry.lean`](https://github.com/ActiveInferenceInstitute/fep_formal/blob/7a718848963203326d271d6f5bf261f1a3a71645/lean/FepSketches/information_geometry.lean) |
+| [`lean/FepSketches/geometric_optimization.lean`](https://github.com/ActiveInferenceInstitute/fep_formal/blob/7a718848963203326d271d6f5bf261f1a3a71645/lean/FepSketches/geometric_optimization.lean) |
+| [`CITATION.cff`](https://github.com/ActiveInferenceInstitute/fep_formal/blob/7a718848963203326d271d6f5bf261f1a3a71645/CITATION.cff) |
+| [`lean/FepSketches/controlled_markov.lean`](https://github.com/ActiveInferenceInstitute/fep_formal/blob/7a718848963203326d271d6f5bf261f1a3a71645/lean/FepSketches/controlled_markov.lean) |
+| [`lean/FepSketches/temporal_inference.lean`](https://github.com/ActiveInferenceInstitute/fep_formal/blob/7a718848963203326d271d6f5bf261f1a3a71645/lean/FepSketches/temporal_inference.lean) |
+| [`lean/FepSketches/finite_markov_dynamics.lean`](https://github.com/ActiveInferenceInstitute/fep_formal/blob/7a718848963203326d271d6f5bf261f1a3a71645/lean/FepSketches/finite_markov_dynamics.lean) |
+| [`lean/FepSketches/variational_duality.lean`](https://github.com/ActiveInferenceInstitute/fep_formal/blob/7a718848963203326d271d6f5bf261f1a3a71645/lean/FepSketches/variational_duality.lean) |
+| [`lean/FepSketches/markov_blanket.lean`](https://github.com/ActiveInferenceInstitute/fep_formal/blob/7a718848963203326d271d6f5bf261f1a3a71645/lean/FepSketches/markov_blanket.lean) |
+| [`lean/FepSketches/native_blanket.lean`](https://github.com/ActiveInferenceInstitute/fep_formal/blob/7a718848963203326d271d6f5bf261f1a3a71645/lean/FepSketches/native_blanket.lean) |
+| [`lean/FepSketches/decision_risk.lean`](https://github.com/ActiveInferenceInstitute/fep_formal/blob/7a718848963203326d271d6f5bf261f1a3a71645/lean/FepSketches/decision_risk.lean) |
 <!-- /generated:fep-formal-files -->
 
 These are source-level mappings. Actual Lean build and axiom receipts must be

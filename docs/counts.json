@@ -70,7 +70,7 @@
   },
   "formal": {
     "file": "formal/Evolution.lean",
-    "theorems": 101,
+    "theorems": 108,
     "lemmas": 0,
     "definitions": 16,
     "abbreviations": 1,
@@ -83,6 +83,10 @@
       "information_geometry",
       "geometric_optimization",
       "controlled_markov",
+      "variational_duality",
+      "markov_blanket",
+      "native_blanket",
+      "decision_risk",
       "temporal_inference",
       "finite_markov_dynamics"
     ]
@@ -151,9 +155,9 @@
     },
     "fep_formal": {
       "repository": "ActiveInferenceInstitute/fep_formal",
-      "revision": "688354fe061a670f7f53b87804d0de2eb6c5859a",
-      "version": "2.1.0",
-      "verified_at": null
+      "revision": "7a718848963203326d271d6f5bf261f1a3a71645",
+      "version": "2.2.0",
+      "verified_at": "2026-12-12T02:34:11.874137+00:00"
     },
     "lean_toolchain": "leanprover/lean4:v4.36.0",
     "mathlib_revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
