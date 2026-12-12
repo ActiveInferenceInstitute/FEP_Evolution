@@ -810,7 +810,7 @@ def render_symbol_table() -> str:
     """Full catalog; an em dash marks an unregistered orientation or units."""
     rows = [
         "| Symbol | Meaning | Domain | Orientation | Units |",
-        "|--|-----------|-----|------------|----|",
+        "|---|-----------|------|----------|----|",
     ]
     rows.extend(
         f"| ${s.tex}$ | {s.meaning} | {s.domain} | {s.orientation or _BLANK} | {s.units or _BLANK} |"
