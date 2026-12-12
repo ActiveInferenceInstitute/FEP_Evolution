@@ -48,7 +48,7 @@ This is an average under the agent's predictive law. Conditioning on a cue requi
 
 ### Selection information retained by an output readout
 
-When the same strictly positive output channel is attached to a selected law and an ancestral law and the joint retains ancestry, the ancestral relative entropy is preserved in the joint law. A sufficient readout can retain that information after ancestry is discarded. Equation {{eqref.transmission_information_loss}} states the information loss for the output-only comparison, with its own support and equality conditions [@csiszar1975] [@blackwell1953].
+We pass the selected and ancestral laws through the same finite channel. Retaining ancestry alongside the output preserves the original relative entropy even if some channel entries vanish. Equation {{eqref.transmission_information_loss}} gives the loss when we retain only the output and identifies when that readout is sufficient for the selection contrast [@csiszar1975] [@blackwell1953].
 
 ### Controls that separate cue accuracy from reproduction and inheritance
 

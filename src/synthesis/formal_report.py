@@ -18,6 +18,7 @@ _UPSTREAM_PREFIX: Final = "FepSketches."
 MODULE_NAMESPACE: Final[dict[str, str]] = {
     "finite_probability": "FiniteLaw",
     "finite_information": "FiniteInformation",
+    "decision_risk": "DecisionRisk",
     "active_inference": "ActiveInference",
     "information_geometry": "InformationGeometry",
     "geometric_optimization": "GeometricOptimization",
@@ -39,7 +40,6 @@ class CrosswalkRow:
 
 PARTIAL: Final = "Compiled in part"
 TOTALIZED: Final = "Totalized finite"
-EXTENDED: Final = "Extended-real"
 NOT_APPLICABLE: Final = "Not applicable"
 
 CROSSWALK: Final[tuple[CrosswalkRow, ...]] = (
@@ -243,10 +243,17 @@ CROSSWALK: Final[tuple[CrosswalkRow, ...]] = (
     ),
     CrosswalkRow(
         "transmission_information_loss",
-        (),
-        "Sparse channel, output marginal remainder",
-        EXTENDED,
-        "Analytical",
+        (
+            "selection_joint_sparse",
+            "transmission_loss",
+            "transmission_contracts",
+            "transmission_eq_iff_posterior",
+            "transmission_eq_iff_recovery",
+            "transmission_eq_iff_weights",
+        ),
+        "Sparse shared channel, nonnegative weights and positive mean",
+        TOTALIZED,
+        "Compiled",
     ),
     CrosswalkRow(
         "rg_closure",
@@ -319,7 +326,15 @@ DISPLAY_THEOREMS: Final[dict[str, tuple[str, ...]]] = {
     "rg_future_evidence_factorization": ("smoothingNormalizer_preserved_forall_iff",),
     "rg_marked_closure": ("weighted_block_preservation_iff_rowwise",),
     "rg_survival_closure": ("weighted_block_preservation_iff_rowwise",),
-    "transmission_information_loss": ("selection_joint_information_preserved",),
+    "transmission_information_loss": (
+        "selection_joint_information_preserved",
+        "selection_joint_sparse",
+        "transmission_loss",
+        "transmission_contracts",
+        "transmission_eq_iff_posterior",
+        "transmission_eq_iff_recovery",
+        "transmission_eq_iff_weights",
+    ),
 }
 
 
@@ -492,7 +507,13 @@ def formal_values(
             "Joint-law information preservation",
             "finite_information",
             "FEP.FiniteInformation.finiteKL_joint_chain_rule",
-            "The downstream selection_joint_information_preserved theorem applies the actual upstream chain rule to the selected and ancestral laws passed through a channel while retaining ancestry. Strict positivity of the ancestral reference and channel licenses this logarithmic identity. It does not prove data processing for the output marginal or the sparse-channel conditional remainder.",
+            "The downstream selection_joint_information_preserved theorem applies the actual upstream chain rule to the selected and ancestral laws passed through a channel while retaining ancestry. Strict positivity of the ancestral reference and channel licenses this logarithmic identity.",
+        ),
+        (
+            "Selection through sparse transmission",
+            "decision_risk",
+            "FEP.DecisionRisk.finiteKL_gap_eq_posterior",
+            "Nonnegative weights of positive mean preserve absolute continuity with respect to the ancestral law. The output loss is the average divergence of ancestor posteriors under the selected output law. Null outputs contribute nothing.",
         ),
         (
             "Information geometry",
@@ -608,7 +629,7 @@ def formal_values(
     )
     version = formal_pin.get("version")
     if not isinstance(version, str):
-        raise TypeError("Missing formal release version")
+        raise TypeError("Missing formal source version")
     add(
         "formal.release_version",
         "v" + version,

@@ -216,22 +216,21 @@ transmission preserves it.
 The numerical API computes the difference between ancestral and transmitted
 divergences. An independent test computes the conditional remainder directly
 for identity, sufficient and mixed partitions, and erasure, including an
-unoccupied output. The conditional remainder and equality criterion remain
-analytical results with numerical controls outside the admitted Lean inventory.
+unoccupied output. A separate control uses direct weights to test an output
+reachable only before selection and an overlap that produces positive loss.
 
-The current upstream owner already supplies
-`FEP.FiniteInformation.finiteKL_joint_chain_rule` and
-`FEP.FiniteInformation.finiteKL_prior_le_joint`. Their hypotheses require a
-strictly positive reference prior and every reference-kernel entry to be
-strictly positive. Sparse, identity, deterministic-partition, and many
-erasure channels require additional support handling. The new downstream
-`selection_joint_information_preserved` declaration now uses this chain rule:
-with a strictly positive ancestral reference and a strictly positive shared
-channel, retaining ancestry and output preserves the selected-to-ancestor
-KL contrast. This is the first joint factorization in the derivation above,
-under stronger support hypotheses. It does not establish the output-marginal
-remainder or its equality condition for sparse channels. A next proof must
-address occupied support explicitly rather than remove the existing hypotheses.
+The Lean proof starts from general nonnegative reproductive weights of
+positive mean. `selection_support` gives \(q\ll p\). The relative-support
+chain rule gives joint preservation, and
+`FEP.DecisionRisk.finiteKL_gap_eq_posterior` gives the displayed loss.
+The theorem `transmission_eq_iff_weights` identifies a weight per output,
+\(v_h=\bar w(Kq)_h/(Kp)_h\) whenever \((Kp)_h>0\).
+Loss vanishes exactly when \(w_g=v_h\) for every pair with
+\(p_g K_{hg}>0\). This includes outputs with zero selected mass, where
+every contributing ancestor has weight zero. Outputs absent even from
+the ancestral law impose no constraint. The same criterion permits a
+common reverse kernel to reconstruct the ancestral and selected laws. This need not
+identify which ancestor produced a particular descendant.
 
 ## Changing the function used to evaluate fitness
 
@@ -313,7 +312,10 @@ determines which are admitted for a given source cut.
 | `transmittedTrait_comp` | Successive normalized finite kernels and a real descendant observable | Compositional total expectation on possibly different carriers |
 | `selection_mutation_changed_evaluation` | Admissible selection and a normalized same-carrier kernel; supplied earlier and later evaluations | Variance gain, fixed-evaluation transmission, and changed-evaluation terms; no sign for the latter terms |
 | `selection_mutation_potential_nondecreasing` | Admissible selection, nonnegative covariance with the potential, and every row's expected potential at least its parental value | Nondecreasing mean potential under those sufficient assumptions |
-| `selection_joint_information_preserved` | Admissible selection; strictly positive ancestral reference and strictly positive shared channel | KL contrast preserved on the paired ancestor–output carrier; no sparse output-marginal contraction/equality proof |
+| `selection_joint_information_preserved` | Admissible selection; strictly positive ancestral reference and strictly positive shared channel | KL contrast preserved on the paired ancestor–output carrier |
+| `selection_support`, `selection_joint_sparse` | Nonnegative weights of positive mean and any shared finite channel | Relative support of selection and joint KL preservation |
+| `transmission_loss`, `transmission_contracts` | Same hypotheses, arbitrary fallback probability laws for undefined conditionals | Exact conditional remainder and output contraction |
+| `transmission_eq_iff_posterior`, `transmission_eq_iff_recovery`, `transmission_eq_iff_weights` | Same hypotheses | Equivalence of zero loss, posterior agreement on occupied selected outputs, common reverse recovery and constancy of weights for occupied ancestors sharing an output |
 | `likelihood_selection_attains_vfe`, `likelihood_selection_unique_vfe` | Actual upstream generative model, policy, and outcome with positive predictive evidence | Likelihood-selected model prediction attains and uniquely identifies its posterior-form VFE bound in the upstream totalized finite-KL carrier |
 | `policy_posterior_eq_selection` | Actual upstream generative model and `FullSupport`; any real precision | Exact prior-weighted exponential-EFE policy reweighting; no reproductive objective identification |
 | `infer_select_act_expected_output` | Actual upstream `FullSupport` model, a consistent `ActionInterface`, and a separately supplied action–state output | Arithmetic model-predictive output expectation; no world-model, long-run growth, or offspring-optimality claim |
@@ -342,10 +344,7 @@ because an additional equation, imported name, or numerical witness is added.
    and `finiteKL_eq_zero_iff` then supply minimization and uniqueness within the
    supported simplex. These target statements remain unadmitted until compiled
    and individually axiom audited.
-6. Establish occupied output support and supported ancestral conditionals for
-   a common channel. Extend or specialize the upstream joint chain rule to
-   handle zero entries, derive contraction, and prove the equality criterion.
-7. Keep the mathematical support theorem separate from floating-point support
+6. Keep the mathematical support theorem separate from floating-point support
    loss. Log-space residuals, overflow refusals, and underflow controls belong
    to implementation validation; a real-number identity alone does not verify
    the numerical algorithm.

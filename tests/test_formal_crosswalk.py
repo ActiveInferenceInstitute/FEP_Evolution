@@ -7,6 +7,7 @@ import pytest
 from synthesis.formal_report import (
     CROSSWALK,
     DISPLAY_THEOREMS,
+    TOTALIZED,
     CrosswalkRow,
     crosswalk_table,
     lean_direct_imports,
@@ -66,11 +67,20 @@ def test_status_classes_follow_the_evidence():
         r for r in CROSSWALK if "selection_joint_information_preserved" in r.theorems
     ]
     solver = [r for r in CROSSWALK if r.status == "Numerical"]
-    # Then the sparse remainder is analytical, the joint law compiled, solvers numerical
-    assert [r.status for r in sparse] == ["Analytical"]
+    # Then sparse loss and equality have compiled counterparts with explicit support
+    assert [r.status for r in sparse] == ["Compiled"]
+    assert sparse[0].divergence == TOTALIZED
+    assert {
+        "selection_joint_sparse",
+        "transmission_loss",
+        "transmission_contracts",
+        "transmission_eq_iff_posterior",
+        "transmission_eq_iff_recovery",
+        "transmission_eq_iff_weights",
+    } == set(sparse[0].theorems)
     assert [r.status for r in joint] == ["Compiled"]
     assert solver
-    assert all(not r.theorems for r in solver + sparse)
+    assert all(not r.theorems for r in solver)
     # And one table row exists per crosswalk entry beneath the header pair
     assert len(lines) == len(CROSSWALK) + 2
     assert lines[2].startswith("| \\eqref{eq:selection} |")
@@ -130,6 +140,8 @@ def test_direct_imports_and_reference_checked_modules_follow_the_source():
     used = proof_used_modules(LEAN)
     # When imports are classified by namespace use outside #check lines
     # Then the geometric modules are reference-checked and the rest are used
+    assert "FepSketches.decision_risk" in direct
+    assert "decision_risk" in used
     assert "FepSketches.temporal_inference" in direct
     assert "FepSketches.finite_markov_dynamics" in direct
     assert "information_geometry" not in used
