@@ -15,7 +15,7 @@ from synthesis.evolutionary_information import (
     transmission_information,
 )
 from synthesis.gnn_runtime import reset_session, runtime_receipt
-from synthesis.probability import ProbabilityError
+from synthesis.probability import ProbabilityError, kl_divergence
 from synthesis.selection import replicator_mutator
 
 
@@ -125,6 +125,32 @@ def test_sparse_channel_loss_is_the_conditional_kl_remainder(kind):
         assert actual.information_loss > 1e-3
     if kind == "erasure":
         assert actual.descendant_kl == pytest.approx(0, abs=1e-12)
+
+
+@pytest.mark.parametrize("overlap", [False, True])
+def test_zero_weight_transmission_recovers_laws_only_for_constant_weights(overlap):
+    # Given zero weights and an absent ancestor with arbitrary weight, some
+    # outputs occur only under the prior. Use direct weights outside the log API.
+    p = np.array([0.25, 0.25, 0.5, 0.0])
+    w = np.array([0.0, 0.0, 2.0, 13.0])
+    q = p * w / (p @ w)
+    k = np.array([[0.5, 0.25, 0, 0], [0.5, 0.75, 0, 0], [0, 0, 1, 1]])
+    if overlap:
+        k[:, 0] = [0.5, 0.0, 0.5]
+    # When the first ancestor can also produce the selected output, its
+    # posterior under the ancestor law gains mass at the expense of type 3.
+    kp, kq = k @ p, k @ q
+    reverse = k * p / kp[:, None]
+    loss = kl_divergence(q, p) - kl_divergence(kq, kp)
+    constant = all(np.ptp(w[(row * p) > 0]) == 0 for row in k)
+    # Then the selected output has prior probability 5/8 or 1/2. Its
+    # posterior puts 4/5 or all mass on the only selected ancestor.
+    np.testing.assert_allclose(kq, [0, 0, 1])
+    np.testing.assert_allclose(kp @ reverse, p)
+    assert loss == pytest.approx(np.log(5 / 4) if overlap else 0, abs=1e-12)
+    assert loss == pytest.approx(np.sum(rel_entr(q, reverse[2])), abs=1e-12)
+    assert constant is (not overlap)
+    assert bool(np.allclose(kq @ reverse, q)) is constant
 
 
 @pytest.mark.parametrize("later", [[2.0, 1.0], [0.5, 0.5], [1.0, 3.0]])

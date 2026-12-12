@@ -1,5 +1,6 @@
 import FepSketches.finite_probability
 import FepSketches.finite_information
+import FepSketches.decision_risk
 import FepSketches.active_inference
 import FepSketches.information_geometry
 import FepSketches.geometric_optimization
@@ -419,6 +420,123 @@ theorem selection_joint_information_preserved (p : FiniteLaw α) (w : α → ℝ
     simp only [FiniteInformation.conditionalKL,
       FiniteInformation.finiteKL_self, mul_zero, Finset.sum_const_zero]
   rw [hconditional, add_zero]
+
+
+section TransmissionInformation
+
+open FiniteInformation DecisionRisk
+
+/-- Selection can remove ancestral support but cannot create it. -/
+theorem selection_support (p : FiniteLaw α) (w : α → ℝ)
+    (hw : ∀ x, 0 ≤ w x) (hmean : 0 < mean p w) :
+    ∀ x, selection p w hw hmean x ≠ 0 → 0 < p x := by
+  intro x hx
+  exact lt_of_le_of_ne (p.nonneg x) (fun h => hx (by simp [selection, ← h]))
+
+/-- Even for a sparse shared channel, retaining both coordinates preserves
+all of the original contrast. No positivity outside the actual support is needed. -/
+theorem selection_joint_sparse (p : FiniteLaw α) (w : α → ℝ)
+    (k : FiniteKernel α β) (hw : ∀ x, 0 ≤ w x) (hmean : 0 < mean p w) :
+    finiteKL (k.joint (selection p w hw hmean)) (k.joint p) =
+      finiteKL (selection p w hw hmean) p := by
+  rw [DecisionRisk.finiteKL_joint_chain_of_relativeSupport _ _ _ _
+    (selection_support p w hw hmean)
+    (fun x _ y h => lt_of_le_of_ne (k.nonneg x y) h.symm)]
+  simp [conditionalKL, finiteKL_self]
+
+/-- The output-only loss is a conditional KL between ancestor posteriors.
+No output of selected mass zero constrains either fallback law. -/
+theorem transmission_loss (p : FiniteLaw α) (w : α → ℝ)
+    (k : FiniteKernel α β) (hw : ∀ x, 0 ≤ w x) (hmean : 0 < mean p w)
+    (f g : β → FiniteLaw α) :
+    let q := selection p w hw hmean
+    finiteKL q p - finiteKL (k.predictive q) (k.predictive p) =
+      conditionalKL (k.predictive q) (bayesReverse q k f) (bayesReverse p k g) :=
+  DecisionRisk.finiteKL_gap_eq_posterior _ _ k (selection_support p w hw hmean) f g
+
+/-- Contraction holds even when weights vanish on part of the prior. -/
+theorem transmission_contracts (p : FiniteLaw α) (w : α → ℝ)
+    (k : FiniteKernel α β) (hw : ∀ x, 0 ≤ w x) (hmean : 0 < mean p w) :
+    let q := selection p w hw hmean
+    finiteKL (k.predictive q) (k.predictive p) ≤ finiteKL q p := by
+  rw [← sub_nonneg, transmission_loss p w k hw hmean (fun _ => p) (fun _ => p)]
+  exact conditionalKL_nonneg _ _ _
+
+/-- Sufficiency is equality of the ancestral conditionals on occupied outputs. -/
+theorem transmission_eq_iff_posterior (p : FiniteLaw α) (w : α → ℝ)
+    (k : FiniteKernel α β) (hw : ∀ x, 0 ≤ w x) (hmean : 0 < mean p w)
+    (f g : β → FiniteLaw α) :
+    let q := selection p w hw hmean
+    finiteKL q p = finiteKL (k.predictive q) (k.predictive p) ↔
+      ∀ y, 0 < k.predictive q y → (bayesReverse q k f).row y = (bayesReverse p k g).row y :=
+  DecisionRisk.finiteKL_eq_iff_posterior _ _ k (selection_support p w hw hmean) f g
+
+/-- The same reverse kernel must reproduce both probability laws. -/
+theorem transmission_eq_iff_recovery (p : FiniteLaw α) (w : α → ℝ)
+    (k : FiniteKernel α β) (hw : ∀ x, 0 ≤ w x) (hmean : 0 < mean p w) :
+    let q := selection p w hw hmean
+    finiteKL q p = finiteKL (k.predictive q) (k.predictive p) ↔
+      ∃ r : FiniteKernel β α, r.predictive (k.predictive q) = q ∧
+        r.predictive (k.predictive p) = p :=
+  DecisionRisk.finiteKL_eq_iff_common_reverse _ _ k (selection_support p w hw hmean)
+
+/-- Equality holds precisely when one weight per output agrees with every
+occupied ancestor capable of producing it. This includes stochastic overlap
+and outputs produced only by ancestors of zero weight. -/
+theorem transmission_eq_iff_weights (p : FiniteLaw α) (w : α → ℝ)
+    (k : FiniteKernel α β) (hw : ∀ x, 0 ≤ w x) (hmean : 0 < mean p w) :
+    let q := selection p w hw hmean
+    finiteKL q p = finiteKL (k.predictive q) (k.predictive p) ↔
+      ∃ v : β → ℝ, ∀ x y, p x ≠ 0 → k x y ≠ 0 → w x = v y := by
+  intro q
+  let f := fun _ : β => p
+  rw [DecisionRisk.finiteKL_eq_iff_posterior q p k (selection_support p w hw hmean) f f]
+  have selected (x : α) (y : β) :
+      q x * k x y * mean p w = p x * k x y * w x := by
+    change p x * w x / mean p w * k x y * mean p w = _
+    field_simp
+  constructor
+  · intro h
+    refine ⟨fun y => k.predictive q y * mean p w / k.predictive p y, ?_⟩
+    intro x y hx hk
+    have hp : k.predictive p y ≠ 0 := by
+      intro hz
+      have hh := bayesReverse_joint p k f y x
+      rw [hz, zero_mul] at hh
+      exact mul_ne_zero hx hk hh.symm
+    have key : k.predictive q y * bayesReverse p k f y x = q x * k x y := by
+      rw [← bayesReverse_joint q k f y x]
+      rcases (k.predictive q).nonneg y |>.eq_or_lt with hy | hy
+      · rw [← hy, zero_mul, zero_mul]
+      rw [show bayesReverse q k f y x = bayesReverse p k f y x from
+        congrFun (congrArg FiniteLaw.mass (h y hy)) x]
+    apply (eq_div_iff hp).mpr
+    apply mul_left_cancel₀ (mul_ne_zero hx hk)
+    calc
+      _ = q x * k x y * mean p w * k.predictive p y := by rw [selected]; ring
+      _ = _ := by rw [← key, ← bayesReverse_joint p k f y x]; ring
+  · rintro ⟨v, hv⟩ y hy
+    have mass (x : α) : q x * k x y * mean p w = p x * k x y * v y := by
+      rw [selected]
+      by_cases hx : p x = 0
+      · simp [hx]
+      by_cases hk : k x y = 0
+      · simp [hk]
+      rw [hv x y hx hk]
+    have total : k.predictive q y * mean p w = k.predictive p y * v y := by
+      rw [FiniteKernel.predictive_mass, FiniteKernel.predictive_mass,
+        Finset.sum_mul, Finset.sum_mul]
+      exact Finset.sum_congr rfl fun x _ => mass x
+    apply FiniteLaw.ext_mass
+    funext x
+    change bayesReverse q k f y x = bayesReverse p k f y x
+    apply mul_left_cancel₀ (mul_pos hy hmean).ne'
+    calc
+      _ = q x * k x y * mean p w := by rw [← bayesReverse_joint q k f y x]; ring
+      _ = _ := by rw [mass, total, ← bayesReverse_joint p k f y x]; ring
+
+end TransmissionInformation
+
 
 section ActiveInferenceBridge
 
@@ -1591,6 +1709,13 @@ end Evolution
 #print axioms Evolution.selection_mutation_changed_evaluation
 #print axioms Evolution.selection_mutation_potential_nondecreasing
 #print axioms Evolution.selection_joint_information_preserved
+#print axioms Evolution.selection_support
+#print axioms Evolution.selection_joint_sparse
+#print axioms Evolution.transmission_loss
+#print axioms Evolution.transmission_contracts
+#print axioms Evolution.transmission_eq_iff_posterior
+#print axioms Evolution.transmission_eq_iff_recovery
+#print axioms Evolution.transmission_eq_iff_weights
 #print axioms Evolution.likelihood_selection_attains_vfe
 #print axioms Evolution.likelihood_selection_unique_vfe
 #print axioms Evolution.policy_posterior_eq_selection

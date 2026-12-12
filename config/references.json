@@ -389,13 +389,13 @@
       "year": 2026,
       "title": "fep_formal: Towards Lean 4 Formalization of the Free Energy Principle",
       "venue": "Software, GitHub and Zenodo",
-      "locator": "Software release v2.1.0; current default-branch source 688354fe061a670f7f53b87804d0de2eb6c5859a",
+      "locator": "Software archive v2.1.0 and independently pinned source 7a718848963203326d271d6f5bf261f1a3a71645",
       "doi": "10.5281/zenodo.23631895",
       "verification_url": "https://zenodo.org/api/records/23631895",
       "accessed": "2026-11-17",
       "qualification": "full_text",
-      "claim_scope": "Pinned software provenance for imported finite probability, finite information, active inference, geometric optimization, controlled Markov, temporal inference and finite Markov dynamics modules and their explicitly named conditional theorems.",
-      "limitations": "Current CITATION.cff and official latest-version Zenodo metadata inspected. This DOI identifies the v2.1.0 software archive; the concept DOI is 10.5281/zenodo.23196891 and the separately preferred article is 10.5281/zenodo.23607007. Imported current-branch modules are bound by their own Git revision, toolchain and hashes, without assuming release ZIP equivalence or catalog-wide semantic validity. The paired-read, Doob, smoothing and coarse-block theorems depend on declarations added after v2.1.0 that are present only at the pinned commit 688354f, which lies 115 commits after the tag, so they are not in the v2.1.0 archive."
+      "claim_scope": "Pinned software provenance for imported finite probability, finite information, active inference, geometric optimization, controlled Markov, decision risk, temporal inference and finite Markov dynamics modules and their explicitly named conditional theorems.",
+      "limitations": "The DOI identifies the v2.1.0 software archive. The executed source has v2.2.0 package metadata and is identified by its Git commit, module hashes and Lean toolchain. The archive cannot establish the later sparse-channel and posterior recovery results. The software concept DOI is 10.5281/zenodo.23196891 and the preferred article is 10.5281/zenodo.23607007."
     },
     {
       "key": "kiebel2011",

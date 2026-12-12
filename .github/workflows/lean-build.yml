@@ -33,7 +33,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # actions/checkout@v7.0.1
         with:
           repository: ActiveInferenceInstitute/fep_formal
-          ref: 688354fe061a670f7f53b87804d0de2eb6c5859a
+          ref: 7a718848963203326d271d6f5bf261f1a3a71645
           path: .upstream/fep_formal
           persist-credentials: false
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # actions/checkout@v7.0.1
@@ -89,7 +89,7 @@ jobs:
         working-directory: .upstream/fep_formal/lean
         run: |
           lake exe cache get
-          lake --wfail build FepSketches.finite_probability FepSketches.finite_information FepSketches.active_inference FepSketches.information_geometry FepSketches.geometric_optimization FepSketches.controlled_markov FepSketches.temporal_inference FepSketches.finite_markov_dynamics
+          lake --wfail build FepSketches.finite_probability FepSketches.finite_information FepSketches.active_inference FepSketches.information_geometry FepSketches.geometric_optimization FepSketches.controlled_markov FepSketches.variational_duality FepSketches.markov_blanket FepSketches.native_blanket FepSketches.decision_risk FepSketches.temporal_inference FepSketches.finite_markov_dynamics
       - name: Verify manifest-preserving cold Lean builds
         run: sha256sum --check "$RUNNER_TEMP/lean-manifests.sha256"
       - name: Install Linux runtime prerequisites

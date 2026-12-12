@@ -11,7 +11,7 @@
   "acknowledgments": "The author thanks the community and the Active Inference Institute, and many researchers, especially Karl Friston, Chris Fields, John Campbell and Alexandra Mikhailova.",
   "email": "daniel@activeinference.institute",
   "orcid": "0000-0001-6232-9096",
-  "author_source": "https://github.com/ActiveInferenceInstitute/fep_formal/blob/688354fe061a670f7f53b87804d0de2eb6c5859a/CITATION.cff",
+  "author_source": "https://github.com/ActiveInferenceInstitute/fep_formal/blob/7a718848963203326d271d6f5bf261f1a3a71645/CITATION.cff",
   "version": "0.1.0",
   "doi": "10.5281/zenodo.24522522",
   "repository_url": "https://github.com/ActiveInferenceInstitute/FEP_Evolution",

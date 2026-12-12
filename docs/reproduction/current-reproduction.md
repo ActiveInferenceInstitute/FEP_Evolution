@@ -9,8 +9,8 @@ The package policy selects the latest stable releases observed in each package's
 |---|---|---|
 | [Python](https://www.python.org/downloads/release/python-3152/) | `3.15.2` | `latest-stable` |
 | [uv](https://pypi.org/project/uv/0.13.7/) | `0.13.7` | `latest-stable` |
-| [Lean](https://github.com/ActiveInferenceInstitute/fep_formal/blob/688354fe061a670f7f53b87804d0de2eb6c5859a/lean/lean-toolchain) | `4.36.0` | `current-upstream-pin` |
-| [Mathlib](https://github.com/ActiveInferenceInstitute/fep_formal/blob/688354fe061a670f7f53b87804d0de2eb6c5859a/lean/lake-manifest.json) | `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` | `current-upstream-pin` |
+| [Lean](https://github.com/ActiveInferenceInstitute/fep_formal/blob/7a718848963203326d271d6f5bf261f1a3a71645/lean/lean-toolchain) | `4.36.0` | `current-upstream-pin` |
+| [Mathlib](https://github.com/ActiveInferenceInstitute/fep_formal/blob/7a718848963203326d271d6f5bf261f1a3a71645/lean/lake-manifest.json) | `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` | `current-upstream-pin` |
 | [docxology/template](https://github.com/docxology/template/commit/b0bb1b2f8e8b97d2e4b05315b8682e25fe4df0f4) | `b0bb1b2f8e8b97d2e4b05315b8682e25fe4df0f4` | `current-upstream-pin` |
 | [Pandoc](https://github.com/jgm/pandoc/releases/tag/3.14) | `3.14` | `latest-stable` |
 | [Pandoc Crossref](https://github.com/lierdakil/pandoc-crossref/releases/tag/v0.3.26b) | `0.3.26` | `latest-stable` |
@@ -50,7 +50,7 @@ The AII source identities below are frozen default-branch revisions. The native 
 | Source | Admitted commit | Declared version |
 |---|---|---|
 | [GNN](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/tree/574a43ed25670d52e1e6c0a8418ab25cb2f47041) | `574a43ed25670d52e1e6c0a8418ab25cb2f47041` | `6.0.0` |
-| [fep_formal](https://github.com/ActiveInferenceInstitute/fep_formal/tree/688354fe061a670f7f53b87804d0de2eb6c5859a) | `688354fe061a670f7f53b87804d0de2eb6c5859a` | `2.1.0` |
+| [fep_formal](https://github.com/ActiveInferenceInstitute/fep_formal/tree/7a718848963203326d271d6f5bf261f1a3a71645) | `7a718848963203326d271d6f5bf261f1a3a71645` | `2.2.0` |
 | [Active Inference Ontology](https://github.com/ActiveInferenceInstitute/Active_Inference_Ontology/tree/bf0a5cc0a6d2e9804b98ee6475b7327384843e8a) | `bf0a5cc0a6d2e9804b98ee6475b7327384843e8a` | recorded by revision only |
 | [cognitive](https://github.com/ActiveInferenceInstitute/cognitive/tree/1898b520129a200786b2f190a33da49c05762d9a) | `1898b520129a200786b2f190a33da49c05762d9a` | recorded by revision only |
 | [docxology/template](https://github.com/docxology/template/tree/b0bb1b2f8e8b97d2e4b05315b8682e25fe4df0f4) | `b0bb1b2f8e8b97d2e4b05315b8682e25fe4df0f4` | recorded by revision only |
