@@ -1,0 +1,57 @@
+{
+  "schema": "aii-host-skill-bundle/v1",
+  "host_repository": "ActiveInferenceInstitute/FEP_Evolution",
+  "host_baseline": "6c3ca03a58673da5749390091d80ec141c6a0e6e",
+  "skills_source": {
+    "repository": "ActiveInferenceInstitute/aii-active-inference-skills",
+    "commit": "a51b4323f4aab07011948cb223203b9410a256e5"
+  },
+  "selected_ids": [
+    "aii-check-finite-evolution",
+    "aii-compare-inference",
+    "aii-reproduce-artifact",
+    "aii-trace-research-claim",
+    "aii-validate-gnn"
+  ],
+  "selection": {
+    "repository": "ActiveInferenceInstitute/FEP_Evolution",
+    "revision": "d17fa377da6127a43fcd21a81638bbfe37209493",
+    "url": "https://github.com/ActiveInferenceInstitute/FEP_Evolution/blob/d17fa377da6127a43fcd21a81638bbfe37209493/docs/reproduction/README.md",
+    "direct_skills": [
+      "aii-check-finite-evolution",
+      "aii-reproduce-artifact",
+      "aii-trace-research-claim"
+    ],
+    "prerequisite_skills": [
+      "aii-compare-inference",
+      "aii-validate-gnn"
+    ],
+    "routes": [
+      {
+        "route_id": "fep-finite-population",
+        "revision": "d17fa377da6127a43fcd21a81638bbfe37209493",
+        "url": "https://github.com/ActiveInferenceInstitute/FEP_Evolution/blob/d17fa377da6127a43fcd21a81638bbfe37209493/tests/test_synthesis_finite_population.py",
+        "runtime": "local",
+        "skills": [
+          "aii-check-finite-evolution"
+        ],
+        "qualification": "pass",
+        "run_ids": [
+          "finite-evolution"
+        ]
+      },
+      {
+        "route_id": "repo-1476952512",
+        "revision": "d17fa377da6127a43fcd21a81638bbfe37209493",
+        "url": "https://github.com/ActiveInferenceInstitute/FEP_Evolution/blob/d17fa377da6127a43fcd21a81638bbfe37209493/docs/reproduction/README.md",
+        "runtime": null,
+        "skills": [
+          "aii-trace-research-claim",
+          "aii-reproduce-artifact"
+        ],
+        "qualification": "reference",
+        "run_ids": []
+      }
+    ]
+  }
+}
