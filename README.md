@@ -166,3 +166,7 @@ The [documentation index](docs/README.md) links the guides for reproduction,
 development, manuscript authoring, and research. Use the
 [generated inventory](docs/counts.md) and [structured counts](docs/counts.json)
 for source-owned counts and configuration values.
+
+## Active Inference Skills
+
+See the [repository skill bundle](skills/README.md) for portable procedures, their source revisions, and installation instructions.
