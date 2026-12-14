@@ -5,7 +5,7 @@ from typing import Final
 
 import matplotlib.pyplot as plt
 
-from .concept_colors import BLUE, GREEN, INK, MUTED, PAPER, RED, RULE
+from .concept_colors import INK, MODEL, MUTED, PAPER, PROCESS, REFERENCE, RULE
 from .concordance_canvas import (
     ScientificCanvas,
     layout_issues,
@@ -22,7 +22,7 @@ def _header(canvas: ScientificCanvas, title: str, subtitle: str) -> None:
 
 
 def _projection(canvas: ScientificCanvas) -> None:
-    color = GREEN
+    color = REFERENCE.color
     for index in range(3):
         y = 0.523 + 0.053 * index
         canvas.box(0.055, y - 0.01, 0.019, 0.027, color=color, fill="white")
@@ -43,7 +43,7 @@ def _projection(canvas: ScientificCanvas) -> None:
 
 
 def _representation(canvas: ScientificCanvas) -> None:
-    color = BLUE
+    color = MODEL.color
     inputs = (0.518, 0.569, 0.620)
     for y in inputs:
         for z in (0.541, 0.597):
@@ -56,7 +56,7 @@ def _representation(canvas: ScientificCanvas) -> None:
 
 
 def _causal_scale(canvas: ScientificCanvas) -> None:
-    color = RED
+    color = PROCESS.color
     for y in (0.523, 0.570, 0.618):
         canvas.node(0.728, y, color=color, radius=0.009)
     for start, end in ((0.523, 0.541), (0.570, 0.541), (0.570, 0.599), (0.618, 0.599)):
@@ -98,8 +98,8 @@ def draw_introduction_paradigms() -> ScientificCanvas:
         f"{len(PARADIGMS)} ways to explain a biological transition",
         "How might a resource perturbation change the next census?",
     )
-    for x, (title, body, check, draw) in zip(
-        (0.032, 0.350, 0.668), PARADIGMS, strict=True
+    for x, style, (title, body, check, draw) in zip(
+        (0.032, 0.350, 0.668), (REFERENCE, MODEL, PROCESS), PARADIGMS, strict=True
     ):
         right = x + 0.300
         canvas.box(x, 0.128, 0.300, 0.648, color=RULE, fill=PAPER)
@@ -113,6 +113,9 @@ def draw_introduction_paradigms() -> ScientificCanvas:
             bold=True,
             role="heading",
             horizontal_bounds=bounds,
+        )
+        canvas.glyph(
+            right - 0.023, 0.712, marker=style.marker, color=style.color, size=5
         )
         draw(canvas)
         canvas.text(bounds[0], 0.492, body, size=8.85, horizontal_bounds=bounds)
@@ -173,8 +176,13 @@ def _step(
 
 def _process_lanes(canvas: ScientificCanvas) -> None:
     controller = (0.216, 0.412, 0.608)
+    canvas.glyph(0.187, 0.761, marker=MODEL.marker, color=MODEL.color, size=5)
+    canvas.glyph(0.246, 0.554, marker=PROCESS.marker, color=PROCESS.color, size=5)
+    canvas.glyph(0.333, 0.335, marker=REFERENCE.marker, color=REFERENCE.color, size=5)
     steps = (0.036, 0.225, 0.414, 0.603, 0.792)
-    canvas.text(0.036, 0.775, "CONTROLLER", bold=True, color=BLUE, role="heading")
+    canvas.text(
+        0.036, 0.775, "CONTROLLER", bold=True, color=MODEL.color, role="heading"
+    )
     for x, label in zip(
         controller,
         (
@@ -184,15 +192,15 @@ def _process_lanes(canvas: ScientificCanvas) -> None:
         ),
         strict=True,
     ):
-        _step(canvas, x, 0.647, 0.165, 0.100, label, color=BLUE)
+        _step(canvas, x, 0.647, 0.165, 0.100, label, color=MODEL.color)
     for x in controller[:-1]:
-        canvas.arrow((x + 0.167, 0.699), (x + 0.194, 0.699), color=BLUE)
+        canvas.arrow((x + 0.167, 0.699), (x + 0.194, 0.699), color=MODEL.color)
     canvas.text(
         0.036,
         0.568,
         "PHYSICAL PROCESS",
         bold=True,
-        color=RED,
+        color=PROCESS.color,
         role="heading",
     )
     for x, label in zip(
@@ -206,12 +214,12 @@ def _process_lanes(canvas: ScientificCanvas) -> None:
         ),
         strict=True,
     ):
-        _step(canvas, x, 0.396, 0.170, 0.124, label, color=RED)
+        _step(canvas, x, 0.396, 0.170, 0.124, label, color=PROCESS.color)
     for x in steps[:-1]:
-        canvas.arrow((x + 0.169, 0.458), (x + 0.190, 0.458), color=RED)
-    canvas.arrow((0.307, 0.519), (0.307, 0.646), color=RED)
-    canvas.line([0.691, 0.691, 0.499], [0.646, 0.605, 0.605], color=BLUE)
-    canvas.arrow((0.499, 0.608), (0.499, 0.520), color=BLUE)
+        canvas.arrow((x + 0.169, 0.458), (x + 0.190, 0.458), color=PROCESS.color)
+    canvas.arrow((0.307, 0.519), (0.307, 0.646), color=PROCESS.color)
+    canvas.line([0.691, 0.691, 0.499], [0.646, 0.605, 0.605], color=MODEL.color)
+    canvas.arrow((0.499, 0.608), (0.499, 0.520), color=MODEL.color)
 
 
 READOUTS: Final = (
@@ -253,7 +261,7 @@ def draw_methods_evidence_flow() -> ScientificCanvas:
             title,
             size=9.6,
             bold=True,
-            color=GREEN,
+            color=REFERENCE.color,
             role="heading",
             horizontal_bounds=bounds,
         )

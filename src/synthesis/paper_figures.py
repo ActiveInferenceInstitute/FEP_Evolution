@@ -6,7 +6,7 @@ import numpy as np
 from matplotlib.axes import Axes
 from matplotlib.figure import Figure
 
-from .concept_colors import BLUE, GREEN, INK, MUTED, PAPER, RED, RULE
+from .concept_colors import INK, MODEL, MUTED, PAPER, PROCESS, REFERENCE, RULE
 from .concordance_canvas import layout_issues, new_canvas, vector_style
 from .figure_style import (
     COLORS,
@@ -338,7 +338,7 @@ def plot_multiscale_structure(outdir: Path) -> list[Path]:
                 0.715,
                 0.126,
                 (
-                    (0.811, "Slow generative-model parameters", BLUE, True),
+                    (0.811, "Slow generative-model parameters", MODEL.color, True),
                     (
                         0.768,
                         "Inherited structure and contact arrangement",
@@ -352,8 +352,13 @@ def plot_multiscale_structure(outdir: Path) -> list[Path]:
                 0.173,
                 (
                     (0.517, "Fast phenotype and inference", INK, True),
-                    (0.478, "Observations and behavior", RED, False),
-                    (0.437, "Posterior beliefs under the agent model", BLUE, False),
+                    (0.478, "Observations and behavior", PROCESS.color, False),
+                    (
+                        0.437,
+                        "Posterior beliefs under the agent model",
+                        MODEL.color,
+                        False,
+                    ),
                 ),
             ),
         ):
@@ -370,13 +375,13 @@ def plot_multiscale_structure(outdir: Path) -> list[Path]:
                     role="heading" if bold else "body",
                     horizontal_bounds=(0.245, 0.755),
                 )
-        canvas.arrow((0.383, 0.544), (0.383, 0.714), color=RED, curve=-0.22)
-        canvas.arrow((0.617, 0.715), (0.617, 0.543), color=BLUE, curve=-0.22)
+        canvas.arrow((0.383, 0.544), (0.383, 0.714), color=PROCESS.color, curve=-0.22)
+        canvas.arrow((0.617, 0.715), (0.617, 0.543), color=MODEL.color, curve=-0.22)
         canvas.text(
             0.332,
             0.659,
             "Accumulated\nevidence",
-            color=RED,
+            color=PROCESS.color,
             size=9.2,
             align="right",
             horizontal_bounds=(0.037, 0.332),
@@ -385,7 +390,7 @@ def plot_multiscale_structure(outdir: Path) -> list[Path]:
             0.668,
             0.659,
             "Top-down\nconstraints",
-            color=BLUE,
+            color=MODEL.color,
             size=9.2,
             horizontal_bounds=(0.668, 0.963),
         )
@@ -397,28 +402,31 @@ def plot_multiscale_structure(outdir: Path) -> list[Path]:
             bold=True,
             role="heading",
         )
-        for x, color, heading, body in (
+        for x, style, heading, body in (
             (
                 0.037,
-                BLUE,
+                MODEL,
                 "Particular partition",
                 "External, sensory, active and internal roles.\nDependencies constrain grouping. Slow variables\nretain parameters and initial states.",
             ),
             (
                 0.509,
-                GREEN,
+                REFERENCE,
                 "Coordinate grouping in finite RG",
                 f"{' → '.join(map(str, STATE_COUNTS))} states with explicit time rescaling.\nClosure is checked against fine dynamics.\nBlanket identification needs separate evidence.",
             ),
         ):
             bounds = (x + 0.014, x + 0.438)
             canvas.box(x, 0.113, 0.454, 0.165, color=RULE, fill=PAPER)
+            canvas.glyph(
+                x + 0.431, 0.244, marker=style.marker, color=style.color, size=5
+            )
             canvas.text(
                 bounds[0],
                 0.255,
                 heading,
                 size=9.9,
-                color=color,
+                color=style.color,
                 bold=True,
                 role="heading",
                 horizontal_bounds=bounds,

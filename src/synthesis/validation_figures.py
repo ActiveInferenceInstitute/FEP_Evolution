@@ -147,7 +147,7 @@ def build_population_validation_figure(
         edgecolor=sampled.color,
         hatch=sampled.hatch,
         linewidth=0.7,
-        label="Sampled (red, hatched)",
+        label="Sampled (hatched)",
     )
     _ = pmf.plot(
         counts,
@@ -156,7 +156,7 @@ def build_population_validation_figure(
         linestyle="none",
         marker=exact.marker,
         markersize=4,
-        label="Exact (green, circles)",
+        label="Exact (circles)",
     )
     format_axis(pmf, "A  Matched-type endpoint law", "Matched count", "Probability")
     pmf.xaxis.set_major_locator(MaxNLocator(nbins=7, integer=True))
@@ -204,7 +204,7 @@ def build_population_validation_figure(
         validation.exact_absence,
         0.36,
         color=exact.color,
-        label="Exact (green, solid)",
+        label="Exact (solid)",
     )
     _ = absence.bar(
         x + 0.18,
@@ -214,7 +214,7 @@ def build_population_validation_figure(
         edgecolor=sampled.color,
         hatch=sampled.hatch,
         linewidth=0.7,
-        label="Sampled (red, hatched)",
+        label="Sampled (hatched)",
     )
     format_axis(
         absence, "D  Endpoint absence", "Inherited type", "Probability of absence"

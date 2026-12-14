@@ -11,10 +11,10 @@ from matplotlib.figure import Figure
 from matplotlib.text import Text
 from matplotlib.ticker import MultipleLocator
 
+from .concept_colors import INK
 from .ecosystem_plot_api import plot_axis
 from .figure_style import (
     COLORS,
-    INK,
     figure_title,
     format_axis,
     new_figure,

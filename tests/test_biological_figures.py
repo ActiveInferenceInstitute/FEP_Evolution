@@ -152,6 +152,7 @@ def test_exports_real_raster_and_vectors(
             assert np.asarray(image).std() > 10
         root = ElementTree.parse(tmp_path / f"{stem}.svg").getroot()
         assert len(root.findall(".//{http://www.w3.org/2000/svg}text")) > 20
+        assert root.find(".//{http://purl.org/dc/elements/1.1/}date") is None
         pdf = (tmp_path / f"{stem}.pdf").read_bytes()
         assert pdf.startswith(b"%PDF-") and pdf.rstrip().endswith(b"%%EOF")
         assert len(pdf) > 10000
