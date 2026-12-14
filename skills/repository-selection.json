@@ -1,5 +1,5 @@
 {
-  "host_baseline": "674bbd31d9fb215b1b3fe9c31c5ea3b8e0288348",
+  "host_baseline": "ff55ab8509d6d1e276dc2923ce304a0c0e62d081",
   "host_repository": "ActiveInferenceInstitute/FEP_Evolution",
   "schema": "aii-host-skill-bundle/v1",
   "selected_ids": [
@@ -51,7 +51,7 @@
     "url": "https://github.com/ActiveInferenceInstitute/FEP_Evolution/blob/d17fa377da6127a43fcd21a81638bbfe37209493/docs/reproduction/README.md"
   },
   "skills_source": {
-    "commit": "bf2042e70430b9ec5787559c7fca26b87d3c15aa",
+    "commit": "5e8317002b02f17a1f5b97f458027e85953b4a7d",
     "repository": "ActiveInferenceInstitute/aii-active-inference-skills"
   }
 }
