@@ -22,6 +22,13 @@
     urlcolor=red,filecolor=red,menucolor=red,runcolor=red,anchorcolor=red}%
 }
 
+% Keep the language, typography and escaped characters from Pandoc. Inside
+% its verbatim environment alone, discard token colors (including RGB).
+% Keep the current short commands and their continuation lines on a page.
+\AddToHook{env/Shaded/before}{\Needspace{3\baselineskip}}
+\newcommand{\fepListingText}[3][]{#3}
+\AddToHook{env/Highlighting/begin}{\color{black}\let\textcolor\fepListingText}
+
 % The authored body places contents after the three graphical pages.
 % Retain the class implementation and defer the template automatic call.
 \makeatletter

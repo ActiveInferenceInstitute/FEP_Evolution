@@ -40,6 +40,7 @@ PROVENANCE: Final = "data/empirical/webb2025_provenance.json"
 CONFIG: Final = "config/foraging.json"
 SOURCE: Final = "foraging-study.json"
 ARRAYS: Final = "foraging-study.npz"
+SCOPE: Final = "behavioral comparison of leaving rules on public records"
 STUDY: Final = "patch_foraging_leaving_rules"
 SCHEMA_VERSION: Final = 1
 WITHIN: Final = "kfold_within_animal"
@@ -176,7 +177,7 @@ def save_foraging_study(study: ForagingStudy, output: Path) -> None:
     document = {
         "schema_version": SCHEMA_VERSION,
         "study": STUDY,
-        "scope": "behavioral comparison of leaving rules on public records",
+        "scope": SCOPE,
         "data": dict(study.data),
         "summary": dict(study.results.summary),
         "arrays_sha256": sha256(arrays.read_bytes()).hexdigest(),

@@ -23,6 +23,7 @@ from .software import (
 )
 from .source_admission import SourceReceipt
 from .source_lineage import ROOT, source_hashes
+from .study_scope import build_scope
 from .upstream import GNNParity, verify_source
 
 
@@ -124,7 +125,7 @@ def finish_reproduction(
         "formal_receipt": json.loads((output / "formal/summary.json").read_text()),
         "atlas_summary": evidence.atlas_summary,
         "seed": products.experiment.config.seed,
-        "scope": "finite synthetic model; no empirical validation",
+        "scope": build_scope(dict(final), dict(outputs)).model_dump(mode="json"),
     }
     _ = (output / "receipt.json").write_text(
         json.dumps(receipt, indent=2, allow_nan=False) + "\n"

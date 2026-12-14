@@ -15,6 +15,7 @@ from pydantic import Field, TypeAdapter, ValidationError
 from .ecosystem_config import load_ecosystem_config
 from .ecosystem_cue_sweep import cue_sweep_shapes, run_cue_sweep
 from .ecosystem_passage import passage_shapes, run_first_passage
+from .ecosystem_statistics import SCOPE as ECOSYSTEM_SCOPE
 from .ecosystem_statistics import census_law, cue_use_analysis
 from .ecosystem_transition import ecosystem_arms, exact_transition
 from .ecosystem_types import (
@@ -30,6 +31,7 @@ from .foraging_report import (
     PARSER,
     PROVENANCE,
     SCHEMA_VERSION,
+    SCOPE,
     SOURCE,
     STUDY,
     TABLE,
@@ -128,6 +130,8 @@ def check_ecosystem(output: Path, receipt: SystemsReceipt, root: Path = ROOT) ->
     ecosystem = EcosystemReceipt.model_validate_json(
         _sidecar(output, "ecosystem/summary.json", receipt)
     )
+    if ecosystem.summary.scope != ECOSYSTEM_SCOPE:
+        raise RuntimeError("Ecosystem scope mismatch")
     if ecosystem.source != receipt.gnn:
         raise RuntimeError("Ecosystem source admission mismatch")
     check_native(ecosystem.native, receipt)
@@ -451,6 +455,7 @@ def check_foraging(output: Path, receipt: SystemsReceipt, root: Path = ROOT) -> 
         != {"schema_version", "study", "scope", "data", "summary", "arrays_sha256"}
         or retained["schema_version"] != SCHEMA_VERSION
         or retained["study"] != STUDY
+        or retained["scope"] != SCOPE
         or retained["arrays_sha256"] != receipt.outputs[ARRAYS]
     ):
         raise RuntimeError("Foraging summary header or archive binding mismatch")
