@@ -13,19 +13,19 @@ CONCORDANCE_PAGES: Final = (
 
 CONCORDANCE_CAPTIONS: Final = (
     (
-        "Population change and inheritance. Red marks realized ancestry, phenotype and "
-        "fixation events. Green marks classical laws and recovery checks. Blue marks "
-        "modeled conditioning and inheritance. Each card ends with its finding."
+        "Population change and inheritance. Squares mark realized ancestry and phenotype, "
+        "circles the reference laws and triangles the conditional laws or inheritance "
+        "model. The fixation example compares conditions on the same count."
     ),
     (
-        "Inference, growth and learning. Red marks observed records, environments and "
-        "synaptic input. Green marks classical references and checks. Blue marks "
-        "model predictions, learned contacts and posteriors. Each card ends with its finding."
+        "Inference, growth and learning. Squares mark inputs and observations, "
+        "circles the reference laws and checks, and triangles the model operations "
+        "and posteriors. Each card ends with its finding."
     ),
     (
-        "Scale, ecology and probability. Red marks demographic events, observation "
-        "records and measurement order. Green marks retained states and classical "
-        "references. Blue marks candidate reductions and model embeddings. Each card ends with its finding."
+        "Scale, ecology and probability. Squares mark demographic events, records "
+        "and measurement order. Circles mark retained states and reference laws. "
+        "Triangles mark candidate reductions and model embeddings."
     ),
 )
 

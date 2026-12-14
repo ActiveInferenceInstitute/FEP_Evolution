@@ -4,7 +4,7 @@ from fractions import Fraction
 from math import lcm
 from typing import Final
 
-from .concept_colors import BLUE, GREEN, INK, MUTED, PAPER, RED
+from .concept_colors import INK, MODEL, PAPER, PROCESS, REFERENCE, RoleStyle
 from .concordance_canvas import ScientificCanvas
 from .concordance_content import Diagram
 from .report_tables import fixation_conditioning_laws
@@ -63,11 +63,21 @@ def _caption(
     canvas: ScientificCanvas,
     y: float,
     labels: tuple[str, str, str],
-    colors: tuple[str, str, str] = (MUTED, MUTED, MUTED),
+    styles: tuple[RoleStyle, RoleStyle, RoleStyle],
 ) -> None:
-    for x, label, color in zip((0.18, 0.50, 0.82), labels, colors, strict=True):
+    """Attach the process, reference or model glyph to each diagram label."""
+    for x, label, style in zip((0.18, 0.50, 0.82), labels, styles, strict=True):
+        canvas.glyph(
+            x - 0.132, y - 0.0325, marker=style.marker, color=style.color, size=5
+        )
         canvas.text(
-            x, y - 0.026, label, size=8.8, align="center", role="diagram", color=color
+            x - 0.116,
+            y - 0.026,
+            label,
+            size=8.8,
+            role="diagram",
+            color=style.color,
+            horizontal_bounds=(x - 0.124, x + 0.149),
         )
 
 
@@ -83,11 +93,18 @@ def _price(canvas: ScientificCanvas, y: float) -> None:
         (inner, leaves[2]),
     ):
         canvas.line(
-            [source[0], target[0]], [source[1], target[1]], color=RED, width=0.85
+            [source[0], target[0]],
+            [source[1], target[1]],
+            color=PROCESS.color,
+            width=0.85,
         )
     for x, height in (tip, inner, *leaves):
         canvas.node(
-            x, height, radius=0.006, color=RED, fill=PAPER if height > y else RED
+            x,
+            height,
+            radius=0.006,
+            color=PROCESS.color,
+            fill=PAPER if height > y else PROCESS.color,
         )
     for center, law in (
         (0.50, _law(_chronological())),
@@ -100,7 +117,7 @@ def _price(canvas: ScientificCanvas, y: float) -> None:
             size=11.4,
             align="center",
             role="diagram",
-            color=GREEN,
+            color=REFERENCE.color,
         )
     _caption(
         canvas,
@@ -110,7 +127,7 @@ def _price(canvas: ScientificCanvas, y: float) -> None:
             "chronological branch choice",
             "uniform descendant sampling",
         ),
-        (RED, GREEN, GREEN),
+        (PROCESS, REFERENCE, REFERENCE),
     )
 
 
@@ -120,7 +137,10 @@ def _drift(canvas: ScientificCanvas, y: float) -> None:
         _count_law(conditioned) for _, conditioned, _, _ in fixation_conditioning_laws()
     ]
     for center, formula, color in zip(
-        (0.18, 0.50, 0.82), laws, (GREEN, BLUE, BLUE), strict=True
+        (0.18, 0.50, 0.82),
+        laws,
+        (REFERENCE.color, MODEL.color, MODEL.color),
+        strict=True,
     ):
         canvas.text(
             center,
@@ -135,11 +155,11 @@ def _drift(canvas: ScientificCanvas, y: float) -> None:
         canvas,
         y,
         (
-            "next count from the focal copy",
+            "next count from a focal copy",
             "given eventual fixation",
             "given fixation by the deadline",
         ),
-        (GREEN, RED, RED),
+        (REFERENCE, MODEL, MODEL),
     )
 
 
@@ -152,16 +172,22 @@ def _inheritance(canvas: ScientificCanvas, y: float) -> None:
         (0.018, 0.012),
         (0.036, 0.003),
     ):
-        canvas.node(0.18 + dx, y + dy, color=RED, fill=RED, radius=0.003)
-    canvas.arrow((0.143, y - 0.015), (0.219, y + 0.017), color=RED)
-    canvas.line([0.766, 0.876], [y - 0.017, y - 0.017], color=GREEN, width=0.8)
-    canvas.node(0.797, y - 0.001, color=GREEN, radius=0.009)
-    canvas.node(0.854, y - 0.001, color=GREEN, fill=GREEN, radius=0.009)
-    canvas.arrow((0.797, y + 0.016), (0.854, y + 0.016), color=GREEN)
-    canvas.node(0.50, y + 0.012, color=BLUE, radius=0.012)
+        canvas.node(
+            0.18 + dx, y + dy, color=PROCESS.color, fill=PROCESS.color, radius=0.003
+        )
+    canvas.arrow((0.143, y - 0.015), (0.219, y + 0.017), color=PROCESS.color)
+    canvas.line(
+        [0.766, 0.876], [y - 0.017, y - 0.017], color=REFERENCE.color, width=0.8
+    )
+    canvas.node(0.797, y - 0.001, color=REFERENCE.color, radius=0.009)
+    canvas.node(
+        0.854, y - 0.001, color=REFERENCE.color, fill=REFERENCE.color, radius=0.009
+    )
+    canvas.arrow((0.797, y + 0.016), (0.854, y + 0.016), color=REFERENCE.color)
+    canvas.node(0.50, y + 0.012, color=MODEL.color, radius=0.012)
     for offset in (-0.035, 0.035):
-        canvas.arrow((0.50, y + 0.005), (0.50 + offset, y - 0.012), color=BLUE)
-        canvas.node(0.50 + offset, y - 0.014, color=BLUE, radius=0.009)
+        canvas.arrow((0.50, y + 0.005), (0.50 + offset, y - 0.012), color=MODEL.color)
+        canvas.node(0.50 + offset, y - 0.014, color=MODEL.color, radius=0.009)
     _caption(
         canvas,
         y,
@@ -170,16 +196,16 @@ def _inheritance(canvas: ScientificCanvas, y: float) -> None:
             "genetic carrier + inheritance",
             "shift in mean breeding value",
         ),
-        (RED, BLUE, GREEN),
+        (PROCESS, MODEL, REFERENCE),
     )
 
 
 def _bayes(canvas: ScientificCanvas, y: float) -> None:
     _flow(canvas, y)
     for x, formula, color in (
-        (0.18, r"$p(h)$", GREEN),
-        (0.50, r"$p(h)L_o(h)$", BLUE),
-        (0.82, r"$p(h)L_o(h)/Z_o$", BLUE),
+        (0.18, r"$p(h)$", REFERENCE.color),
+        (0.50, r"$p(h)L_o(h)$", MODEL.color),
+        (0.82, r"$p(h)L_o(h)/Z_o$", MODEL.color),
     ):
         canvas.text(
             x,
@@ -196,18 +222,22 @@ def _bayes(canvas: ScientificCanvas, y: float) -> None:
         (
             "predicted state law",
             "weight by the observed record",
-            "divide by evidence to normalize",
+            "normalize by evidence",
         ),
-        (GREEN, RED, BLUE),
+        (REFERENCE, MODEL, MODEL),
     )
 
 
 def _switching(canvas: ScientificCanvas, y: float) -> None:
     _flow(canvas, y)
     for x, formula, color in (
-        (0.18, r"$n_0$", RED),
-        (0.50, r"$M_{e_1}M_{e_0}n_0$", BLUE),
-        (0.82, r"$\log(\mathbf{1}^{\mathsf{T}}n_2/\mathbf{1}^{\mathsf{T}}n_0)$", GREEN),
+        (0.18, r"$n_0$", PROCESS.color),
+        (0.50, r"$M_{e_1}M_{e_0}n_0$", MODEL.color),
+        (
+            0.82,
+            r"$\log(\mathbf{1}^{\mathsf{T}}n_2/\mathbf{1}^{\mathsf{T}}n_0)$",
+            REFERENCE.color,
+        ),
     ):
         canvas.text(
             x,
@@ -223,10 +253,10 @@ def _switching(canvas: ScientificCanvas, y: float) -> None:
         y,
         (
             "starting phenotypes",
-            "environments in sequence",
+            "ordered growth operators",
             "log growth for this history",
         ),
-        (RED, RED, GREEN),
+        (PROCESS, MODEL, REFERENCE),
     )
 
 
@@ -238,25 +268,25 @@ def _learning(canvas: ScientificCanvas, y: float) -> None:
             y - 0.014,
             0.018,
             0.028,
-            color=RED,
-            fill=RED if index % 2 else PAPER,
+            color=PROCESS.color,
+            fill=PROCESS.color if index % 2 else PAPER,
             rounding=0.001,
         )
     for x in (0.463, 0.537):
         for dy in (-0.014, 0.014):
-            canvas.node(x, y + dy, color=BLUE, radius=0.007)
+            canvas.node(x, y + dy, color=MODEL.color, radius=0.007)
     for first, last in ((-0.014, 0.014), (0.014, -0.014), (0.014, 0.014)):
-        canvas.line([0.470, 0.530], [y + first, y + last], color=BLUE, width=1.1)
+        canvas.line([0.470, 0.530], [y + first, y + last], color=MODEL.color, width=1.1)
     # Posterior over phases: mass concentrates on the phase the record favors.
-    canvas.line([0.762, 0.882], [y - 0.017, y - 0.017], color=BLUE, width=0.8)
+    canvas.line([0.762, 0.882], [y - 0.017, y - 0.017], color=MODEL.color, width=0.8)
     for index, mass in enumerate((0.25, 0.9, 0.45, 0.15)):
         canvas.box(
             0.772 + index * 0.027,
             y - 0.017,
             0.018,
             0.036 * mass,
-            color=BLUE,
-            fill=BLUE if mass > 0.8 else PAPER,
+            color=MODEL.color,
+            fill=MODEL.color if mass > 0.8 else PAPER,
             rounding=0.001,
         )
     _caption(
@@ -267,16 +297,24 @@ def _learning(canvas: ScientificCanvas, y: float) -> None:
             "precision + contacts",
             "filtered phase posterior",
         ),
-        (RED, BLUE, BLUE),
+        (PROCESS, MODEL, MODEL),
     )
 
 
 def _moran(canvas: ScientificCanvas, y: float) -> None:
     _alternatives(canvas, y)
     for center, formula, color in (
-        (0.18, r"$C_{\mathrm{RG}}p_0=\mathbf{e}_0$", GREEN),
-        (0.50, rf"$C_{{\mathrm{{RG}}}}M^{{{CYCLE_LAG}}}L_{{\mathrm{{RG}}}}$", GREEN),
-        (0.82, rf"$(C_{{\mathrm{{RG}}}}ML_{{\mathrm{{RG}}}})^{{{CYCLE_LAG}}}$", BLUE),
+        (0.18, r"$C_{\mathrm{RG}}p_0=\mathbf{e}_0$", REFERENCE.color),
+        (
+            0.50,
+            rf"$C_{{\mathrm{{RG}}}}M^{{{CYCLE_LAG}}}L_{{\mathrm{{RG}}}}$",
+            REFERENCE.color,
+        ),
+        (
+            0.82,
+            rf"$(C_{{\mathrm{{RG}}}}ML_{{\mathrm{{RG}}}})^{{{CYCLE_LAG}}}$",
+            MODEL.color,
+        ),
     ):
         canvas.text(
             center,
@@ -295,16 +333,16 @@ def _moran(canvas: ScientificCanvas, y: float) -> None:
             "cycle, lift at the lag",
             "lift at every census",
         ),
-        (GREEN, GREEN, BLUE),
+        (REFERENCE, REFERENCE, MODEL),
     )
 
 
 def _ecology(canvas: ScientificCanvas, y: float) -> None:
     _flow(canvas, y)
     for center, formula, color in (
-        (0.18, r"$(R_0,n_0)$", GREEN),
-        (0.50, r"$(\tau,\,J_{\mathrm{exit}})$", RED),
-        (0.82, r"$(O_{t,1},\,O_{t,2})\mid X_t$", RED),
+        (0.18, r"$(R_0,n_0)$", REFERENCE.color),
+        (0.50, r"$(\tau,\,J_{\mathrm{exit}})$", PROCESS.color),
+        (0.82, r"$(O_{t,1},\,O_{t,2})\mid X_t$", PROCESS.color),
     ):
         canvas.text(
             center,
@@ -323,7 +361,7 @@ def _ecology(canvas: ScientificCanvas, y: float) -> None:
             "time and cause of first exit",
             "reads at the same census",
         ),
-        (GREEN, RED, RED),
+        (REFERENCE, PROCESS, PROCESS),
     )
 
 
@@ -335,7 +373,7 @@ def _operator(canvas: ScientificCanvas, y: float) -> None:
         y + 0.010,
         r"$p\longmapsto Kp$",
         size=11.8,
-        color=GREEN,
+        color=REFERENCE.color,
         align="center",
         role="diagram",
     )
@@ -344,7 +382,7 @@ def _operator(canvas: ScientificCanvas, y: float) -> None:
         y + 0.010,
         r"$\mathrm{diag}(p)\longmapsto\mathrm{diag}(Kp)$",
         size=11.4,
-        color=BLUE,
+        color=MODEL.color,
         align="center",
         role="diagram",
     )
@@ -367,16 +405,18 @@ def _operator(canvas: ScientificCanvas, y: float) -> None:
                 rounding=0,
                 linewidth=0.5,
             )
-        canvas.text(x + 0.050, y + 0.009, order, size=8.9, color=RED, role="diagram")
+        canvas.text(
+            x + 0.050, y + 0.009, order, size=8.9, color=PROCESS.color, role="diagram"
+        )
     _caption(
         canvas,
         y,
         (
             "classical state channel",
-            "same transport on diagonal states",
+            "transport on diagonal states",
             "separate joint laws by order",
         ),
-        (GREEN, BLUE, RED),
+        (REFERENCE, MODEL, PROCESS),
     )
 
 
