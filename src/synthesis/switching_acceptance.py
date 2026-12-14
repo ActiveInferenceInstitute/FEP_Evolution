@@ -23,6 +23,7 @@ from .source_lineage import ROOT
 from .switching_comparator import CUE_COUNT, parse_comparator_source
 from .switching_config import SwitchingConfig
 from .switching_design import strategy_names
+from .switching_statistics import SCOPE
 
 
 class SwitchingSummaryReceipt(Evidence):
@@ -99,6 +100,8 @@ def check_switching(output: Path, receipt: SystemsReceipt, root: Path = ROOT) ->
         raise RuntimeError("Missing switching summary")
     check_bound_artifact(output, relative, receipt.outputs[relative], receipt)
     study = SwitchingReceipt.model_validate_json((output / relative).read_bytes())
+    if study.summary.scope != SCOPE:
+        raise RuntimeError("Study scope mismatch for " + relative)
     if study.source != receipt.gnn:
         raise RuntimeError("Switching source admission mismatch")
     check_native(study.native, receipt)
