@@ -1,6 +1,9 @@
 """Shared typography, trait encodings, and figure export lifecycle."""
 
+import re
+from collections import Counter
 from collections.abc import Sequence
+from io import BytesIO
 from pathlib import Path
 from typing import Final, Literal, NamedTuple, Protocol
 
@@ -288,6 +291,28 @@ def save_figure(fig: Figure, output: Path, stem: str) -> tuple[Path, ...]:
     return export_figure(fig, output, stem)
 
 
+def _separate_image_placements(svg: bytes) -> bytes:
+    """Disambiguate Matplotlib's repeated inline rasters without changing the pixels.
+
+    A fixed salt gives identical color bars identical content IDs. Only unreferenced,
+    backend-generated image IDs may be repeated. Keep the original SVG serialization
+    and leave the atlas renderer's independent identifier validation in place.
+    """
+    placements: Counter[bytes] = Counter()
+
+    def identify(match: re.Match[bytes]) -> bytes:
+        key = match[1]
+        placements[key] += 1
+        if placements[key] == 1:
+            return match[0]
+        suffix = b"-" + str(placements[key]).encode("ascii")
+        if b"#" + key in svg or b'id="' + key + suffix + b'"' in svg:
+            raise ValueError("Ambiguous repeated SVG image identifier")
+        return match[0][:-1] + suffix + b'"'
+
+    return re.sub(rb'<image\b[^>]*?\sid="(image[0-9a-f]{10})"', identify, svg)
+
+
 def export_figure(fig: Figure, output: Path, stem: str) -> tuple[Path, ...]:
     """Write the publication formats and close the owned figure on failure."""
     paths = tuple(output / f"{stem}.{suffix}" for suffix in ("png", "svg", "pdf"))
@@ -303,8 +328,18 @@ def export_figure(fig: Figure, output: Path, stem: str) -> tuple[Path, ...]:
             }
         ):
             for path in paths:
-                metadata = {"Date": None} if path.suffix == ".svg" else None
-                fig.savefig(path, dpi=300, facecolor="white", metadata=metadata)
+                if path.suffix == ".svg":
+                    with BytesIO() as stream:
+                        fig.savefig(
+                            stream,
+                            format="svg",
+                            dpi=300,
+                            facecolor="white",
+                            metadata={"Date": None},
+                        )
+                        path.write_bytes(_separate_image_placements(stream.getvalue()))
+                else:
+                    fig.savefig(path, dpi=300, facecolor="white")
     finally:
         plt.close(fig)
     return paths
