@@ -24,6 +24,8 @@
 
 % Keep the language, typography and escaped characters from Pandoc. Inside
 % its verbatim environment alone, discard token colors (including RGB).
+% Keep the current short commands and their continuation lines on a page.
+\AddToHook{env/Shaded/before}{\Needspace{3\baselineskip}}
 \newcommand{\fepListingText}[3][]{#3}
 \AddToHook{env/Highlighting/begin}{\color{black}\let\textcolor\fepListingText}
 

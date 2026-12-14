@@ -133,6 +133,7 @@ original source revision and verification record with historical artifacts.
 Pandoc consumers can retain Bash language tags and opt into the listing hook
 in [the project header](../../scripts/manuscript_header.tex) through their
 admitted LaTeX header input. The hook suppresses token color only inside
-`Highlighting`. It leaves link colors and command escapes intact. Check the
+`Highlighting`. It leaves link colors and command escapes intact. A small space reserve
+keeps the short continuation and its arguments on the same page. Check the
 actual renderer with the [text and print regression](../../tests/test_print_listings.py)
 and inspect the exported pages containing the commands after each render.
