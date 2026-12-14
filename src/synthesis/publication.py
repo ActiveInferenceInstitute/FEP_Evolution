@@ -20,12 +20,11 @@ from .version_date import manuscript_date
 
 COVER_HEIGHT_FRACTION: Final = 0.66
 COVER_CAPTION: Final = (
-    "The question is when inference within a lifetime and population change across "
-    "generations agree. The cover shows the model loop from cues through belief, "
-    "policy and action to reproduction and transmission, each classical setting "
-    "with its badge and finding, the kinds of evidence, and what an empirical study "
-    "must specify. Red marks physical processes and outcomes. Green marks retained "
-    "census states. Blue marks agent inference and policy."
+    "When does inference within a lifetime agree with population change across "
+    "generations? Follow the cues to policy and action, then to reproduction and "
+    "transmission. Squares mark physical events, circles the retained census states "
+    "and triangles the agent model. Each setting has a badge and a finding. The "
+    "footer separates available evidence from what an empirical study must specify."
 )
 
 

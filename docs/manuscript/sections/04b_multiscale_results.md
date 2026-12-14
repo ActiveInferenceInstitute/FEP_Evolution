@@ -26,7 +26,7 @@ The {{crossed.scores}} readouts answer different questions. The own-sensor score
 
 \autoref{fig:multiscale-structure} locates structural feedback within the lifetime and distinguishes it from the separately defined aggregation of a population-scale generator.
 
-![Conceptual relation between inference, structural parameters, and multiscale descriptions. Particular-partition roles motivate the diagram, while the generator experiment supplies a separate executable state aggregation. The feedback arrows represent precision adaptation and contact relocation in the synthetic model. Red marks observations, behavior, and accumulated evidence. Blue marks the generative model, its constraints, and posterior beliefs. Green marks the retained-state closure check.](figures/multiscale_structure.pdf){#fig:multiscale-structure}
+![Conceptual relation between inference, structural parameters, and multiscale descriptions. Particular-partition roles motivate the diagram, while the generator experiment supplies a separate executable state aggregation. The feedback arrows represent precision adaptation and contact relocation in the synthetic model. The lower panels distinguish a particular partition from a retained-state closure check.](figures/multiscale_structure.pdf){#fig:multiscale-structure}
 
 ### Trajectories and sequence diagnostics relate structural change to predictive score
 

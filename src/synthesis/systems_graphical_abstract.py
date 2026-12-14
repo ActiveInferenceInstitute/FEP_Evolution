@@ -7,16 +7,15 @@ from typing import Final
 from pydantic import ValidationError
 
 from .concept_colors import (
-    BLUE,
-    GREEN,
     INK,
+    MODEL,
     MUTED,
     PAPER,
-    RED,
-    ROLE_MARKERS,
+    PROCESS,
+    REFERENCE,
     RULE,
     SHADE,
-    draw_rgb_legend,
+    RoleStyle,
 )
 from .concordance_canvas import (
     ScientificCanvas,
@@ -27,7 +26,7 @@ from .concordance_canvas import (
 from .concordance_content import AbstractPage, DomainCard, concordance_pages
 from .domain_structure import DomainOutline
 from .ecosystem_config import load_ecosystem_config
-from .figure_style import save_figure
+from .figure_style import draw_role_legend, save_figure
 from .focal_type import resource_coordinates
 
 COVER_HEIGHT: Final = 6.55
@@ -67,10 +66,10 @@ EVIDENCE: Final = (
 )
 """Kinds of evidence, in the order of the Abstract's Methods."""
 SPECIFY: Final = (
-    (GREEN, "Who enters each census"),
-    (GREEN, "What is transmitted"),
-    (RED, "What each observer can miss"),
-    (RED, "The interval between censuses"),
+    (REFERENCE, "Who enters each census"),
+    (REFERENCE, "What is transmitted"),
+    (PROCESS, "What each observer can miss"),
+    (PROCESS, "The interval between censuses"),
 )
 """What an empirical study must state, marked by the role of the model part it names."""
 IMPLICATION: Final = "Without them, fits cannot test inheritance."
@@ -85,7 +84,7 @@ class _Stage:
     y: float
     title: str
     detail: str
-    role_color: str
+    style: RoleStyle
     width: float = CARD_WIDTH
 
 
@@ -109,8 +108,8 @@ def _stage(canvas: ScientificCanvas, stage: _Stage) -> None:
     canvas.glyph(
         x + 0.020,
         y + 0.0405,
-        marker=ROLE_MARKERS[stage.role_color],
-        color=stage.role_color,
+        marker=stage.style.marker,
+        color=stage.style.color,
         size=7.5,
     )
     bounds = (x + 0.038, x + stage.width - 0.012)
@@ -164,29 +163,35 @@ def _model(canvas: ScientificCanvas) -> None:
     first, second, third, fourth = 0.790, 0.702, 0.610, 0.526
     for stage in (
         _Stage(
-            LEFT, first, "Private cues", "Each agent reads the shared resource.", RED
+            LEFT,
+            first,
+            "Private cues",
+            "Each agent reads the shared resource.",
+            PROCESS,
         ),
         _Stage(
             RIGHT,
             first,
             "GNN belief update",
             "The inherited type sets the model.",
-            BLUE,
+            MODEL,
         ),
-        _Stage(LEFT, second, "World update", "Joint actions change the resource.", RED),
+        _Stage(
+            LEFT, second, "World update", "Joint actions change the resource.", PROCESS
+        ),
         _Stage(
             RIGHT,
             second,
             "Policy and action",
             "Score policies, sample an action.",
-            BLUE,
+            MODEL,
         ),
         _Stage(
             LEFT,
             third,
             "External offspring law",
             f"{INDIVIDUALS} individuals, {SHARED_RESOURCES} resource. Weight parents by action and resource, then sample a fixed census.",
-            RED,
+            PROCESS,
             width=0.930,
         ),
         _Stage(
@@ -194,14 +199,14 @@ def _model(canvas: ScientificCanvas) -> None:
             fourth,
             "Resource carried forward",
             "Stays shared at the next census.",
-            GREEN,
+            REFERENCE,
         ),
         _Stage(
             RIGHT,
             fourth,
             "Inherited types",
             "Descendants inherit sampled types.",
-            GREEN,
+            REFERENCE,
         ),
     ):
         _stage(canvas, stage)
@@ -359,10 +364,10 @@ def _evidence(canvas: ScientificCanvas) -> None:
             size=SMALL,
             horizontal_bounds=(LEFT + 0.036, LEFT + CARD_WIDTH - 0.010),
         )
-    for row, (color, label) in enumerate(SPECIFY):
+    for row, (style, label) in enumerate(SPECIFY):
         y = top - 0.032 - row * 0.0225
         canvas.glyph(
-            RIGHT + 0.022, y - 0.0105, marker=ROLE_MARKERS[color], color=color, size=5.0
+            RIGHT + 0.022, y - 0.0105, marker=style.marker, color=style.color, size=5.0
         )
         canvas.text(
             RIGHT + 0.036,
@@ -387,12 +392,12 @@ def _implication(canvas: ScientificCanvas, top: float) -> None:
 
 def _footer(canvas: ScientificCanvas) -> None:
     canvas.line([LEFT, 0.965], [0.059, 0.059], color=RULE, width=0.8)
-    draw_rgb_legend(
+    draw_role_legend(
         canvas,
         0.051,
-        red="Process and outcome",
-        green="Retained census state",
-        blue="Inference and policy",
+        process="Process and outcome",
+        reference="Retained census state",
+        model="Inference and policy",
         size=SMALL,
     )
 

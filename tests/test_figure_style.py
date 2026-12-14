@@ -116,8 +116,8 @@ def test_filtering_figure_separates_series_without_colour() -> None:
         legend = bar_axis.get_legend()
         assert legend is not None
         assert [t.get_text() for t in legend.get_texts()] == [
-            "Exact (green, solid)",
-            "Fixed lift (blue, hatched)",
+            "Exact (solid)",
+            "Fixed lift (hatched)",
         ]
     finally:
         plt.close(fig)
@@ -208,3 +208,51 @@ def test_text_check_accepts_a_title_and_a_wrapped_title() -> None:
         check_text_inside_canvas(fig)
     finally:
         plt.close(fig)
+
+
+def test_shared_ink_keeps_reference_and_model_distinct_on_the_cover() -> None:
+    from synthesis.systems_graphical_abstract import draw_systems_graphical_abstract
+
+    reference = role_style("reference")
+    model = role_style("model")
+    assert reference.color == model.color
+    canvas = draw_systems_graphical_abstract()
+    try:
+        glyphs = [
+            line.get_marker()
+            for line in canvas.axis.lines
+            if len(line.get_xdata()) == 1 and line.get_markersize() == 7.5
+        ]
+        assert glyphs == ["s", "^", "s", "^", "s", "o", "o"]
+        assert {reference.marker, model.marker} <= set(glyphs)
+    finally:
+        plt.close(canvas.figure)
+
+
+def test_concordance_keys_survive_grayscale_and_leave_space_for_labels() -> None:
+    from synthesis.concordance_abstracts import draw_concordance_page
+    from synthesis.concordance_content import concordance_pages
+
+    for index, page in enumerate(concordance_pages(), start=1):
+        canvas = draw_concordance_page(page, index)
+        try:
+            canvas.figure.canvas.draw()
+            labels = [region.artist.get_window_extent() for region in canvas.regions]
+            glyphs = [
+                line
+                for line in canvas.axis.lines
+                if len(line.get_xdata()) == 1 and line.get_markersize() == 5
+            ]
+            assert len(glyphs) == len(page.cards) * 3
+            for glyph in glyphs:
+                box = glyph.get_window_extent()
+                assert not any(box.overlaps(label) for label in labels)
+            if any(card.key == "drift" for card in page.cards):
+                position = next(
+                    i for i, card in enumerate(page.cards) if card.key == "drift"
+                )
+                assert [
+                    g.get_marker() for g in glyphs[3 * position : 3 * position + 3]
+                ] == ["o", "^", "^"]
+        finally:
+            plt.close(canvas.figure)
