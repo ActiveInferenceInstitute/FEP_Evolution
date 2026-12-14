@@ -12,3 +12,7 @@ uv run --locked python -m pytest -q tests/test_synthesis_finite_population.py
 For the recorded fixture, the mutation matrix has rows `[0.8, 0.1]` and `[0.2, 0.9]`. Each column is a conditional next-type distribution for a given selected type. Multiplying it by `[3/5, 2/5]` gives `[0.52, 0.48]`. Opposite orientation can yield a plausible-looking but incorrect conditional mean. Record the orientation beside the numeric comparison.
 
 The `finite-evolution` receipt at `d17fa377da6127a43fcd21a81638bbfe37209493` verifies both numeric fixtures at absolute tolerance `1e-15`, using zero relative tolerance for array checks. Its maximum measured row-sum residual is approximately `4.44e-16`. The receipt's `lean_status: not_run` remains a separate record from the numeric pass. For a formal replay, preserve the toolchain and declaration names and align each formal hypothesis with the numeric fixture before comparing scopes.
+
+## Use a directional fixture to check mutation axes
+
+Use a synthetic kernel with source A switching to B at probability 0.2 and source B switching to A at probability 0.05. Starting with all A gives destination frequencies `[0.8, 0.2]` in A,B order after the one-step mutation expectation. A transpose can pass a symmetric fixture without detecting the wrong axis, so retain the declared transition direction as part of the result.
