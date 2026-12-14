@@ -18,6 +18,8 @@ from .ecosystem_types import (
 )
 from .probability import FloatArray, probability, stochastic
 
+SCOPE = "Two-individual synthetic population with ecological inheritance; no empirical validation or universal ecosystem theorem."
+
 
 def maximum_absolute_error(values: FloatArray) -> float:
     return max(abs(values.item(index)) for index in range(values.size))
@@ -151,7 +153,7 @@ def summarize_ecosystem(
     neutral_counts: FloatArray = counts[2, :, :-1]
     transition: FloatArray = arrays["transition"]
     return EcosystemSummary(
-        scope="Two-individual synthetic population with ecological inheritance; no empirical validation or universal ecosystem theorem.",
+        scope=SCOPE,
         arms=tuple(arms),
         paired_resource_effect=np.mean(resource_difference).item(),
         paired_resource_mcse=np.std(resource_difference, ddof=1).item()

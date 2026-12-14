@@ -12,6 +12,8 @@ from .rg_memory_design import RGMemoryConfig, configuration_sha256
 from .rg_memory_types import RGCaseSummary, RGMemoryResult
 from .rg_study import RGConfig
 
+SCOPE = "Finite stationary-conditional generator RG analogue; exact resolved identity includes signed initial forcing. Volterra integration is approximate and grid-checked. All data synthetic; not a reproduction of the 2023 particular-partition construction."
+
 
 @dataclass(frozen=True, slots=True)
 class RGMemoryExport:
@@ -54,7 +56,7 @@ def export_rg_memory(
         sha256(archive.read_bytes()).hexdigest(),
         tuple((name, values.shape) for name, values in result.arrays),
         local_sources,
-        "Finite stationary-conditional generator RG analogue; exact resolved identity includes signed initial forcing. Volterra integration is approximate and grid-checked. All data synthetic; not a reproduction of the 2023 particular-partition construction.",
+        SCOPE,
     )
     _ = (output / "summary.json").write_bytes(
         TypeAdapter(RGMemoryExport).dump_json(receipt, indent=2)

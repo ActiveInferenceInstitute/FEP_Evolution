@@ -50,9 +50,9 @@ Authored models in total: 14.
 | Ordered manuscript sections | 40 |
 | Manuscript files | 41 |
 | References | 244 |
-| Test files | 126 |
-| Synthesis modules | 174 |
-| Scripts | 23 |
+| Test files | 128 |
+| Synthesis modules | 175 |
+| Scripts | 24 |
 | Configuration files | 20 |
 | Concordance mappings | 32 |
 | Concordance domains | 9 |
@@ -63,15 +63,15 @@ Authored models in total: 14.
 |---|---|
 | Production study families | `baseline`, `biology`, `bridges`, `ecosystem`, `extensions`, `switching`, `synaptic` |
 | Required inputs of the receipt | 109 |
-| Required outputs of the receipt | 138 |
-| Paths under the type check | 170 |
+| Required outputs of the receipt | 142 |
+| Paths under the type check | 172 |
 | Paths under the style check | 5 |
 
 Required outputs by directory:
 
 | Directory | Outputs |
 |---|---|
-| `.` | 33 |
+| `.` | 37 |
 | `atlas` | 16 |
 | `ecosystem` | 2 |
 | `figures` | 78 |
@@ -86,7 +86,7 @@ Required outputs by suffix:
 | Suffix | Outputs |
 |---|---|
 | `log` | 3 |
-| `npz` | 13 |
+| `npz` | 17 |
 | `pdf` | 31 |
 | `png` | 30 |
 | `svg` | 30 |

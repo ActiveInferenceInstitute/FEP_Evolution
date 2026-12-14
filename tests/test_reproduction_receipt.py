@@ -27,6 +27,7 @@ from synthesis.render_tools import RenderToolReceipt, declared_render_versions
 from synthesis.software import SoftwareError, load_software
 from synthesis.source_admission import SourcePin
 from synthesis.source_lineage import ROOT, source_hashes
+from synthesis.study_scope import build_scope
 from tests.receipt_fixtures import write_systems_evidence
 from tests.replay_fixtures import (
     STUDY_OUTPUTS,
@@ -262,6 +263,9 @@ def completed_output(tmp_path: Path) -> Path:
     )
     systems = write_study_evidence(tmp_path, systems)
     receipt["outputs"] = systems.outputs
+    receipt["scope"] = build_scope(systems.local_sources, systems.outputs).model_dump(
+        mode="json"
+    )
     (tmp_path / "receipt.json").write_text(json.dumps(receipt))
     return tmp_path
 
@@ -733,4 +737,28 @@ def test_rehashed_native_tool_evidence_still_requires_the_selected_version(
     )
     (completed_output / "receipt.json").write_text(updated.model_dump_json())
     with pytest.raises(SoftwareError, match="version mismatch"):
+        check_receipt(completed_output)
+
+
+def test_receipt_requires_declared_study_evidence():
+    # Given the public receipt interface, no complete receipt may lose its scope.
+    assert (
+        "scope" in Receipt.model_fields and Receipt.model_fields["scope"].is_required()
+    )
+
+
+def test_main_checker_rejects_reclassified_recovery(completed_output: Path):
+    # Given valid bound files with a forged interpretation of a simulated control.
+    path = completed_output / "receipt.json"
+    raw = json.loads(path.read_bytes())
+    study = next(
+        s
+        for s in raw["scope"]["studies"]
+        if s["study"] == "patch_foraging_leaving_rules"
+    )
+    recovery = next(r for r in study["results"] if r["result"] == "/summary/recovery")
+    recovery["kind"] = "measured_behavior"
+    path.write_text(json.dumps(raw))
+    # When all the files themselves still match, the claim must fail independently.
+    with pytest.raises(ValueError, match="source-defined scope"):
         check_receipt(completed_output)
