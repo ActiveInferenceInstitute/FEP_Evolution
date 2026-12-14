@@ -12,6 +12,7 @@ from .probability import FloatArray
 from .rg_filter_model import FILTER_MODEL, ledger_identity
 from .rg_memory_design import RGMemoryConfig, configuration_sha256
 from .rg_memory_evidence import rg_array_shapes, validate_rg_arrays
+from .rg_memory_export import SCOPE
 from .rg_memory_types import RGCaseSummary
 from .rg_study import RGConfig
 from .source_lineage import ROOT
@@ -37,6 +38,8 @@ def check_rg_memory(output: Path, receipt: SystemsReceipt, root: Path = ROOT) ->
         raise RuntimeError("Missing RG memory summary")
     check_bound_artifact(output, relative, receipt.outputs[relative], receipt)
     study = RGMemoryReceipt.model_validate_json((output / relative).read_bytes())
+    if study.scope != SCOPE:
+        raise RuntimeError("Study scope mismatch for " + relative)
     config = RGConfig.model_validate_json(
         (root / "config/renormalization.json").read_bytes()
     )

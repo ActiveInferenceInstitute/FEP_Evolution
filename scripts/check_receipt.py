@@ -22,6 +22,7 @@ from synthesis.software import load_software
 from synthesis.source_admission import SourcePin
 from synthesis.source_lineage import ROOT, source_hashes
 from synthesis.study_acceptance import check_studies, check_systems
+from synthesis.study_scope import StudyIndex, check_scope, read_receipt
 
 FAMILIES: Final = frozenset(
     {
@@ -149,6 +150,10 @@ REQUIRED_INPUTS: Final = frozenset(
 )
 REQUIRED_OUTPUTS: Final = frozenset(
     {
+        "experiment.npz",
+        "extensions.npz",
+        "bridges.npz",
+        "population-validation.npz",
         "rg-memory/summary.json",
         "rg-memory/arrays.npz",
         "figures/rg-memory-initial-forcing.png",
@@ -355,6 +360,7 @@ class Receipt(BaseModel):
     local_sources: dict[str, str]
     outputs: dict[str, str]
     gnn_production: Production
+    scope: StudyIndex
     production_families: dict[str, list[Execution]]
     gnn: Source
     fep_formal: Source
@@ -563,7 +569,7 @@ def check_formal(output: Path, receipt: Receipt) -> None:
 def check_receipt(output: Path) -> None:
     """Reject incomplete runs, source drift, escaped paths, and altered artifacts."""
     output = output.resolve()
-    receipt = Receipt.model_validate_json((output / "receipt.json").read_text())
+    receipt = Receipt.model_validate_json(read_receipt(output / "receipt.json"))
     if receipt.success is not True:
         raise RuntimeError("Reproduction receipt does not report success")
     if receipt.local_sources != dict(source_hashes()):
@@ -600,6 +606,7 @@ def check_receipt(output: Path) -> None:
     systems = SystemsReceipt.model_validate_json(receipt.model_dump_json())
     check_systems(output, systems)
     check_studies(output, systems)
+    check_scope(receipt.scope, receipt.local_sources, receipt.outputs)
     for relative, expected in receipt.outputs.items():
         path = (output / relative).resolve()
         if (

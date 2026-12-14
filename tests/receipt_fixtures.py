@@ -18,6 +18,7 @@ from synthesis.dirichlet_model import (
 from synthesis.ecosystem_config import load_ecosystem_config
 from synthesis.ecosystem_cue_sweep import run_cue_sweep
 from synthesis.ecosystem_passage import run_first_passage
+from synthesis.ecosystem_statistics import SCOPE as ECOSYSTEM_SCOPE
 from synthesis.ecosystem_statistics import census_law, cue_use_analysis
 from synthesis.ecosystem_transition import ecosystem_arms, exact_transition
 from synthesis.ecosystem_types import ControllerTables
@@ -73,6 +74,7 @@ from synthesis.switching_comparator import SEMANTICS as COMPARATOR_SEMANTICS
 from synthesis.switching_comparator import parse_comparator_source
 from synthesis.switching_config import SwitchingConfig
 from synthesis.switching_design import strategy_names
+from synthesis.switching_statistics import SCOPE as SWITCHING_SCOPE
 from synthesis.synaptic_precision import PRECISION_MODEL, SCREEN_STATES
 
 
@@ -346,7 +348,7 @@ def write_systems_evidence(
     np.savez_compressed(archive, allow_pickle=False, **checked_arrays)
     outputs["ecosystem/arrays.npz"] = sha256(archive.read_bytes()).hexdigest()
     summary = EcosystemSummaryReceipt(
-        scope="Declared finite checker fixture",
+        scope=ECOSYSTEM_SCOPE,
         arms=arms,
         paired_resource_effect=0.0,
         paired_resource_mcse=0.0,
@@ -464,7 +466,7 @@ def write_systems_evidence(
     switching = SwitchingReceipt(
         config=switching_config,
         summary=SwitchingSummaryReceipt(
-            scope="Declared checker fixture",
+            scope=SWITCHING_SCOPE,
             strategies=strategy_names(switching_config),
             regime_count=regimes,
             exact_history_count=histories,

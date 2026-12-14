@@ -11,6 +11,8 @@ from .switching_design import strategy_names
 from .switching_growth import offspring_matrices, path_growth
 from .switching_types import SwitchingSummary, maximum_error
 
+SCOPE = "Synthetic finite-horizon expected log abundance per generation; shared Markov environment, private cue/action diversification, large-cohort expectation, no demographic noise or empirical fitting."
+
 
 def summarize_switching(
     config: SwitchingConfig, arrays: dict[str, FloatArray]
@@ -86,7 +88,7 @@ def summarize_switching(
         arrays["native_policies"], [config.precision.index(0.0)], axis=0
     ).squeeze(axis=0)
     return SwitchingSummary(
-        "Synthetic finite-horizon expected log abundance per generation; shared Markov environment, private cue/action diversification, large-cohort expectation, no demographic noise or empirical fitting.",
+        SCOPE,
         strategy_names(config),
         exact.shape[0],
         (1 << config.horizon),

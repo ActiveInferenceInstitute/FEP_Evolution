@@ -107,9 +107,9 @@
       "synaptic"
     ],
     "required_inputs": 109,
-    "required_outputs": 138,
+    "required_outputs": 142,
     "outputs_by_directory": {
-      ".": 33,
+      ".": 37,
       "atlas": 16,
       "ecosystem": 2,
       "figures": 78,
@@ -121,7 +121,7 @@
     },
     "outputs_by_suffix": {
       "log": 3,
-      "npz": 13,
+      "npz": 17,
       "pdf": 31,
       "png": 30,
       "svg": 30,
@@ -137,13 +137,13 @@
       "yaml": 1,
       "xml": 1
     },
-    "checked_type_paths": 170,
+    "checked_type_paths": 172,
     "checked_style_paths": 5
   },
   "sources": {
-    "test_files": 126,
-    "synthesis_modules": 174,
-    "scripts": 23,
+    "test_files": 128,
+    "synthesis_modules": 175,
+    "scripts": 24,
     "config_files": 20
   },
   "upstream": {

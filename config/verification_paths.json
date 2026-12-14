@@ -68,6 +68,8 @@
     "scripts/run_synthesis_audit.py",
     "scripts/reproduce.py",
     "scripts/check_receipt.py",
+    "src/synthesis/study_scope.py",
+    "scripts/study_scope.py",
     "scripts/run_rg_memory.py",
     "src/synthesis/model_audit_receipt.py",
     "src/synthesis/study_acceptance.py",

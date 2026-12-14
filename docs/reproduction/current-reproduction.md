@@ -97,3 +97,42 @@ The bounded `scripts.run_synthesis_audit` entry point requires every root and an
 The declared rendering stack is the Pandoc, Pandoc Crossref, XeTeX, BibTeX and TeX Live rows of the tools table. Each version is the latest official release observed when the registry was written, as that row's authority link records. These are selected tool versions, not a promise that another host has the same installed TeX packages. The full reproduction must still execute and validate its own document build.
 
 The native renderer is the commit recorded in `config/template_source.json` ([template rendering](../manuscript/template-rendering.md)). Its source hashes and actual imported modules are retained in `template-rendering.json`. Native executable paths, binary `SHA-256` hashes and full version output are checked before and after reproduction and retained in `template-native-tools.json`. The verifier checks that the Pandoc Crossref release was built with the selected Pandoc API as well as the TeX Live year declarations.
+
+## Which evidence belongs to each result?
+
+The [evidence index](../../src/synthesis/study_scope.py) in the receipt's `scope`
+groups results by study. Each result specifies its evidence class, inventory,
+path and digest. A slash-prefixed result selects a field in a retained JSON
+summary. Array keys select members of numerical archives. Descriptions identify
+the role of complete artifacts. The index identifies scientific comparisons,
+rather than cataloguing every intermediate array.
+
+Read the index offline from a completed run. The reader checks the source-defined
+study list, evidence classes and digest bindings inside the receipt. Use the
+full receipt checker above to compare those bindings with the actual files,
+replay the study checks and establish current-source acceptance.
+
+```sh
+PYTHONPATH=src uv run --frozen --no-sync python -m scripts.study_scope "$FEP_OUTPUT_DIR/receipt.json"
+```
+
+In the patch-foraging study, observed residence medians describe measured
+patches. Leaving scores compare model predictions with withheld observations
+from sessions and animals. Recovery uses simulated decisions. Censored and
+extended residence predictions are simulations even when their parameters
+come from measured records. The results establish no fitness, inheritance,
+reproduction or animal belief-computation claim.
+
+For an older receipt, pass `--historical` to the same reader. It reports absent
+per-study evidence explicitly when the old receipt omits scope or uses prose.
+It neither changes that receipt nor admits it as current evidence. Retain the
+original source revision and verification record with historical artifacts.
+
+## Monochrome command listings
+
+Pandoc consumers can retain Bash language tags and opt into the listing hook
+in [the project header](../../scripts/manuscript_header.tex) through their
+admitted LaTeX header input. The hook suppresses token color only inside
+`Highlighting`. It leaves link colors and command escapes intact. Check the
+actual renderer with the [text and print regression](../../tests/test_print_listings.py)
+and inspect the exported pages containing the commands after each render.
