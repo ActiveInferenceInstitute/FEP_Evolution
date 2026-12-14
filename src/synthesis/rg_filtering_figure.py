@@ -87,8 +87,8 @@ def build_filtering_figure(arrays: Mapping[str, FloatArray]) -> Figure:
     _ = errors.legend(frameon=False, fontsize=7.2)
     centers = (0.0, 1.0)
     for suffix, offset, role, label in (
-        ("exact", -0.16, role_bar_style("reference"), "Exact (green, solid)"),
-        ("reduced", 0.16, role_bar_style("model"), "Fixed lift (blue, hatched)"),
+        ("exact", -0.16, role_bar_style("reference"), "Exact (solid)"),
+        ("reduced", 0.16, role_bar_style("model"), "Fixed lift (hatched)"),
     ):
         data = arrays["filter_" + suffix + "_joint"]
         values = [

@@ -1,6 +1,9 @@
 """Shared typography, trait encodings, and figure export lifecycle."""
 
+import re
+from collections import Counter
 from collections.abc import Sequence
+from io import BytesIO
 from pathlib import Path
 from typing import Final, Literal, NamedTuple, Protocol
 
@@ -16,7 +19,7 @@ from matplotlib.layout_engine import ConstrainedLayoutEngine
 from matplotlib.lines import Line2D
 from matplotlib.text import Text
 
-from .concept_colors import BLUE, GREEN, RED
+from .concept_colors import ANALYST, INK, MODEL, PROCESS, REFERENCE, RoleStyle
 
 # Distinguish numerical series with luminance, markers and line styles.
 COLORS: Final = ("#202020", "#626262", "#818181")
@@ -25,7 +28,6 @@ MARKERS: Final = ("o", "s", "^")
 HATCHES: Final = ("", "///", "xx")
 # Smallest legend text, in points, that survives reduction to a printed column.
 MIN_LEGEND_POINTS: Final = 7.0
-INK: Final = "#161616"
 MUTED: Final = "#4B4B4B"
 AXIS: Final = "#777777"
 
@@ -33,27 +35,11 @@ AXIS: Final = "#777777"
 Role = Literal["reference", "process", "model", "analyst"]
 
 
-class RoleStyle(NamedTuple):
-    """Redundant encoding of one evidential role.
-
-    Colour is never the only carrier: each role also owns a line style, a marker
-    shape and a bar hatch, so the role survives grayscale printing and red-green
-    color blindness.
-    """
-
-    color: str
-    linestyle: str
-    marker: str
-    hatch: str
-
-
-# reference: classical or exact law; process: simulated observation;
-# model: agent-model prediction; analyst: the analyst's own observation.
 ROLE_STYLES: Final[dict[Role, RoleStyle]] = {
-    "reference": RoleStyle(GREEN, "-", "o", ""),
-    "process": RoleStyle(RED, "--", "s", "///"),
-    "model": RoleStyle(BLUE, "-.", "^", "xx"),
-    "analyst": RoleStyle(INK, ":", "D", ".."),
+    "reference": REFERENCE,
+    "process": PROCESS,
+    "model": MODEL,
+    "analyst": ANALYST,
 }
 
 
@@ -118,11 +104,10 @@ class RoleLegendCanvas(Protocol):
     ) -> None: ...
 
 
-# Legend columns match the three diagram colors: red, green and blue.
-_LEGEND_COLUMNS: Final[tuple[tuple[float, float, str, Role], ...]] = (
-    (0.035, 0.329, "RED", "process"),
-    (0.352, 0.645, "GREEN", "reference"),
-    (0.668, 0.966, "BLUE", "model"),
+_LEGEND_COLUMNS: Final[tuple[tuple[float, float, Role], ...]] = (
+    (0.035, 0.329, "process"),
+    (0.352, 0.645, "reference"),
+    (0.668, 0.966, "model"),
 )
 
 
@@ -135,17 +120,13 @@ def draw_role_legend(
     model: str,
     size: float = 8.8,
 ) -> None:
-    """Name each diagram role by color, line style and marker in the legend.
-
-    Replaces a color-only swatch: the key line also carries the role's own dash
-    pattern and marker, so the roles stay distinct in grayscale.
-    """
+    """Pair the scientific meaning with the matching marker and line pattern."""
     meanings: dict[Role, str] = {
         "process": process,
         "reference": reference,
         "model": model,
     }
-    for left, right, name, role in _LEGEND_COLUMNS:
+    for left, right, role in _LEGEND_COLUMNS:
         style = ROLE_STYLES[role]
         _ = canvas.axis.add_line(
             Line2D(
@@ -156,17 +137,17 @@ def draw_role_legend(
                 linestyle=style.linestyle,
                 marker=style.marker,
                 markevery=[1],
-                markersize=3.5,
+                markersize=4.8,
             )
         )
         canvas.text(
-            left + 0.037,
+            left + 0.045,
             y,
-            f"{name}  {meanings[role]}",
+            meanings[role],
             color=style.color,
             size=size,
             role="footer",
-            horizontal_bounds=(left + 0.037, right),
+            horizontal_bounds=(left + 0.045, right),
         )
 
 
@@ -307,12 +288,58 @@ def save_figure(fig: Figure, output: Path, stem: str) -> tuple[Path, ...]:
     except ValueError:
         plt.close(fig)
         raise
-    output.mkdir(parents=True, exist_ok=True)
+    return export_figure(fig, output, stem)
+
+
+def _separate_image_placements(svg: bytes) -> bytes:
+    """Disambiguate Matplotlib's repeated inline rasters without changing the pixels.
+
+    A fixed salt gives identical color bars identical content IDs. Only unreferenced,
+    backend-generated image IDs may be repeated. Keep the original SVG serialization
+    and leave the atlas renderer's independent identifier validation in place.
+    """
+    placements: Counter[bytes] = Counter()
+
+    def identify(match: re.Match[bytes]) -> bytes:
+        key = match[1]
+        placements[key] += 1
+        if placements[key] == 1:
+            return match[0]
+        suffix = b"-" + str(placements[key]).encode("ascii")
+        if b"#" + key in svg or b'id="' + key + suffix + b'"' in svg:
+            raise ValueError("Ambiguous repeated SVG image identifier")
+        return match[0][:-1] + suffix + b'"'
+
+    return re.sub(rb'<image\b[^>]*?\sid="(image[0-9a-f]{10})"', identify, svg)
+
+
+def export_figure(fig: Figure, output: Path, stem: str) -> tuple[Path, ...]:
+    """Write the publication formats and close the owned figure on failure."""
     paths = tuple(output / f"{stem}.{suffix}" for suffix in ("png", "svg", "pdf"))
     try:
-        with mpl.rc_context({"pdf.fonttype": 42, "svg.fonttype": "none"}):
+        output.mkdir(parents=True, exist_ok=True)
+        # The stem is a logical figure identity, independent of the checkout
+        # and output directory. Runtime provenance belongs in the receipt.
+        with mpl.rc_context(
+            {
+                "pdf.fonttype": 42,
+                "svg.fonttype": "none",
+                "svg.hashsalt": f"fep-evolution:{stem}",
+            }
+        ):
             for path in paths:
-                fig.savefig(path, dpi=300, facecolor="white")
+                if path.suffix == ".svg":
+                    with BytesIO() as stream:
+                        fig.savefig(
+                            stream,
+                            format="svg",
+                            dpi=300,
+                            facecolor="white",
+                            metadata={"Date": None},
+                        )
+                        path.write_bytes(_separate_image_placements(stream.getvalue()))
+                else:
+                    fig.savefig(path, dpi=300, facecolor="white")
     finally:
         plt.close(fig)
     return paths

@@ -4,7 +4,7 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 
-from .concept_colors import BLUE, GREEN, INK, MUTED, PAPER, RULE, SHADE, draw_rgb_legend
+from .concept_colors import INK, MODEL, MUTED, PAPER, REFERENCE, RULE, SHADE
 from .concordance_canvas import (
     ScientificCanvas,
     TextRole,
@@ -14,7 +14,7 @@ from .concordance_canvas import (
 )
 from .concordance_content import AbstractPage, DomainCard, concordance_pages
 from .concordance_diagrams import draw_domain
-from .figure_style import save_figure
+from .figure_style import draw_role_legend, save_figure
 from .frontmatter import CONCORDANCE_PAGES
 
 CARD_HEIGHT = 0.276
@@ -27,12 +27,17 @@ BADGE_EXAMPLE = 3
 
 def _comparison(canvas: ScientificCanvas, card: DomainCard, top: float) -> None:
     columns = (
-        (0.047, 0.319, "CLASSICAL BASELINE", card.classical, GREEN),
-        (0.365, 0.637, "MODEL EXTENSION", card.extension, BLUE),
-        (0.683, 0.954, "DISCRIMINATING TEST", card.witness, INK),
+        (0.047, 0.319, "CLASSICAL BASELINE", card.classical, REFERENCE),
+        (0.365, 0.637, "MODEL EXTENSION", card.extension, MODEL),
+        (0.683, 0.954, "DISCRIMINATING TEST", card.witness, None),
     )
-    for x, right, label, detail, color in columns:
+    for x, right, label, detail, style in columns:
+        color = style.color if style else INK
         canvas.line([x, x + 0.044], [top - 0.118, top - 0.118], color=color, width=1.8)
+        if style:
+            canvas.glyph(
+                x + 0.044, top - 0.118, marker=style.marker, color=color, size=4
+            )
         canvas.text(
             x,
             top - 0.121,
@@ -184,12 +189,12 @@ def _page_header(canvas: ScientificCanvas, page: AbstractPage, index: int) -> No
 
 
 def _page_footer(canvas: ScientificCanvas) -> None:
-    draw_rgb_legend(
+    draw_role_legend(
         canvas,
         0.042,
-        red="Process or observation",
-        green="Reference or check",
-        blue="Model or prediction",
+        process="Process or observation",
+        reference="Reference or check",
+        model="Model or prediction",
     )
     canvas.text(
         0.035,

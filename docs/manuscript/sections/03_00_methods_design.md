@@ -8,7 +8,7 @@ We begin with a classical quantitative law and specify the observable it predict
 
 \autoref{fig:methods-evidence-flow} follows a population interval from physical state and perception to transmission and the next census, separating the evidence required at each link.
 
-![Scientific construction and comparison across scales. Physical states generate cues, and an agent model maps those cues to beliefs and actions. The executed action affects the physical world, which supplies offspring output and the transmission law. Repeated censuses support whole-cohort, event-conditioned, and coarse predictions. Each claim is compared with the evidence appropriate to it. Red traces the physical process from cue production to reproduction, blue traces the controller, its beliefs, and its selected action, and green identifies the {{methods.readouts}} readouts used to check predictions.](figures/methods-evidence-flow.pdf){#fig:methods-evidence-flow}
+![Scientific construction and comparison across scales. Physical states generate cues, and an agent model maps those cues to beliefs and actions. The executed action affects the physical world, which supplies offspring output and the transmission law. Repeated censuses support whole-cohort, event-conditioned, and coarse predictions. Each claim is compared with the evidence appropriate to it. The controller and physical process occupy separate rows. The {{methods.readouts}} readouts below them test the predictions.](figures/methods-evidence-flow.pdf){#fig:methods-evidence-flow}
 
 ### Biological units, time scale, and observable
 

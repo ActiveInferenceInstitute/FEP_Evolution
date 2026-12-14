@@ -100,7 +100,7 @@ In the cancellation control, the evidence terms agree exactly. The models assign
 
 \autoref{fig:rg-filtering-budget} juxtaposes the decomposition against the matching-evidence control so that predictive agreement and posterior disagreement can be read separately.
 
-![Paired components of filtering error and a control with matching evidence. Panel A shows the joint, forecast, and conditional-emission terms for the slip generator with a hidden-sensitive emission. Panel B compares the exact reference posterior in green with the fixed-lift model posterior in blue when the models assign the same observation probabilities. The panels are finite synthetic calculations.](figures/rg-filtering-budget.pdf){#fig:rg-filtering-budget}
+![Paired components of filtering error and a control with matching evidence. Panel A shows the joint, forecast, and conditional-emission terms for the slip generator with a hidden-sensitive emission. Panel B compares the exact reference posterior (solid bars) with the fixed-lift model posterior (hatched bars) when the models assign the same observation probabilities. The panels are finite synthetic calculations.](figures/rg-filtering-budget.pdf){#fig:rg-filtering-budget}
 
 {{document.synthesis_break}}
 

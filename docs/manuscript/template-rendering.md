@@ -25,9 +25,13 @@ The full reproduction additionally requires the current native Crossref executab
 The authored header wraps the document class table of contents in `\fepTableOfContents` and defers the template's automatic call. The registered body invokes the wrapper after the full-page graphical concordances, which follow the cover, and after the written abstract, which occupies its own pages before the contents. Part, domain and detail entries use distinct typography, indentation and dark link colors scoped to the contents. Native LaTeX provides the section numbers, page numbers and click targets. The main text exposes every heading level in the printed contents and PDF bookmarks. A marker at the supplement boundary keeps the appendices at a shallower depth in each navigation view. The render gate compares the native contents file with the actual PDF links and verifies that they open the recorded pages. Generated TeX and PDF pages are kept byte-for-byte.
 
 
-## Color keys in figures
+## Reproducible vector figures
 
-Use white and grayscale for structural elements, typography, and quantitative series whose categories have no consistent semantic role. In conceptual diagrams, red identifies physical processes, interventions, or demographic outcomes. Green identifies classical references, retained states, or checks. Blue identifies agent inference, predictions, or model quantities. Explain the colors actually used in the image key and in its caption. Use labels, markers, line styles, or hatching to distinguish conditions independently of hue. Give numerical heatmaps an explicit grayscale key with units.
+The [figure writer](../../src/synthesis/figure_style.py) derives the SVG salt from the logical figure stem. It retains editable text and omits the wall clock from SVG metadata. Reproduce the same figure with the locked software, fonts and inputs in separate directories and compare the raw SVG bytes. Keep the commit day on the manuscript and the actual run time in the receipt. When embedding multiple plots in a shared document, use a distinct fragment prefix for every placement as in the [atlas renderer](../../src/synthesis/atlas_site.py).
+
+## Role keys in figures
+
+Use a white page with neutral ink and optional red emphasis. The [role styles](../../src/synthesis/concept_colors.py) assign squares to physical processes, interventions and outcomes, circles to reference laws, retained states and checks, and triangles to model quantities. Read the marker, line style and hatch from the role, even when several roles use the same ink. Explain each panel through its variable names, comparisons and conditions. Give numerical heatmaps a grayscale key with units. Check the rendered page in color and grayscale.
 
 ## Numbered figures and prose references
 
