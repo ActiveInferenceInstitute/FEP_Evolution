@@ -1,11 +1,7 @@
 {
-  "schema": "aii-host-skill-bundle/v1",
+  "host_baseline": "674bbd31d9fb215b1b3fe9c31c5ea3b8e0288348",
   "host_repository": "ActiveInferenceInstitute/FEP_Evolution",
-  "host_baseline": "6c3ca03a58673da5749390091d80ec141c6a0e6e",
-  "skills_source": {
-    "repository": "ActiveInferenceInstitute/aii-active-inference-skills",
-    "commit": "a51b4323f4aab07011948cb223203b9410a256e5"
-  },
+  "schema": "aii-host-skill-bundle/v1",
   "selected_ids": [
     "aii-check-finite-evolution",
     "aii-compare-inference",
@@ -14,9 +10,6 @@
     "aii-validate-gnn"
   ],
   "selection": {
-    "repository": "ActiveInferenceInstitute/FEP_Evolution",
-    "revision": "d17fa377da6127a43fcd21a81638bbfe37209493",
-    "url": "https://github.com/ActiveInferenceInstitute/FEP_Evolution/blob/d17fa377da6127a43fcd21a81638bbfe37209493/docs/reproduction/README.md",
     "direct_skills": [
       "aii-check-finite-evolution",
       "aii-reproduce-artifact",
@@ -26,32 +19,39 @@
       "aii-compare-inference",
       "aii-validate-gnn"
     ],
+    "repository": "ActiveInferenceInstitute/FEP_Evolution",
+    "revision": "d17fa377da6127a43fcd21a81638bbfe37209493",
     "routes": [
       {
-        "route_id": "fep-finite-population",
+        "qualification": "pass",
         "revision": "d17fa377da6127a43fcd21a81638bbfe37209493",
-        "url": "https://github.com/ActiveInferenceInstitute/FEP_Evolution/blob/d17fa377da6127a43fcd21a81638bbfe37209493/tests/test_synthesis_finite_population.py",
+        "route_id": "fep-finite-population",
+        "run_ids": [
+          "finite-evolution"
+        ],
         "runtime": "local",
         "skills": [
           "aii-check-finite-evolution"
         ],
-        "qualification": "pass",
-        "run_ids": [
-          "finite-evolution"
-        ]
+        "url": "https://github.com/ActiveInferenceInstitute/FEP_Evolution/blob/d17fa377da6127a43fcd21a81638bbfe37209493/tests/test_synthesis_finite_population.py"
       },
       {
-        "route_id": "repo-1476952512",
+        "qualification": "reference",
         "revision": "d17fa377da6127a43fcd21a81638bbfe37209493",
-        "url": "https://github.com/ActiveInferenceInstitute/FEP_Evolution/blob/d17fa377da6127a43fcd21a81638bbfe37209493/docs/reproduction/README.md",
+        "route_id": "repo-1476952512",
+        "run_ids": [],
         "runtime": null,
         "skills": [
           "aii-trace-research-claim",
           "aii-reproduce-artifact"
         ],
-        "qualification": "reference",
-        "run_ids": []
+        "url": "https://github.com/ActiveInferenceInstitute/FEP_Evolution/blob/d17fa377da6127a43fcd21a81638bbfe37209493/docs/reproduction/README.md"
       }
-    ]
+    ],
+    "url": "https://github.com/ActiveInferenceInstitute/FEP_Evolution/blob/d17fa377da6127a43fcd21a81638bbfe37209493/docs/reproduction/README.md"
+  },
+  "skills_source": {
+    "commit": "bf2042e70430b9ec5787559c7fca26b87d3c15aa",
+    "repository": "ActiveInferenceInstitute/aii-active-inference-skills"
   }
 }
