@@ -7,6 +7,10 @@ import sys
 from pathlib import Path
 from xml.etree import ElementTree
 
+import pytest
+
+from synthesis.figure_style import _separate_image_placements
+
 RENDER = """
 import sys
 from pathlib import Path
@@ -17,8 +21,10 @@ import matplotlib.pyplot as plt
 from synthesis.figure_style import save_figure
 
 stem, level = sys.argv[2], float(sys.argv[3])
-fig, ax = plt.subplots(figsize=(2.5, 2.5))
-ax.imshow([[0, level], [1, 0]], vmin=0, vmax=1, cmap="Greys")
+fig = plt.figure(figsize=(5, 2.5))
+for left in (0.1, 0.6):
+    ax = fig.add_axes([left, 0.2, 0.3, 0.6])
+    ax.imshow([[0, level], [1, 0]], vmin=0, vmax=1, cmap="Greys")
 ax.plot([0, 1], [1, 0], marker="s", color="black")
 ax.set_title("Measured signal")
 with mpl.rc_context({"svg.hashsalt": "caller", "svg.fonttype": "path"}):
@@ -50,6 +56,11 @@ def _references(svg: bytes) -> set[str]:
     assert len(ids) == len(set(ids)) and refs and refs <= set(ids)
     for tag in ("clipPath", "image", "text", "use"):
         assert root.find(f".//{{http://www.w3.org/2000/svg}}{tag}") is not None
+    images = root.findall(".//{http://www.w3.org/2000/svg}image")
+    assert len(images) == 2
+    assert (
+        len({item.attrib["{http://www.w3.org/1999/xlink}href"] for item in images}) == 1
+    )
     assert b"Measured signal" in svg and b"<dc:date>" not in svg
     return refs
 
@@ -64,3 +75,17 @@ def test_svg_identity_is_stable_and_tracks_figure_and_data(tmp_path: Path) -> No
     assert renamed[1] == first[1]
     changed = _render(tmp_path / "changed", "control", "0.8")
     assert changed[0] != first[0] and changed[1] != first[1]
+
+
+@pytest.mark.parametrize(
+    "conflict", [b'<use href="#image0123456789"/>', b'<g id="image0123456789-2"/>']
+)
+def test_ambiguous_placements_are_never_silently_redirected(conflict: bytes) -> None:
+    repeated = b'<image id="image0123456789"/>' * 2
+    with pytest.raises(ValueError, match="Ambiguous"):
+        _separate_image_placements(repeated + conflict)
+
+
+def test_unrelated_svg_ids_are_left_to_the_existing_document_checks() -> None:
+    markup = b'<image id="custom"/><g id="image0123456789"/>' * 2
+    assert _separate_image_placements(markup) == markup
