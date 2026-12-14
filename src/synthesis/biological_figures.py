@@ -14,7 +14,7 @@ from pydantic import TypeAdapter
 from typing_extensions import TypedDict
 
 from .biological_settings import BiologicalSettingsResult
-from .figure_style import panel_title, role_style
+from .figure_style import export_figure, panel_title, role_style
 from .notation import symbols
 from .probability import FloatArray
 
@@ -408,21 +408,11 @@ def write_biological_figures(
     result: BiologicalSettingsResult, output_dir: Path
 ) -> tuple[Path, ...]:
     """Export 300-dpi PNG and editable SVG/PDF, closing figures even on failure."""
-    output_dir.mkdir(parents=True, exist_ok=True)
     paths: list[Path] = []
-    with plt.rc_context(
-        {"svg.fonttype": "none", "pdf.fonttype": 42, "font.family": "DejaVu Sans"}
-    ):
+    with plt.rc_context({"font.family": "DejaVu Sans"}):
         for stem, builder in (
             ("graphical_abstract", build_graphical_abstract),
             ("biological_settings", build_biological_settings_figure),
         ):
-            fig = builder(result)
-            try:
-                for suffix in ("png", "svg", "pdf"):
-                    path = output_dir / f"{stem}.{suffix}"
-                    fig.savefig(path, dpi=300, facecolor="white")
-                    paths.append(path)
-            finally:
-                plt.close(fig)
+            paths.extend(export_figure(builder(result), output_dir, stem))
     return tuple(paths)

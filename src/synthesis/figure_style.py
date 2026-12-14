@@ -307,12 +307,26 @@ def save_figure(fig: Figure, output: Path, stem: str) -> tuple[Path, ...]:
     except ValueError:
         plt.close(fig)
         raise
-    output.mkdir(parents=True, exist_ok=True)
+    return export_figure(fig, output, stem)
+
+
+def export_figure(fig: Figure, output: Path, stem: str) -> tuple[Path, ...]:
+    """Write the publication formats and close the owned figure on failure."""
     paths = tuple(output / f"{stem}.{suffix}" for suffix in ("png", "svg", "pdf"))
     try:
-        with mpl.rc_context({"pdf.fonttype": 42, "svg.fonttype": "none"}):
+        output.mkdir(parents=True, exist_ok=True)
+        # The stem is a logical figure identity, independent of the checkout
+        # and output directory. Runtime provenance belongs in the receipt.
+        with mpl.rc_context(
+            {
+                "pdf.fonttype": 42,
+                "svg.fonttype": "none",
+                "svg.hashsalt": f"fep-evolution:{stem}",
+            }
+        ):
             for path in paths:
-                fig.savefig(path, dpi=300, facecolor="white")
+                metadata = {"Date": None} if path.suffix == ".svg" else None
+                fig.savefig(path, dpi=300, facecolor="white", metadata=metadata)
     finally:
         plt.close(fig)
     return paths
