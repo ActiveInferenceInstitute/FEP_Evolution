@@ -17,7 +17,7 @@ Choose the pinned FEP Evolution release cut and its locked numerical environment
 
 ## First check
 
-The `finite-evolution` receipt reports a neutral mixed row of `[0.25, 0.5, 0.25]`, a selected mutation mean close to `[0.52, 0.48]`, and a maximum row-sum residual of `4.44e-16` under a `1e-15` absolute tolerance. Lean was recorded as `not_run`.
+Use the two-individual neutral fixture and return the directed row for the mixed population with an independent binomial calculation. Compare pure-state absorption and also inspect a directional mutation control before accepting an axis convention. A normalized mean in the wrong type order fails the labelled comparison. Preserve the numerical result separately from the formal verification status.
 
 ## Return a record
 
