@@ -16,3 +16,7 @@ The `finite-evolution` receipt at `d17fa377da6127a43fcd21a81638bbfe37209493` ver
 ## Use a directional fixture to check mutation axes
 
 Use a synthetic kernel with source A switching to B at probability 0.2 and source B switching to A at probability 0.05. Starting with all A gives destination frequencies `[0.8, 0.2]` in A,B order after the one-step mutation expectation. A transpose can pass a symmetric fixture without detecting the wrong axis, so retain the declared transition direction as part of the result.
+
+## Compare a conditional mean in labelled type order
+
+List each destination state's type-count vector in the declared order. Form the weighted sum of those vectors under the selected transition row and divide by population size. Compare with the independently calculated post-mutation frequency in that same order. For a two-type mean `[0.52, 0.48]`, exchanging labels produces `[0.48, 0.52]`. Both sum to one, so keep labels and normalization as separate checks. Lean compilation remains a distinct observation.
