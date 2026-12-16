@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "repository": "ActiveInferenceInstitute/FEP_Evolution",
+  "tag": "v2026.12.16",
+  "mode": "snapshot",
+  "anchors": [
+    "README.md",
+    "pyproject.toml",
+    "actinf_varsynth/python_bindings/setup.py",
+    "docs/development/workflow.md",
+    "CITATION.cff",
+    ".zenodo.json"
+  ],
+  "rationale": "The study release binds exact native reproductions to its archived version and maintains a separate legacy Python binding."
+}
