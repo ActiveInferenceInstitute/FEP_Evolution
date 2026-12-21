@@ -30,13 +30,22 @@ that a doc spells as a determiner: "one" or "two" before a noun phrase or as the
 of a hyphenated compound ("two-census"), "both", "pair of" and "double".
 """
 
+import os
 import re
+import subprocess
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Final
+from typing import Final, cast
+from urllib.parse import unquote
 
-from .manuscript_structure import MANUSCRIPT_SECTIONS
+from markdown_it import MarkdownIt
+
+from .manuscript_structure import (
+    MANUSCRIPT_PREAMBLE,
+    MANUSCRIPT_SECTIONS,
+    manuscript_sources,
+)
 from .quantity_words import CLASSES, ENFORCED, number_form_glyph, prose_of
 
 ROOT: Final = Path(__file__).resolve().parents[2]
@@ -207,10 +216,9 @@ def scan(
     return found
 
 
-_LINK: Final = re.compile(
-    r"!?\[(?:[^\]\\]|\\.)*\]\((?P<target>(?:[^()\s]|\([^()]*\))+)(?:\s+\"[^\"]*\")?\)"
+_MARKDOWN: Final = MarkdownIt("commonmark", {"inline_definitions": True}).enable(
+    "table"
 )
-_LINK_REFERENCE: Final = re.compile(r"^\s*\[[^\]]+\]:\s+(?P<target>\S+)", re.MULTILINE)
 _HEADING: Final = re.compile(r"^#{1,6}[ \t]+(?P<title>.+?)[ \t#]*$", re.MULTILINE)
 _EXTERNAL: Final = re.compile(r"^(?:[a-z][a-z0-9+.-]*:|//)", re.IGNORECASE)
 
@@ -237,18 +245,70 @@ def heading_anchors(content: str) -> frozenset[str]:
 
 
 def link_targets(content: str) -> tuple[str, ...]:
-    """Targets of the inline and reference links of a document, code removed."""
-    text = _COMMENT.sub(" ", _FENCE.sub(" ", content))
-    text = _INLINE_CODE.sub(" ", text)
-    found = [match["target"] for match in _LINK.finditer(text)]
-    found.extend(match["target"] for match in _LINK_REFERENCE.finditer(text))
-    return tuple(found)
+    """Resolve inline links, linked images and definitions outside code examples."""
+    found: list[str] = []
+    for block in _MARKDOWN.parse(content):
+        if block.type == "definition":
+            found.append(cast(str, block.meta["url"]))
+        for token in block.children or ():
+            if token.type in {"link_open", "image"}:
+                target = token.attrGet("src" if token.type == "image" else "href")
+                if isinstance(target, str):
+                    found.append(target)
+    return tuple(dict.fromkeys(found))
+
+
+def public_link_errors(root: Path = ROOT) -> tuple[str, ...]:
+    """Check public navigation against the index, independent of local build output."""
+    root = root.resolve()
+    if not (root / ".git").exists():
+        raise ValueError(f"Public link verification requires a Git checkout: {root}")
+    listing = subprocess.run(
+        ["git", "--no-optional-locks", "ls-files", "--cached", "-z"],
+        cwd=root,
+        env={
+            k: v
+            for k, v in os.environ.items()
+            if k not in {"GIT_DIR", "GIT_WORK_TREE", "GIT_COMMON_DIR", "GIT_INDEX_FILE"}
+        }
+        | {"GIT_CEILING_DIRECTORIES": str(root.parent)},
+        stdin=subprocess.DEVNULL,
+        capture_output=True,
+        check=True,
+        timeout=30,
+    ).stdout
+    tracked = frozenset(
+        Path(os.fsdecode(name)) for name in listing.split(b"\0") if name
+    )
+    templates = {
+        MANUSCRIPT_PREAMBLE,
+        *(p.relative_to(root) for p in manuscript_sources(root)),
+    }
+    pages = sorted(
+        path.as_posix()
+        for path in tracked
+        if path.suffix == ".md"
+        and path not in templates
+        and (
+            len(path.parts) == 1
+            or path.parts[0] in {"docs", ".aii", ".github"}
+            or path.name in {"README.md", "AGENTS.md"}
+        )
+    )
+    if not pages:
+        raise ValueError("No tracked documentation pages")
+    return broken_links(root, pages, tracked=tracked)
 
 
 def broken_links(
-    root: Path = ROOT, names: Iterable[str] | None = None
+    root: Path = ROOT,
+    names: Iterable[str] | None = None,
+    *,
+    tracked: frozenset[Path] | None = None,
 ) -> tuple[str, ...]:
     """Relative links and anchors of the owned docs that do not resolve."""
+    root = root.resolve()
+    directories = {parent for path in tracked or () for parent in path.parents}
     chosen: Sequence[str] = (
         tuple(names)
         if names is not None
@@ -261,17 +321,30 @@ def broken_links(
     anchors: dict[Path, frozenset[str]] = {}
     for name in chosen:
         source = root / name
+        if source.resolve() != source or not source.is_file():
+            broken.append(f"{name}: missing or linked guide")
+            continue
         for target in link_targets(source.read_text(encoding="utf-8")):
-            if _EXTERNAL.match(target) or target.startswith("<"):
+            if _EXTERNAL.match(target):
                 continue
             path_part, _, fragment = target.partition("#")
+            path = unquote(path_part.partition("?")[0])
+            fragment = unquote(fragment)
             destination = (
-                source if not path_part else (source.parent / path_part).resolve()
+                Path(os.path.abspath(source.parent / path)) if path else source
             )
-            if not destination.exists() or (
-                destination.is_absolute() and not destination.is_relative_to(root)
+            if (
+                not destination.is_relative_to(root)
+                or destination.resolve() != destination
+                or not destination.exists()
+                or (path.endswith("/") and not destination.is_dir())
             ):
                 broken.append(f"{name}: {target} does not exist")
+                continue
+            if tracked is not None and destination.relative_to(root) not in (
+                directories if destination.is_dir() else tracked
+            ):
+                broken.append(f"{name}: {target} is not tracked")
                 continue
             if fragment and destination.suffix == ".md":
                 if destination not in anchors:

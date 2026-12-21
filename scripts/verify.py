@@ -4,6 +4,7 @@ import argparse
 import glob
 import json
 import os
+import re
 import shlex
 import shutil
 import stat
@@ -11,17 +12,27 @@ import subprocess
 import sys
 from datetime import UTC, datetime
 from hashlib import file_digest, sha256
+from itertools import zip_longest
 from pathlib import Path
 from tempfile import mkdtemp
 from xml.etree import ElementTree
 
 from pydantic import JsonValue, TypeAdapter
 
-from scripts.check_receipt import Receipt
+from scripts.check_receipt import Receipt, check_template
+from src.synthesis.atlas_report import current_values
+from src.synthesis.doc_gate import public_link_errors
+from src.synthesis.frontmatter import graphical_abstract_block
+from src.synthesis.manuscript_structure import manuscript_sources
 from src.synthesis.software import load_software
 from src.synthesis.source_lineage import ROOT, source_hashes
+from src.synthesis.version_date import manuscript_date
 
 COVERAGE_FLOOR = 90
+
+
+class _ReleaseReceipt(Receipt):
+    checkout_head: str
 
 
 class _Arguments(argparse.Namespace):
@@ -197,8 +208,101 @@ def _digest(path: Path) -> str:
         return file_digest(stream, "sha256").hexdigest()
 
 
+def _figure_paths(text: str) -> tuple[str, ...]:
+    """Read the monograph's numbered images and unnumbered TeX graphics in order."""
+    paths: list[str] = []
+    for line in map(str.strip, text.splitlines()):
+        if line.startswith("!["):
+            # A hydrated caption can include nested lists and citation brackets.
+            match = re.fullmatch(r"!\[.+\]\(([^()\s]+)\)\{#fig:[^}]+\}", line)
+        elif line.startswith(r"\includegraphics"):
+            match = re.match(r"\\includegraphics(?:\[[^]]*\])?\{([^}]+)\}", line)
+        else:
+            continue
+        if not match:
+            raise RuntimeError(f"Unrecognized manuscript image: {line}")
+        paths.append(match[1])
+    return tuple(paths)
+
+
+def _check_staged_links(
+    output: Path, source: str, inputs: dict[str, str], outputs: dict[str, str]
+) -> None:
+    """Verify the actual resources used by Template against the authored sections."""
+
+    def retained(name: str, key: str | None = None) -> Path:
+        path = output / name
+        if path.resolve() != path or not path.is_file():
+            raise RuntimeError(f"Missing or linked manuscript resource: {name}")
+        digest = _digest(path)
+        if outputs.get(name) != digest or (
+            key is not None and inputs.get(key) != digest
+        ):
+            raise RuntimeError(f"Unbound manuscript resource: {name}")
+        return path
+
+    registered = {
+        item.key: item.rendered
+        for item in current_values(ROOT)
+        if item.key.startswith("fig.atlas.")
+    }
+    registered["document.graphical_abstracts"] = graphical_abstract_block()
+    registered["document.cover"] = ""  # Template stages the cover via config.yaml.
+    for key, value in registered.items():
+        token = "{{" + key + "}}"
+        if source.count(token) != 1:
+            raise RuntimeError(f"Missing or repeated manuscript figure token: {key}")
+        source = source.replace(token, value)
+    expected = _figure_paths(source)
+    manuscript = retained("manuscript.md").read_text(encoding="utf-8")
+    original = retained("template-original-body.md", "original-body").read_text(
+        encoding="utf-8"
+    )
+    cover = "figures/graphical_abstract.pdf"
+    produced = {
+        name
+        for name in outputs
+        if name.startswith(("figures/", "atlas/figures/")) and name.endswith(".pdf")
+    }
+    if missing := produced - {cover, *expected}:
+        raise RuntimeError(f"Manuscript has no link to: {', '.join(sorted(missing))}")
+    if not manuscript.endswith(original):
+        raise RuntimeError("template-original-body.md differs from manuscript.md")
+
+    config = "template-project/manuscript/config.yaml"
+    match TypeAdapter(JsonValue).validate_json(retained(config, config).read_bytes()):
+        case {"paper": {"cover": {"image": image}, "date": day}} if (
+            image == "../output/" + cover and day == manuscript_date(ROOT).isoformat()
+        ):
+            pass
+        case _:
+            raise RuntimeError(f"Invalid native cover image or date in {config}")
+
+    body = "template-project/manuscript/body.md"
+    staged = retained(body, body).read_text(encoding="utf-8")
+    rebased = tuple("../output/figures/" + Path(name).name for name in expected)
+    for document, text, wanted in (
+        ("manuscript.md", manuscript, (cover, *expected)),
+        ("template-original-body.md", original, expected),
+        (body, staged, rebased),
+    ):
+        for link, actual in zip_longest(wanted, _figure_paths(text)):
+            if link != actual:
+                raise RuntimeError(f"{document}: expected {link}, found {actual}")
+    for name in (cover, *expected):
+        if not re.fullmatch(r"(?:atlas/)?figures/[\w.-]+\.pdf", name):
+            raise RuntimeError(f"Unexpected manuscript figure: {name}")
+        target = "template-project/output/figures/" + Path(name).name
+        _ = retained(name)
+        _ = retained(target, target)
+        if outputs[name] != outputs[target]:
+            raise RuntimeError(f"Staged figure differs from {name}: {target}")
+
+
 def _release(env: dict[str, str]) -> None:
     checkout, sources = _checkout(), dict(source_hashes())
+    if errors := public_link_errors():
+        raise RuntimeError("\n".join(errors))
     output = _fresh_output(env)
     logs = output / "verification"
     logs.mkdir()
@@ -208,9 +312,22 @@ def _release(env: dict[str, str]) -> None:
     _stage("reproduction", [sys.executable, "-m", "scripts.reproduce"], env, logs)
     if _checkout() != checkout or dict(source_hashes()) != sources:
         raise RuntimeError("Checkout or scientific sources changed during verification")
-    reproduction = Receipt.model_validate_json((output / "receipt.json").read_bytes())
-    if not reproduction.success or reproduction.local_sources != sources:
+    reproduction = _ReleaseReceipt.model_validate_json(
+        (output / "receipt.json").read_bytes()
+    )
+    if (
+        not reproduction.success
+        or reproduction.local_sources != sources
+        or reproduction.checkout_head != checkout["head"]
+    ):
         raise RuntimeError("Reproduction receipt does not bind the verified sources")
+    check_template(output, reproduction)
+    _check_staged_links(
+        output,
+        "\n\n".join(p.read_text(encoding="utf-8") for p in manuscript_sources(ROOT)),
+        dict(reproduction.template_rendering.inputs),
+        reproduction.outputs,
+    )
     artifacts = {
         name: _digest(output / name)
         for name in ("receipt.json", "manuscript.pdf", "tests.xml", "coverage.json")
