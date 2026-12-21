@@ -1,6 +1,7 @@
 """The docs state no value by hand, and every relative link and anchor resolves."""
 
 import subprocess
+from collections.abc import Callable
 from pathlib import Path
 
 import pytest
@@ -169,10 +170,8 @@ def test_every_relative_link_and_anchor_resolves() -> None:
     assert broken_links() == ()
 
 
-def test_public_links_use_the_git_index_even_after_a_build(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    # Given a public guide beside a chapter whose images only exist after staging.
+@pytest.fixture
+def git(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Callable[..., None]:
     for key in (
         "GIT_DIR",
         "GIT_WORK_TREE",
@@ -183,7 +182,7 @@ def test_public_links_use_the_git_index_even_after_a_build(
     ):
         monkeypatch.delenv(key, raising=False)
 
-    def git(*args: str) -> None:
+    def run(*args: str) -> None:
         _ = subprocess.run(
             ["git", "-c", "core.hooksPath=/dev/null", *args],
             cwd=tmp_path,
@@ -193,7 +192,14 @@ def test_public_links_use_the_git_index_even_after_a_build(
             timeout=30,
         )
 
-    git("init", "--quiet", "--template=")
+    run("init", "--quiet", "--template=")
+    return run
+
+
+def test_public_links_use_the_git_index_even_after_a_build(
+    tmp_path: Path, git: Callable[..., None]
+) -> None:
+    # Given a public guide beside a chapter whose images only exist after staging.
     sections = tmp_path / MANUSCRIPT_SECTIONS
     sections.mkdir(parents=True)
     _ = (sections / "chapter.md").write_text("![Plot](figures/plot.pdf)")
@@ -222,6 +228,41 @@ def test_public_links_use_the_git_index_even_after_a_build(
     assert public_link_errors(tmp_path) == (
         "docs/manuscript/README.md: ../../output/plot.pdf is not tracked",
     )
+
+
+def test_public_skill_references_must_stay_tracked(
+    tmp_path: Path, git: Callable[..., None]
+) -> None:
+    skill = tmp_path / "skills/example"
+    target = skill / "references/guide.md"
+    target.parent.mkdir(parents=True)
+    _ = target.write_text("# Example")
+    _ = (skill.parent / "README.md").write_text("[workflow](example/SKILL.md)")
+    _ = (skill / "SKILL.md").write_text("[guide](references/guide.md)")
+    git("add", ".")
+    assert public_link_errors(tmp_path) == ()
+    git("rm", "--cached", "--", str(target.relative_to(tmp_path)))
+    assert target.is_file()
+    assert public_link_errors(tmp_path) == (
+        "skills/example/SKILL.md: references/guide.md is not tracked",
+    )
+
+
+def test_a_directory_is_navigation_but_cannot_supply_an_image(
+    tmp_path: Path, git: Callable[..., None]
+) -> None:
+    (tmp_path / "sections").mkdir()
+    _ = (tmp_path / "sections/preview.png").write_bytes(b"preview")
+    page = tmp_path / "README.md"
+    _ = page.write_text("[browse](sections/) ![preview](sections/preview.png)")
+    git("add", ".")
+    assert public_link_errors(tmp_path) == ()
+    for image in ("![preview](sections/)", "![preview][p]\n\n[p]: sections/"):
+        _ = page.write_text("[browse](sections/) " + image)
+        git("add", "README.md")
+        assert public_link_errors(tmp_path) == (
+            "README.md: sections/ is not an image file",
+        )
 
 
 def test_public_links_keep_exact_paths_and_decoded_anchors(tmp_path: Path) -> None:

@@ -21,7 +21,7 @@ from pydantic import JsonValue, TypeAdapter
 
 from scripts.check_receipt import Receipt, check_template
 from src.synthesis.atlas_report import current_values
-from src.synthesis.doc_gate import public_link_errors
+from src.synthesis.doc_gate import manuscript_navigation, public_link_errors
 from src.synthesis.frontmatter import graphical_abstract_block
 from src.synthesis.manuscript_structure import manuscript_sources
 from src.synthesis.software import load_software
@@ -297,6 +297,16 @@ def _check_staged_links(
         _ = retained(target, target)
         if outputs[name] != outputs[target]:
             raise RuntimeError(f"Staged figure differs from {name}: {target}")
+
+    # Template may rebase the Markdown and TeX image paths, but no other content.
+    expected_body = original
+    for name, href in zip(expected, rebased, strict=True):
+        expected_body = expected_body.replace(f"({name})", f"({href})")
+        expected_body = expected_body.replace(f"{{{name}}}", f"{{{href}}}")
+    if staged != expected_body:
+        raise RuntimeError(f"{body}: content changed beyond figure rebasing")
+    if manuscript_navigation(source) != manuscript_navigation(original):
+        raise RuntimeError("Manuscript navigation differs from the authored sections")
 
 
 def _release(env: dict[str, str]) -> None:
