@@ -53,13 +53,20 @@ def stage(tmp_path: Path) -> _Stage:
         [
             "{{document.cover}}",
             "{{document.graphical_abstracts}}",
+            "{{document.synthesis_break}}",
             _FIGURE,
             _PROSE,
             *("{{" + v.key + "}}" for v in atlas),
         ]
     )
     body = "\n\n".join(
-        [graphical_abstract_block(), _FIGURE, _PROSE, *(v.rendered for v in atlas)]
+        [
+            graphical_abstract_block(),
+            "```{=latex}\n\\clearpage\n```",
+            _FIGURE,
+            _PROSE,
+            *(v.rendered for v in atlas),
+        ]
     )
     cover = "\\includegraphics{figures/graphical_abstract.pdf}\n\n"
     (output / "manuscript.md").write_text(cover + body)
@@ -121,6 +128,20 @@ def _rewrite(stage: _Stage, name: str, text: str) -> None:
     outputs[name] = sha256(text.encode()).hexdigest()
     if key in inputs:
         inputs[key] = outputs[name]
+
+
+def test_rehashed_bodies_must_retain_the_opening_concordance_target(
+    stage: _Stage,
+) -> None:
+    verify._check_staged_links(*stage)
+    first = CONCORDANCE_PAGES[0][1]
+    for name in ("template-original-body.md", "template-project/manuscript/body.md"):
+        text = (stage[0] / name).read_text()
+        _, target, remainder = text.partition(r"\hypertarget{" + first + "}{}\n")
+        assert target
+        _rewrite(stage, name, remainder)
+    with pytest.raises(RuntimeError, match="template-original-body.md"):
+        verify._check_staged_links(*stage)
 
 
 @pytest.mark.parametrize(

@@ -266,8 +266,6 @@ def _check_staged_links(
     }
     if missing := produced - {cover, *expected}:
         raise RuntimeError(f"Manuscript has no link to: {', '.join(sorted(missing))}")
-    if not manuscript.endswith(original):
-        raise RuntimeError("template-original-body.md differs from manuscript.md")
 
     config = "template-project/manuscript/config.yaml"
     match TypeAdapter(JsonValue).validate_json(retained(config, config).read_bytes()):
@@ -298,6 +296,12 @@ def _check_staged_links(
         if outputs[name] != outputs[target]:
             raise RuntimeError(f"Staged figure differs from {name}: {target}")
 
+    # The first concordance begins the body immediately after the separate cover.
+    _, opening, remainder = manuscript.partition(
+        registered["document.graphical_abstracts"]
+    )
+    if not opening or original != opening + remainder:
+        raise RuntimeError("template-original-body.md differs from manuscript.md")
     # Template may rebase the Markdown and TeX image paths, but no other content.
     expected_body = original
     for name, href in zip(expected, rebased, strict=True):
