@@ -40,6 +40,7 @@ from typing import Final, cast
 from urllib.parse import unquote
 
 from markdown_it import MarkdownIt
+from markdown_it.token import Token
 
 from .manuscript_structure import (
     MANUSCRIPT_PREAMBLE,
@@ -244,18 +245,51 @@ def heading_anchors(content: str) -> frozenset[str]:
     return frozenset(anchors)
 
 
-def link_targets(content: str) -> tuple[str, ...]:
-    """Resolve inline links, linked images and definitions outside code examples."""
-    found: list[str] = []
+def _inline_links(block: Token) -> Iterable[tuple[str, bool]]:
+    for token in block.children or ():
+        if token.type in {"link_open", "image"}:
+            image = token.type == "image"
+            target = token.attrGet("src" if image else "href")
+            if isinstance(target, str):
+                yield target, image
+
+
+def _public_targets(content: str) -> dict[str, bool]:
+    """A target needs a file if any occurrence supplies an image."""
+    found: dict[str, bool] = {}
     for block in _MARKDOWN.parse(content):
         if block.type == "definition":
-            found.append(cast(str, block.meta["url"]))
-        for token in block.children or ():
-            if token.type in {"link_open", "image"}:
-                target = token.attrGet("src" if token.type == "image" else "href")
-                if isinstance(target, str):
-                    found.append(target)
-    return tuple(dict.fromkeys(found))
+            _ = found.setdefault(cast(str, block.meta["url"]), False)
+        for target, image in _inline_links(block):
+            found[target] = image or found.get(target, False)
+    return found
+
+
+def link_targets(content: str) -> tuple[str, ...]:
+    """Resolve inline links, linked images and definitions outside code examples."""
+    return tuple(_public_targets(content))
+
+
+def manuscript_navigation(content: str) -> tuple[tuple[str, ...], tuple[str, ...]]:
+    """Resolve each prose link against explicit Pandoc IDs in the assembled text."""
+    links: list[str] = []
+    headings: list[str] = []
+    blocks = _MARKDOWN.parse(content)
+    for index, block in enumerate(blocks):
+        if block.type == "heading_open":
+            title = blocks[index + 1].content
+            if match := re.search(r"\s\{(#[^\s}]+)(?:\s+[^}]*)?\}\s*$", title):
+                if match[1] in headings:
+                    raise RuntimeError(f"Duplicate manuscript fragment: {match[1]}")
+                headings.append(match[1])
+        links.extend(
+            unquote(target)
+            for target, image in _inline_links(block)
+            if not image and not _EXTERNAL.match(target)
+        )
+    if missing := set(links).difference(headings):
+        raise RuntimeError(f"Unresolved manuscript navigation: {sorted(missing)}")
+    return tuple(links), tuple(headings)
 
 
 def public_link_errors(root: Path = ROOT) -> tuple[str, ...]:
@@ -292,7 +326,7 @@ def public_link_errors(root: Path = ROOT) -> tuple[str, ...]:
         and (
             len(path.parts) == 1
             or path.parts[0] in {"docs", ".aii", ".github"}
-            or path.name in {"README.md", "AGENTS.md"}
+            or path.name in {"README.md", "AGENTS.md", "SKILL.md"}
         )
     )
     if not pages:
@@ -324,7 +358,9 @@ def broken_links(
         if source.resolve() != source or not source.is_file():
             broken.append(f"{name}: missing or linked guide")
             continue
-        for target in link_targets(source.read_text(encoding="utf-8")):
+        for target, image in _public_targets(
+            source.read_text(encoding="utf-8")
+        ).items():
             if _EXTERNAL.match(target):
                 continue
             path_part, _, fragment = target.partition("#")
@@ -340,6 +376,9 @@ def broken_links(
                 or (path.endswith("/") and not destination.is_dir())
             ):
                 broken.append(f"{name}: {target} does not exist")
+                continue
+            if image and not destination.is_file():
+                broken.append(f"{name}: {target} is not an image file")
                 continue
             if tracked is not None and destination.relative_to(root) not in (
                 directories if destination.is_dir() else tracked

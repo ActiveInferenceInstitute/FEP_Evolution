@@ -17,6 +17,14 @@ from synthesis.template_rendering import _stage_inputs
 
 type _Stage = tuple[Path, str, dict[str, str], dict[str, str]]
 _FIGURE = "![A matrix [[a, b], [c, d]].](figures/result.pdf){#fig:result}"
+_LINK = "[reproduction supplement](#computational-reproduction)"
+_PROSE = (
+    f"See the {_LINK}.\n\nReturn to the {_LINK}.\n\n"
+    "## Reproduction {#computational-reproduction}\n\n"
+    "## Records {#foraging-reproduction}\n\n"
+    "`[example](#absent)`\n\n"
+    "```md\n## Example {#computational-reproduction}\n[example](#absent)\n```"
+)
 
 
 def test_release_requires_a_fresh_explicit_output(tmp_path: Path) -> None:
@@ -46,11 +54,12 @@ def stage(tmp_path: Path) -> _Stage:
             "{{document.cover}}",
             "{{document.graphical_abstracts}}",
             _FIGURE,
+            _PROSE,
             *("{{" + v.key + "}}" for v in atlas),
         ]
     )
     body = "\n\n".join(
-        [graphical_abstract_block(), _FIGURE, *(v.rendered for v in atlas)]
+        [graphical_abstract_block(), _FIGURE, _PROSE, *(v.rendered for v in atlas)]
     )
     cover = "\\includegraphics{figures/graphical_abstract.pdf}\n\n"
     (output / "manuscript.md").write_text(cover + body)
@@ -105,16 +114,48 @@ def test_staged_links_require_the_actual_template_inputs(stage: _Stage) -> None:
         verify._check_staged_links(*stage)
 
 
+def _rewrite(stage: _Stage, name: str, text: str) -> None:
+    output, _, inputs, outputs = stage
+    (output / name).write_text(text)
+    key = "original-body" if name == "template-original-body.md" else name
+    outputs[name] = sha256(text.encode()).hexdigest()
+    if key in inputs:
+        inputs[key] = outputs[name]
+
+
+@pytest.mark.parametrize(
+    ("scope", "before", "after"),
+    (
+        ("staged", _LINK, "supplement"),
+        ("staged", _LINK, "[supplement](#foraging-reproduction)"),
+        ("staged", "Return to", "Unrelated text next to"),
+        ("rendered", _LINK, "supplement"),
+        ("rendered", _LINK, "[supplement](#foraging-reproduction)"),
+        ("authored", _LINK, "[supplement](#missing)"),
+        ("authored", "{#computational-reproduction}", ""),
+        ("authored", "{#foraging-reproduction}", "{#computational-reproduction}"),
+    ),
+)
+def test_staged_prose_retains_each_link_and_its_explicit_heading(
+    stage: _Stage, scope: str, before: str, after: str
+) -> None:
+    output, source, inputs, outputs = stage
+    verify._check_staged_links(*stage)
+    names = ["template-project/manuscript/body.md"]
+    if scope != "staged":
+        names.extend(("template-original-body.md", "manuscript.md"))
+    if scope == "authored":
+        source = source.replace(before, after, 1)
+    for name in names:
+        text = (output / name).read_text()
+        assert before in text
+        _rewrite(stage, name, text.replace(before, after, 1))
+    with pytest.raises(RuntimeError, match="navigation|fragment|body.md"):
+        verify._check_staged_links(output, source, inputs, outputs)
+
+
 def test_rehashed_bodies_cannot_lose_or_redirect_authored_links(stage: _Stage) -> None:
     output, _, inputs, outputs = stage
-
-    def replace(name: str, text: str) -> None:
-        (output / name).write_text(text)
-        key = "original-body" if name == "template-original-body.md" else name
-        outputs[name] = sha256(text.encode()).hexdigest()
-        if key in inputs:
-            inputs[key] = outputs[name]
-
     config = "template-project/manuscript/config.yaml"
     previous = (output / config).read_text()
     for field in ("cover", "date"):
@@ -123,21 +164,27 @@ def test_rehashed_bodies_cannot_lose_or_redirect_authored_links(stage: _Stage) -
             changed["paper"]["cover"]["image"] = "../output/figures/result.pdf"
         else:
             changed["paper"]["date"] = "1900-01-01"
-        replace(config, json.dumps(changed))
+        _rewrite(stage, config, json.dumps(changed))
         with pytest.raises(RuntimeError, match=field):
             verify._check_staged_links(*stage)
-    replace(config, previous)
+    _rewrite(stage, config, previous)
     staged = "template-project/manuscript/body.md"
     text = (output / staged).read_text()
-    replace(staged, text.replace("../output/figures/result.pdf", "figures/result.pdf"))
+    _rewrite(
+        stage,
+        staged,
+        text.replace("../output/figures/result.pdf", "figures/result.pdf"),
+    )
     with pytest.raises(RuntimeError, match="body.md"):
         verify._check_staged_links(*stage)
     # Missing the same link everywhere is detectable only from the source.
-    replace(
-        staged, text.replace(_FIGURE.replace("(figures/", "(../output/figures/"), "")
+    _rewrite(
+        stage,
+        staged,
+        text.replace(_FIGURE.replace("(figures/", "(../output/figures/"), ""),
     )
     for name in ("template-original-body.md", "manuscript.md"):
-        replace(name, (output / name).read_text().replace(_FIGURE, ""))
+        _rewrite(stage, name, (output / name).read_text().replace(_FIGURE, ""))
     with pytest.raises(RuntimeError, match="result.pdf"):
         verify._check_staged_links(*stage)
     # The producer also guards against losing the link in the section itself.

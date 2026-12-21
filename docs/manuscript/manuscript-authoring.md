@@ -14,6 +14,8 @@ Equation {{eqref.rg_stationary_visible_slip}} gives the transient retained-bin p
 
 Use the report registry for numerical results, units, and tables driven by the study. Token provenance links each value to the declared source or retained computation. Add scholarship to [the reference registry](../../config/references.json) and cite it with `[@key]`. The production renderer compiles the bibliography. Use descriptive headings with the existing manuscript structure.
 
+For a prose link across manuscript sections, give the destination heading an explicit Pandoc identifier such as `{#method}` and refer to it as `[the method](#method)`. The assembled body must retain each reference and resolve it to a unique heading.
+
 ## Figures, tables, and graphical concordances
 
 A numbered figure uses a caption and a stable `fig:` identifier. Its nearby prose uses the same identifier. Keep the identifier stable when the figure moves or its filename changes.
