@@ -1,5 +1,7 @@
 """The docs state no value by hand, and every relative link and anchor resolves."""
 
+import subprocess
+from collections.abc import Callable
 from pathlib import Path
 
 import pytest
@@ -14,6 +16,7 @@ from synthesis.doc_gate import (
     heading_slug,
     link_targets,
     owned_docs,
+    public_link_errors,
     reader_text,
     scan,
 )
@@ -165,6 +168,120 @@ def test_link_targets_skip_code_and_cover_references() -> None:
 
 def test_every_relative_link_and_anchor_resolves() -> None:
     assert broken_links() == ()
+
+
+@pytest.fixture
+def git(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Callable[..., None]:
+    for key in (
+        "GIT_DIR",
+        "GIT_WORK_TREE",
+        "GIT_COMMON_DIR",
+        "GIT_INDEX_FILE",
+        "GIT_OBJECT_DIRECTORY",
+        "GIT_ALTERNATE_OBJECT_DIRECTORIES",
+    ):
+        monkeypatch.delenv(key, raising=False)
+
+    def run(*args: str) -> None:
+        _ = subprocess.run(
+            ["git", "-c", "core.hooksPath=/dev/null", *args],
+            cwd=tmp_path,
+            stdin=subprocess.DEVNULL,
+            capture_output=True,
+            check=True,
+            timeout=30,
+        )
+
+    run("init", "--quiet", "--template=")
+    return run
+
+
+def test_public_links_use_the_git_index_even_after_a_build(
+    tmp_path: Path, git: Callable[..., None]
+) -> None:
+    # Given a public guide beside a chapter whose images only exist after staging.
+    sections = tmp_path / MANUSCRIPT_SECTIONS
+    sections.mkdir(parents=True)
+    _ = (sections / "chapter.md").write_text("![Plot](figures/plot.pdf)")
+    guide = sections.parent / "README.md"
+    _ = guide.write_text("[producer](<../../make plot.py>) [chapters](sections/)")
+    generator = tmp_path / "make plot.py"
+    _ = generator.write_text("# Source")
+    _ = (tmp_path / ".gitignore").write_text("output/\n")
+    git("add", ".")
+    assert public_link_errors(tmp_path) == ()
+
+    # When only Git membership is withdrawn, local bytes cannot rescue the link.
+    git("rm", "--cached", "--", generator.name)
+    assert generator.is_file()
+    assert public_link_errors(tmp_path) == (
+        "docs/manuscript/README.md: ../../make%20plot.py is not tracked",
+    )
+    git("add", "--", generator.name)
+    assert public_link_errors(tmp_path) == ()
+
+    # Then even a present, ignored build artifact fails as a public destination.
+    (tmp_path / "output").mkdir()
+    _ = (tmp_path / "output/plot.pdf").write_bytes(b"generated")
+    _ = guide.write_text("[![badge](https://example.org/badge)](../../output/plot.pdf)")
+    git("add", "--", "docs")
+    assert public_link_errors(tmp_path) == (
+        "docs/manuscript/README.md: ../../output/plot.pdf is not tracked",
+    )
+
+
+def test_public_skill_references_must_stay_tracked(
+    tmp_path: Path, git: Callable[..., None]
+) -> None:
+    skill = tmp_path / "skills/example"
+    target = skill / "references/guide.md"
+    target.parent.mkdir(parents=True)
+    _ = target.write_text("# Example")
+    _ = (skill.parent / "README.md").write_text("[workflow](example/SKILL.md)")
+    _ = (skill / "SKILL.md").write_text("[guide](references/guide.md)")
+    git("add", ".")
+    assert public_link_errors(tmp_path) == ()
+    git("rm", "--cached", "--", str(target.relative_to(tmp_path)))
+    assert target.is_file()
+    assert public_link_errors(tmp_path) == (
+        "skills/example/SKILL.md: references/guide.md is not tracked",
+    )
+
+
+def test_a_directory_is_navigation_but_cannot_supply_an_image(
+    tmp_path: Path, git: Callable[..., None]
+) -> None:
+    (tmp_path / "sections").mkdir()
+    _ = (tmp_path / "sections/preview.png").write_bytes(b"preview")
+    page = tmp_path / "README.md"
+    _ = page.write_text("[browse](sections/) ![preview](sections/preview.png)")
+    git("add", ".")
+    assert public_link_errors(tmp_path) == ()
+    for image in ("![preview](sections/)", "![preview][p]\n\n[p]: sections/"):
+        _ = page.write_text("[browse](sections/) " + image)
+        git("add", "README.md")
+        assert public_link_errors(tmp_path) == (
+            "README.md: sections/ is not an image file",
+        )
+
+
+def test_public_links_keep_exact_paths_and_decoded_anchors(tmp_path: Path) -> None:
+    page = tmp_path / "README.md"
+    guide = tmp_path / "User Guide.md"
+    _ = guide.write_text("## A title\n")
+    _ = page.write_text(
+        "[right](User%20Guide.md?raw=1#a%2Dtitle) [wrong](user%20Guide.md)\n"
+        + "[folder](User%20Guide.md/)\n\n[figure]: <local plot.pdf>\n"
+    )
+    _ = (tmp_path / "local plot.pdf").write_bytes(b"local")
+    tracked = frozenset((Path(page.name), Path(guide.name)))
+    errors = broken_links(tmp_path, [page.name], tracked=tracked)
+    assert len(errors) == 3
+    assert errors[0].startswith("README.md: user%20Guide.md ")
+    assert errors[1:] == (
+        "README.md: User%20Guide.md/ does not exist",
+        "README.md: local%20plot.pdf is not tracked",
+    )
 
 
 def test_broken_links_are_reported(tmp_path_factory: pytest.TempPathFactory) -> None:
