@@ -8,7 +8,7 @@ The fine state space is finite. The generator uses the **column-law** convention
 
 {{eq.generator_rg}}
 
-The aggregation has shape retained-by-fine and the lift has shape fine-by-retained. The retained generator is square on the coarse carrier. The historical source map in docs/variational-synthesis-reproduction-map.md sometimes uses the row-law convention; transposing its generator and aggregation statements gives the present convention. Mixing the conventions without transposes changes the intertwining condition.
+The aggregation has shape retained-by-fine and the lift has shape fine-by-retained. The retained generator is square on the coarse carrier. The historical source map in docs/reproduction/variational-synthesis-reproduction-map.md sometimes uses the row-law convention; transposing its generator and aggregation statements gives the present convention. Mixing the conventions without transposes changes the intertwining condition.
 
 ## Validity of the reduced generator
 
