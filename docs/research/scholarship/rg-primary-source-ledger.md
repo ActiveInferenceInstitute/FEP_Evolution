@@ -37,7 +37,7 @@ Additional original sources sharpen this boundary:
 - **`polchinski1984`**, DOI [10.1016/0550-3213(84)90287-6](https://doi.org/10.1016/0550-3213(84)90287-6): the [publisher-indexed abstract](https://www.sciencedirect.com/science/article/abs/pii/0550321384902876) describes cutoff-dependent effective Lagrangians in a specified scalar-field theory. Full-text retrieval timed out. It supports the field-theoretic comparison, not a claim that the present CTMC performs momentum-shell integration or perturbative renormalization.
 - **`mori1965`**, DOI [10.1143/PTP.33.423](https://doi.org/10.1143/PTP.33.423): the [publisher-indexed abstract](https://academic.oup.com/ptp/article/33/3/423/1925580) describes a generalized Langevin treatment with collective motion and damping. Full derivation was not accessed. The project does not reproduce its transport coefficients or fluctuation–dissipation relation.
 
-Existing `zwanzig1961`, `chorin2000` and `buchholz1994` remain qualified as recorded. The finite block identities are independently derived in `docs/finite-rg-memory-derivation.md`; they are not attributed wholesale to abstract-only sources. Crossref response bytes verify the additions' complete identities and are included in the source manifest.
+Existing `zwanzig1961`, `chorin2000` and `buchholz1994` remain qualified as recorded. The finite block identities are independently derived in `docs/research/methods/finite-rg-memory-derivation.md`; they are not attributed wholesale to abstract-only sources. Crossref response bytes verify the additions' complete identities and are included in the source manifest.
 
 ### Current source and classical comparators
 
