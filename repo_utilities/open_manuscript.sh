@@ -8,7 +8,6 @@ set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 OUTPUT_DIR="$REPO_ROOT/output"
-PDF_DIR="$OUTPUT_DIR/pdf"
 
 # Default version
 VERSION="${1:-pdf}"
@@ -19,7 +18,9 @@ detect_app() {
     
     case "$app_type" in
         "browser")
-            if command -v xdg-open >/dev/null 2>&1; then
+            if [[ "${OSTYPE:-}" == darwin* ]] && command -v open >/dev/null 2>&1; then
+                echo "open"
+            elif command -v xdg-open >/dev/null 2>&1; then
                 echo "xdg-open"
             elif command -v firefox >/dev/null 2>&1; then
                 echo "firefox"
@@ -30,7 +31,9 @@ detect_app() {
             fi
             ;;
         "pdf")
-            if command -v xdg-open >/dev/null 2>&1; then
+            if [[ "${OSTYPE:-}" == darwin* ]] && command -v open >/dev/null 2>&1; then
+                echo "open"
+            elif command -v xdg-open >/dev/null 2>&1; then
                 echo "xdg-open"
             elif command -v evince >/dev/null 2>&1; then
                 echo "evince"
@@ -60,6 +63,9 @@ open_file() {
         "xdg-open")
             xdg-open "$file_path"
             ;;
+        "open")
+            open "$file_path"
+            ;;
         "firefox"|"google-chrome")
             "$app" "$file_path"
             ;;
@@ -80,8 +86,6 @@ find_pdf() {
     fi
     candidates+=(
         "$OUTPUT_DIR/revision/manuscript.pdf"
-        "$OUTPUT_DIR/biology-20261016-final/manuscript.pdf"
-        "$PDF_DIR/project_combined.pdf"
     )
     local candidate
     for candidate in "${candidates[@]}"; do
