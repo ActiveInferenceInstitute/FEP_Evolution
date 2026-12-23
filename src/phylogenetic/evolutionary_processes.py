@@ -11,7 +11,7 @@ from scipy import stats
 from scipy.special import logsumexp
 
 # Both historically documented layouts resolve their own synthesis package.
-if __package__.startswith("src."):
+if __package__ and __package__.startswith("src."):
     from ..synthesis.probability import (
         FloatArray,
         ProbabilityError,

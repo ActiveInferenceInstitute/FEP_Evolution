@@ -14,8 +14,9 @@ check() {
 }
 
 check lake
-check wkhtmltopdf
-check pdflatex
+check pandoc
+check xelatex
+check pdftotext
 
 if [ ${#missing[@]} -gt 0 ]; then
   echo "Some optional tools are missing: ${missing[*]}" >&2
