@@ -34,7 +34,7 @@ fi
 
 echo ""
 echo "🎯 All output directories cleaned!"
-echo "💡 Run the documented build to regenerate artifacts: uv run --frozen --extra integration python -m scripts.reproduce"
+echo "💡 Run the documented build to regenerate artifacts: uv run --frozen --no-sync --extra integration python -m scripts.reproduce"
 echo ""
 echo "📁 Markdown sources remain intact in: $REPO_ROOT/docs/manuscript/sections/"
 echo "🔧 Scripts remain intact in: $REPO_ROOT/scripts/"
