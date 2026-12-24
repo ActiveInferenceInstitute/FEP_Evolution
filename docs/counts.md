@@ -50,7 +50,7 @@ Authored models in total: 14.
 | Ordered manuscript sections | 40 |
 | Manuscript files | 41 |
 | References | 244 |
-| Test files | 128 |
+| Test files | 129 |
 | Synthesis modules | 175 |
 | Scripts | 24 |
 | Configuration files | 20 |
