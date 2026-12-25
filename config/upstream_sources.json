@@ -1,6 +1,6 @@
 {
   "gnn": {
-    "revision": "574a43ed25670d52e1e6c0a8418ab25cb2f47041",
+    "revision": "fe5f9cc0d717e71e3855e0029843da4cc98ef3d4",
     "sha256": {
       "src/gnn/__init__.py": "cb4235c063fa29d7c14416a85ce74d7e297e3bbbb09ee72226b07192fec909fd",
       "src/gnn/extract/__init__.py": "693d9b2afd1a5dac67003b60c6c57bb3e2521a715d26506c8b6027c55d9741d8",
@@ -25,7 +25,7 @@
     "version": "6.0.0",
     "repository": "ActiveInferenceInstitute/Generalized_Notation_Notation",
     "default_branch": "main",
-    "verification_url": "https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/commit/574a43ed25670d52e1e6c0a8418ab25cb2f47041",
+    "verification_url": "https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/commit/fe5f9cc0d717e71e3855e0029843da4cc98ef3d4",
     "verified_at": "2026-12-07T03:58:28.001062+00:00"
   },
   "fep_formal": {
