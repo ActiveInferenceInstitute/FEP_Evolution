@@ -151,22 +151,23 @@ def demonstrate_lande_arnold() -> dict[str, np.ndarray]:
     linear_gradients = lande_arnold_selection_gradient(
         phenotypes, fitness_values, "linear"
     )
-    quadratic_gradients = lande_arnold_selection_gradient(
-        phenotypes, fitness_values, "quadratic"
+    quadratic_beta, gamma = lande_arnold_selection_gradient(
+        phenotypes, fitness_values, "quadratic", return_gamma=True
     )
 
-    # Compute G-matrix
-    G_matrix = compute_g_matrix(phenotypes)
+    covariance = compute_g_matrix(phenotypes)
 
     print(f"  Linear selection gradients: {linear_gradients}")
-    print(f"  Quadratic selection gradients (first 3): {quadratic_gradients[:3]}")
-    print(f"  G-matrix shape: {G_matrix.shape}")
-    print(f"  G-matrix eigenvalues: {np.linalg.eigvals(G_matrix)}")
+    print(f"  Quadratic fit slopes at the origin: {quadratic_beta}")
+    print(f"  Quadratic selection matrix: {gamma}")
+    print(f"  Standardized trait covariance shape: {covariance.shape}")
+    print(f"  Covariance eigenvalues: {np.linalg.eigvalsh(covariance)}")
 
     return {
         "linear_gradients": linear_gradients,
-        "quadratic_gradients": quadratic_gradients,
-        "G_matrix": G_matrix,
+        "quadratic_beta": quadratic_beta,
+        "quadratic_gradients": gamma,
+        "standardized_trait_covariance": covariance,
     }
 
 

@@ -6,6 +6,7 @@ that interact with each other, rather than focusing on conspecific populations.
 
 import warnings
 from collections.abc import Callable
+from typing import Literal, overload
 
 import numpy as np
 
@@ -172,28 +173,42 @@ def inter_kind_competition(
     return competition
 
 
+def _unit_mass(values: np.ndarray, name: str) -> np.ndarray:
+    """Normalize finite nonnegative weights, including unnormalized legacy inputs."""
+    weights = np.asarray(values, dtype=float)
+    if weights.ndim != 1 or not weights.size:
+        raise ValueError(f"{name} must be a nonempty vector")
+    if not np.isfinite(weights).all() or np.any(weights < 0):
+        raise ValueError(f"{name} must be finite and nonnegative")
+    scale = weights.max()
+    if scale == 0:
+        raise ValueError(f"{name} must have positive mass")
+    # Rescaling avoids overflow in the sum of large finite weights.
+    scaled = weights / scale
+    return scaled / scaled.sum()
+
+
 def mutualistic_interaction(
     kind1_phenotype: np.ndarray,
     kind2_phenotype: np.ndarray,
     mutualism_strength: float = 0.3,
 ) -> float:
-    """Compute mutualistic interaction between natural kinds.
+    """Scale a synthetic complementarity score by mutualism_strength.
 
-    Args:
-        kind1_phenotype: Phenotype distribution of first kind
-        kind2_phenotype: Phenotype distribution of second kind
-        mutualism_strength: Strength of mutualistic interaction
-
-    Returns:
-        Mutualism coefficient (positive value)
+    The input weights must use the same ordered categories. Normalize each
+    vector separately and measure total variation (half the L1 distance).
+    Identical distributions score zero and disjoint distributions score the
+    full strength. This is a modeling convention, not an empirical effect.
     """
-    # Mutualism based on complementary phenotypes
-    complementarity = np.abs(np.sum(kind1_phenotype) - np.sum(kind2_phenotype))
-
-    # Higher mutualism when phenotypes are complementary
-    mutualism = mutualism_strength * (1 - complementarity)
-
-    return mutualism
+    first = _unit_mass(kind1_phenotype, "kind1_phenotype")
+    second = _unit_mass(kind2_phenotype, "kind2_phenotype")
+    if first.shape != second.shape:
+        raise ValueError("phenotype vectors must have the same shape")
+    if not np.isfinite(mutualism_strength) or mutualism_strength < 0:
+        raise ValueError("mutualism_strength must be finite and nonnegative")
+    # Rounding can push the half-sum above one even for disjoint supports.
+    distance = np.clip(0.5 * np.abs(first - second).sum(), 0.0, 1.0)
+    return float(mutualism_strength * distance)
 
 
 def compute_biodiversity_index(ecosystem: NaturalKindsEcosystem) -> float:
@@ -517,57 +532,84 @@ def price_equation_decomposition(
     return result
 
 
+@overload
 def lande_arnold_selection_gradient(
-    phenotypes: np.ndarray, fitness_values: np.ndarray, regression_type: str = "linear"
-) -> np.ndarray:
-    """Compute Lande-Arnold selection gradients.
+    phenotypes: np.ndarray,
+    fitness_values: np.ndarray,
+    regression_type: str = "linear",
+    *,
+    return_gamma: Literal[False] = False,
+) -> np.ndarray: ...
 
-    Args:
-        phenotypes: Matrix of phenotypes (n_individuals x n_traits)
-        fitness_values: Vector of fitness values
-        regression_type: Type of regression ('linear' or 'quadratic')
 
-    Returns:
-        Vector of selection gradients (beta coefficients)
+@overload
+def lande_arnold_selection_gradient(
+    phenotypes: np.ndarray,
+    fitness_values: np.ndarray,
+    regression_type: str,
+    *,
+    return_gamma: Literal[True],
+) -> tuple[np.ndarray, np.ndarray]: ...
+
+
+def lande_arnold_selection_gradient(
+    phenotypes: np.ndarray,
+    fitness_values: np.ndarray,
+    regression_type: str = "linear",
+    *,
+    return_gamma: bool = False,
+) -> np.ndarray | tuple[np.ndarray, np.ndarray]:
+    """Regress relative fitness on the supplied trait coordinates with an intercept.
+
+    Rows are observations with equal weight. Fitness must be nonnegative,
+    with positive mean. Traits are neither centered nor standardized here.
+    The design must have full column rank for the gradients to be identified.
+
+    Both modes return the slope vector beta by default. In quadratic mode,
+    set ``return_gamma=True`` to get (beta, gamma) from the joint fit of
+    W / mean(W) = intercept + z @ beta + z @ gamma @ z / 2 plus residual.
+    Thus beta is the slope at the supplied origin, and the symmetric gamma
+    has twice the fitted square coefficients on its diagonal and the fitted
+    cross-product coefficients off the diagonal.
     """
-    if regression_type == "linear":
-        # Linear regression: fitness = alpha + beta * phenotype
-        # Add intercept column
-        X = np.column_stack([np.ones(len(phenotypes)), phenotypes])
-
-        # Solve for coefficients using least squares
-        beta = np.linalg.lstsq(X, fitness_values, rcond=None)[0]
-
-        # Return coefficients excluding intercept
-        return beta[1:]
-
-    elif regression_type == "quadratic":
-        # Quadratic regression including cross terms
-        n_traits = phenotypes.shape[1]
-        n_terms = 1 + n_traits + n_traits * (n_traits + 1) // 2
-
-        X = np.ones((len(phenotypes), n_terms))
-        col_idx = 1
-
-        # Linear terms
-        for i in range(n_traits):
-            X[:, col_idx] = phenotypes[:, i]
-            col_idx += 1
-
-        # Quadratic and cross terms
-        for i in range(n_traits):
-            for j in range(i, n_traits):
-                X[:, col_idx] = phenotypes[:, i] * phenotypes[:, j]
-                col_idx += 1
-
-        # Solve for coefficients
-        gamma = np.linalg.lstsq(X, fitness_values, rcond=None)[0]
-
-        # Return linear gradients (quadratic terms follow)
-        return gamma[1 : n_traits + 1]
-
-    else:
+    if regression_type not in ("linear", "quadratic"):
         raise ValueError("regression_type must be 'linear' or 'quadratic'")
+    quadratic = regression_type == "quadratic"
+    if return_gamma and not quadratic:
+        raise ValueError("return_gamma requires quadratic regression")
+    traits = np.asarray(phenotypes, dtype=float)
+    if traits.ndim == 1:
+        traits = traits[:, None]
+    if traits.ndim != 2 or not traits.size or not np.isfinite(traits).all():
+        raise ValueError("phenotypes must be a nonempty finite trait matrix")
+    n, p = traits.shape
+    mass = _unit_mass(fitness_values, "fitness_values")
+    if mass.size != n:
+        raise ValueError("fitness_values must match the number of observations")
+    relative_fitness = n * mass
+
+    columns = 1 + p + (p * (p + 1) // 2 if quadratic else 0)
+    if n < columns:
+        raise ValueError("too few observations for a full rank design")
+    design = np.ones((n, columns))
+    design[:, 1 : p + 1] = traits
+    pairs = np.triu_indices(p) if quadratic else None
+    if pairs is not None:
+        i, j = pairs
+        with np.errstate(over="ignore"):
+            design[:, p + 1 :] = traits[:, i] * traits[:, j]
+        if not np.isfinite(design[:, p + 1 :]).all():
+            raise ValueError("quadratic trait products must be finite")
+    coefficients, _, rank, _ = np.linalg.lstsq(design, relative_fitness, rcond=None)
+    if rank != columns:
+        raise ValueError("trait design must have full rank")
+    beta = coefficients[1 : p + 1]
+    if pairs is None or not return_gamma:
+        return beta
+
+    upper = np.zeros((p, p))
+    upper[pairs] = coefficients[p + 1 :]
+    return beta, upper + upper.T
 
 
 def compute_g_matrix(phenotypes: np.ndarray, standardize: bool = True) -> np.ndarray:

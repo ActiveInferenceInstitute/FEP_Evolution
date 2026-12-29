@@ -30,8 +30,15 @@ def test_lande_arnold_quadratic_and_gmatrix():
 
     grads_lin = lande_arnold_selection_gradient(phen, fit_vals, "linear")
     grads_quad = lande_arnold_selection_gradient(phen, fit_vals, "quadratic")
+    beta, gamma = lande_arnold_selection_gradient(
+        phen, fit_vals, "quadratic", return_gamma=True
+    )
     assert len(grads_lin) == phen.shape[1]
-    assert len(grads_quad) == phen.shape[1]
+    assert isinstance(grads_quad, np.ndarray)
+    np.testing.assert_array_equal(grads_quad, beta)
+    assert beta.shape == (3,)
+    assert gamma.shape == (3, 3)
+    np.testing.assert_array_equal(gamma, gamma.T)
 
     G = compute_g_matrix(phen, standardize=False)
     assert G.shape == (3, 3)
