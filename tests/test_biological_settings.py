@@ -152,21 +152,71 @@ def test_invalid_scientific_inputs(section: str, field: str, value) -> None:
         BiologicalSettingsConfig.model_validate_json(json.dumps(raw))
 
 
+@pytest.mark.parametrize("occupied", [False, True])
+def test_cli_refuses_existing_destination_before_loading_input(
+    tmp_path: Path, occupied: bool
+) -> None:
+    # Given an existing destination, even an invalid input must not be loaded.
+    sentinel = tmp_path / "biological_settings.json"
+    if occupied:
+        sentinel.write_bytes(b"retained ledger")
+    result = subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "scripts.run_biological_settings",
+            "--output-dir",
+            str(tmp_path),
+            "--config",
+            str(tmp_path / "missing.json"),
+        ],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert result.returncode != 0
+    assert "output directory already exists" in result.stderr
+    assert list(tmp_path.iterdir()) == ([sentinel] if occupied else [])
+    if occupied:
+        assert sentinel.read_bytes() == b"retained ledger"
+
+
 def test_cli_real_exports_and_invalid_flag(tmp_path: Path) -> None:
+    output = tmp_path / "fresh"
     command = [
         sys.executable,
         "-m",
         "scripts.run_biological_settings",
         "--output-dir",
-        str(tmp_path),
+        str(output),
     ]
     result = subprocess.run(command, capture_output=True, text=True, check=True)
     assert "biological_settings.json" in result.stdout
-    ledger = json.loads((tmp_path / "biological_settings.json").read_text())
+    ledger = json.loads((output / "biological_settings.json").read_text())
     assert ledger["synthetic"] is True
-    with np.load(tmp_path / "biological_settings.npz", allow_pickle=False) as arrays:
+    with np.load(output / "biological_settings.npz", allow_pickle=False) as arrays:
         assert arrays["lande_response"].shape == (2,)
         assert np.isfinite(arrays["arithmetic_fitness"]).all()
+    ensemble = json.loads((output / "biological_ensembles.json").read_text())
+    assert ensemble["synthetic"] is True
+    with np.load(output / "biological_ensembles.npz", allow_pickle=False) as arrays:
+        assert arrays["phenology_responses"].shape == (
+            ensemble["config"]["replicates"],
+        )
+        assert np.isfinite(arrays["forager_samples"]).all()
+
+    retained = {path.name: path.read_bytes() for path in output.iterdir()}
+    assert set(retained) == {
+        "biological_settings.json",
+        "biological_settings.npz",
+        "biological_ensembles.json",
+        "biological_ensembles.npz",
+    }
+    repeat = subprocess.run(command, capture_output=True, text=True, check=False)
+    assert repeat.returncode != 0
+    assert "output directory already exists" in repeat.stderr
+    assert {path.name: path.read_bytes() for path in output.iterdir()} == retained
+
     failure = subprocess.run(
         [sys.executable, "-m", "scripts.run_biological_settings", "--unknown"],
         capture_output=True,

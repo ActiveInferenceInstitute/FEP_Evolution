@@ -51,9 +51,14 @@ def test_lande_arnold_and_price_edge_cases():
     fit = 1.0 + 0.2 * phen[:, 0] + np.random.normal(0, 0.01, 20)
 
     beta_lin = lande_arnold_selection_gradient(phen, fit, "linear")
-    beta_quad = lande_arnold_selection_gradient(phen, fit, "quadratic")
+    beta_quad, gamma = lande_arnold_selection_gradient(
+        phen, fit, "quadratic", return_gamma=True
+    )
     assert len(beta_lin) == 2
-    assert len(beta_quad) == 2
+    assert beta_quad.shape == (2,)
+    assert gamma.shape == (2, 2)
+    with pytest.raises(ValueError, match="requires quadratic"):
+        lande_arnold_selection_gradient(phen, fit, "linear", return_gamma=True)
 
     # Price equation with tiny sample
     trait = np.array([0.1, 0.2, 0.3])

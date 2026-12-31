@@ -328,7 +328,7 @@ def create_price_equation_visualization(
             fontsize=9,
         )
 
-    # 3. Selection differential vs gradient
+    # 3. Selection differential
     ax3 = fig.add_subplot(gs[0, 2])
     mean_trait_before = np.mean(trait_values)
     mean_trait_after = mean_trait_before + price_results["selection_component"]
@@ -460,26 +460,27 @@ def create_lande_arnold_visualization(
     # Generate phenotype data
     phenotypes = np.random.normal(0.5, 0.1, (n_individuals, n_traits))
 
-    # Create fitness landscape with known selection gradients
-    true_gradients = np.array(
-        [selection_strength, selection_strength * 0.7, selection_strength * 0.4]
-    )
+    # Put the supplied absolute slopes and fitted gradients on the same scale.
+    slopes = np.zeros(n_traits)
+    slopes[:3] = selection_strength * np.array([1.0, 0.7, 0.4])[:n_traits]
     fitness_values = (
         1.0
-        + np.sum(true_gradients * phenotypes, axis=1)
+        + np.sum(slopes * phenotypes, axis=1)
         + np.random.normal(0, 0.1, n_individuals)
     )
+    true_gradients = slopes / fitness_values.mean()
 
     # Compute selection gradients
     linear_gradients = lande_arnold_selection_gradient(
         phenotypes, fitness_values, "linear"
     )
-    quadratic_gradients = lande_arnold_selection_gradient(
-        phenotypes, fitness_values, "quadratic"
+    center = phenotypes.mean(axis=0)
+    quadratic_beta, gamma = lande_arnold_selection_gradient(
+        phenotypes - center, fitness_values, "quadratic", return_gamma=True
     )
 
-    # Compute G-matrix
-    G_matrix = compute_g_matrix(phenotypes)
+    # Use the same trait units for the sample covariance and the fitted slopes.
+    covariance = compute_g_matrix(phenotypes, standardize=False)
 
     # 1. Phenotype-fitness relationships
     ax1 = fig.add_subplot(gs[0, 0])
@@ -489,7 +490,7 @@ def create_lande_arnold_visualization(
             phenotypes[:, i],
             fitness_values,
             alpha=0.6,
-            c=colors[i],
+            c=colors[i % len(colors)],
             label=f"Trait {i + 1}",
             s=30,
         )
@@ -531,13 +532,13 @@ def create_lande_arnold_visualization(
     ax2.legend()
     ax2.grid(True, alpha=0.3)
 
-    # 3. G-matrix visualization
+    # 3. Sample covariance
     ax3 = fig.add_subplot(gs[0, 2])
-    im = ax3.imshow(G_matrix, cmap="viridis")
+    im = ax3.imshow(covariance, cmap="viridis")
     plt.colorbar(im, ax=ax3, shrink=0.8)
     ax3.set_xlabel("Trait")
     ax3.set_ylabel("Trait")
-    ax3.set_title("Additive Genetic Variance-Covariance (G)")
+    ax3.set_title("Sample trait covariance")
     ax3.grid(False)
 
     # Add text annotations
@@ -546,47 +547,31 @@ def create_lande_arnold_visualization(
             ax3.text(
                 j,
                 i,
-                f"{G_matrix[i, j]:.3f}",
+                f"{covariance[i, j]:.3f}",
                 ha="center",
                 va="center",
                 color="w",
                 fontsize=8,
             )
 
-    # 4. Response to selection
+    # 4. Repeat a fixed illustrative step. The sample supplies no inheritance model.
     ax4 = fig.add_subplot(gs[1, 0])
-    generations = np.arange(11)
-
-    # Predict response to selection
-    beta = linear_gradients  # Selection gradients
-    G = G_matrix  # Genetic variance-covariance
-
-    # Response vector R = G * beta
-    R = np.dot(G, beta)
-
-    # Simulate evolution
-    current_phenotype = np.mean(phenotypes, axis=0)
-    phenotype_trajectory = [current_phenotype.copy()]
-
-    for gen in generations[1:]:
-        new_phenotype = current_phenotype + R
-        phenotype_trajectory.append(new_phenotype.copy())
-        current_phenotype = new_phenotype
-
-    phenotype_trajectory = np.array(phenotype_trajectory)
+    steps = np.arange(11)
+    projection = covariance @ linear_gradients
+    projected_means = center + steps[:, None] * projection
 
     for i in range(n_traits):
         ax4.plot(
-            generations,
-            phenotype_trajectory[:, i],
+            steps,
+            projected_means[:, i],
             linewidth=2,
             marker="o",
             label=f"Trait {i + 1}",
         )
 
-    ax4.set_xlabel("Generation")
-    ax4.set_ylabel("Mean Phenotype")
-    ax4.set_title("Predicted Response to Selection")
+    ax4.set_xlabel("Projection step")
+    ax4.set_ylabel("Projected mean trait")
+    ax4.set_title("Illustrative covariance projection")
     ax4.legend()
     ax4.grid(True, alpha=0.3)
 
@@ -598,27 +583,21 @@ def create_lande_arnold_visualization(
         x2_range = np.linspace(0.3, 0.7, 20)
         X1, X2 = np.meshgrid(x1_range, x2_range)
 
-        # Quadratic fitness surface (for 2 traits, we have 6 coefficients: linear, quadratic, cross)
-        if len(quadratic_gradients) >= 6:
-            fitness_surface = (
-                1.0
-                + quadratic_gradients[0] * X1
-                + quadratic_gradients[1] * X2
-                + quadratic_gradients[3] * X1**2
-                + quadratic_gradients[4] * X1 * X2
-                + quadratic_gradients[5] * X2**2
-            )
-        else:
-            # For 3 traits, we only visualize the first 2
-            fitness_surface = (
-                1.0 + quadratic_gradients[0] * X1 + quadratic_gradients[1] * X2
-            )
+        # Change from the fitted value at the mean, holding other traits fixed.
+        dx, dy = X1 - center[0], X2 - center[1]
+        fitness_surface = (
+            quadratic_beta[0] * dx
+            + quadratic_beta[1] * dy
+            + 0.5 * gamma[0, 0] * dx**2
+            + gamma[0, 1] * dx * dy
+            + 0.5 * gamma[1, 1] * dy**2
+        )
 
         contour = ax5.contourf(X1, X2, fitness_surface, levels=15, cmap="viridis")
         plt.colorbar(contour, ax=ax5, shrink=0.8)
         ax5.set_xlabel("Trait 1")
         ax5.set_ylabel("Trait 2")
-        ax5.set_title("Quadratic Selection Surface")
+        ax5.set_title("Relative fitness change from mean traits")
         ax5.grid(True, alpha=0.3)
 
     # 6. Summary statistics
@@ -632,16 +611,16 @@ def create_lande_arnold_visualization(
     {linear_gradients}
 
     Quadratic Gradients (γ):
-    {quadratic_gradients[:3]}...
+    {np.array2string(gamma, precision=3, prefix="    ")}
 
-    G-matrix Eigenvalues:
-    {np.linalg.eigvals(G_matrix)}
+    Sample covariance eigenvalues:
+    {np.array2string(np.linalg.eigvalsh(covariance), precision=4)}
 
-    Response Vector (R):
-    {R}
+    Covariance projection (P × β):
+    {np.array2string(projection, precision=4)}
 
-    Key Insight:
-    Δz = Gβ (multivariate breeder's equation)
+    P is sample trait covariance.
+    No inheritance model is assumed.
     """
 
     ax6.text(

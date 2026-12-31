@@ -24,6 +24,27 @@ def test_enumeration_is_complete_lexicographic_and_bounded() -> None:
     assert enumerate_counts(2, 3, max_states=6).shape == (6, 3)
 
 
+def test_single_type_needs_only_one_exact_float64_count() -> None:
+    # Given one type, even the largest supported N has just one composition.
+    counts = enumerate_counts(2**53, 1, max_states=1)
+    assert counts.shape == (1, 1)
+    assert counts.dtype == np.float64
+    assert counts.item() == 2**53
+    with pytest.raises(ProbabilityError, match="exact float64"):
+        _ = enumerate_counts(2**53 + 1, 1)
+
+
+def test_large_state_spaces_fail_without_decimal_conversion_or_allocation() -> None:
+    # Given a binomial coefficient with thousands of digits, the row budget
+    # must stop the calculation before building the table or formatting it.
+    with pytest.raises(ProbabilityError, match="exceeds max_states"):
+        _ = enumerate_counts(10_000, 10_000)
+    with pytest.raises(ProbabilityError, match="exceeds max_states"):
+        _ = enumerate_counts(10_000, 10_000, max_states=20_000)
+    with pytest.raises(ProbabilityError, match="addressable"):
+        _ = enumerate_counts(1, 2**40, max_states=2**40)
+
+
 @pytest.mark.parametrize("value", [0, -1, True, 2.5])
 def test_invalid_integer_bounds(value: int) -> None:
     for arguments in [(value, 2, 10), (2, value, 10), (2, 2, value)]:

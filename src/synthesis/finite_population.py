@@ -7,7 +7,7 @@ no Monte Carlo approximation, probability flooring, or row renormalization.
 from dataclasses import dataclass
 from enum import Enum
 from itertools import combinations
-from math import comb
+from sys import maxsize
 
 import numpy as np
 from numpy.typing import ArrayLike
@@ -25,20 +25,35 @@ def _positive_integer(value: int, name: str) -> None:
 def enumerate_counts(
     population_size: int, types: int, *, max_states: int = 1000
 ) -> FloatArray:
-    """List weak compositions of N in lexicographic order, bounded before allocation."""
+    """List weak compositions in lexicographic order, with a row budget.
+
+    Every count through N must be exactly representable in float64. The
+    output has one column per type. For multiple types the row count also
+    bounds the length of the pool that itertools.combinations materializes.
+    """
     _positive_integer(population_size, "population_size")
     _positive_integer(types, "types")
     _positive_integer(max_states, "max_states")
-    size = comb(population_size + types - 1, types - 1)
-    if size > max_states:
-        raise ProbabilityError(
-            f"count state space {size} exceeds max_states={max_states}"
-        )
+    if population_size > 2**53:
+        raise ProbabilityError("population_size exceeds exact float64 count range")
+    if types == 1:
+        # Even combinations(range(N), 0) would materialize N Python integers.
+        return np.array([[population_size]], dtype=np.float64)
+
+    slots = population_size + types - 1
+    # Build binomial(slots, k) only to the smaller symmetric index.
+    # The sequence starts at slots and increases up to that index.
+    size = 1
+    for k in range(1, min(population_size, types - 1) + 1):
+        size = size * (slots - k + 1) // k
+        if size > max_states:
+            raise ProbabilityError("count state space exceeds max_states")
+        if size > maxsize // np.dtype(np.float64).itemsize // types:
+            raise ProbabilityError("count table exceeds addressable float64 storage")
+
     counts: FloatArray = np.empty((size, types), dtype=np.float64)
-    for index, bars in enumerate(
-        combinations(range(population_size + types - 1), types - 1)
-    ):
-        boundaries = (-1, *bars, population_size + types - 1)
+    for index, bars in enumerate(combinations(range(slots), types - 1)):
+        boundaries = (-1, *bars, slots)
         counts[index] = np.diff(boundaries) - 1
     return counts
 

@@ -32,7 +32,7 @@ PYTHONPATH=src uv run --frozen --no-sync python -m scripts.check_manuscript
 
 | Entry point | Selection and output |
 |---|---|
-| `scripts.run_biological_settings` | `--config`, `--ensembles-config`, `--output-dir`; numerical biological references and finite ensembles. |
+| `scripts.run_biological_settings` | `--config`, `--ensembles-config`, and a fresh `--output-dir` for numerical biological references and finite ensembles. Existing directories, including empty ones, are refused. |
 | `scripts.run_ecosystem` | `FEP_ECOSYSTEM_CONFIG`, `FEP_ECOSYSTEM_OUTPUT_DIR`; admitted GNN ecosystem simulation and exact benchmark. |
 | `scripts.run_rg_memory` | `--output-dir` (fresh); declared generator, full forcing/memory, survivor and filtering controls. A failed stage leaves its partial products and a `failure.json` receipt (stage, error type, message, local source hashes) and exits with status 1. |
 | `scripts.audit_gnn_models` | `FEP_GNN_AUDIT_OUTPUT_DIR`; all authored models in a separate native epoch. |
@@ -46,5 +46,23 @@ Use fresh destinations for focused producers. The atlas and synthesis audit veri
 ## Exploratory demonstrators
 
 The remaining scripts (`classical_evolutionary_algorithms.py`, `evolutionary_simulation.py`, `kin_selection_demonstrator.py`, `lande_arnold_demonstrator.py`, `price_equation_demonstrator.py`, `visualization_demonstrator.py`, `generate_research_figures.py`, `generate_all_manuscript_figures.py`, `generate_lean_report.py`) are thin orchestrators over the exploratory compatibility packages and write to the locations that `paths.py` provides. They are not part of the release gate or the source-bound manuscript path; [the assessment](../docs/research/assessment.md) states their interpretation limits.
+
+For these exploratory examples, `mutualistic_interaction` uses total variation
+between normalized category weights as a synthetic complementarity score.
+The Price demonstration reports a selection differential, the covariance of
+relative fitness with a trait. The Lande–Arnold helper fits relative fitness
+with an intercept on the supplied coordinates. Both modes return the slope
+vector by default. In quadratic mode use `return_gamma=True` and unpack
+`beta, gamma` for the slopes at the chosen origin and the symmetric curvature
+matrix. The matrix follows the Hessian convention, with cross-term
+coefficients off the diagonal. Center the coordinates to obtain slopes at
+the sample mean. The helper requires a full-rank design and nonnegative
+fitness with a positive mean.
+
+The illustrative covariance projection multiplies the sample trait
+covariance by the fitted slopes in the same trait units. Repeating that
+fixed step illustrates the projection. Predicting an inherited response
+would require an additive genetic covariance and assumptions about
+inheritance that the synthetic phenotype sample does not supply.
 
 Change [configuration](../config/) rather than writing numerical constants into manuscript prose. Edit [notation.py](../src/synthesis/notation.py) for registered symbols/equations and [references.json](../config/references.json) for qualified citations. [examples](../docs/guides/examples.md) provides focused payloads and their scientific limits. Commands outside this maintained path are not alternative publication or cleanup interfaces.

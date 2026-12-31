@@ -84,9 +84,9 @@ def demonstrate_price_equation_decomposition() -> dict[str, float]:
     return results
 
 
-def demonstrate_selection_gradients() -> dict[str, np.ndarray]:
-    """Demonstrate how selection gradients change evolution."""
-    print("📈 Demonstrating Selection Gradients")
+def demonstrate_selection_differentials() -> dict[str, dict[str, str | float]]:
+    """Report the Price covariance of relative fitness and the trait."""
+    print("📈 Demonstrating Selection Differentials")
 
     from population.natural_kinds import price_equation_decomposition
 
@@ -119,14 +119,14 @@ def demonstrate_selection_gradients() -> dict[str, np.ndarray]:
 
         results[landscape["name"]] = {
             "fitness_landscape": landscape["name"],
-            "selection_gradient": price_results["selection_component"],
+            "selection_differential": price_results["selection_component"],
             "trait_variance": np.var(trait_values),
             "response_to_selection": price_results["selection_component"]
             * 0.7,  # h² = 0.7
         }
 
         print(f"  {landscape['name']}:")
-        print(f"    Selection gradient: {price_results['selection_component']:.6f}")
+        print(f"    Selection differential: {price_results['selection_component']:.6f}")
         print(
             f"    Response to selection: {price_results['selection_component'] * 0.7:.6f}"
         )
@@ -249,8 +249,8 @@ def main() -> None:
         decomposition_results = demonstrate_price_equation_decomposition()
         print()
 
-        # Selection gradients
-        gradient_results = demonstrate_selection_gradients()
+        # Selection differentials
+        differentials = demonstrate_selection_differentials()
         print()
 
         # Response to selection
@@ -292,7 +292,7 @@ def main() -> None:
 
         summary = {
             "decomposition_scenarios": decomposition_results,
-            "selection_gradients": gradient_results,
+            "selection_differentials": differentials,
             "response_to_selection": response_results,
         }
 
