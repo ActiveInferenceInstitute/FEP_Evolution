@@ -1,10 +1,10 @@
 # Optional hosted validation and cold-checkout reproduction
 
-The [local release gate](../reproduction/current-reproduction.md#verify-a-release-candidate) is the release evidence path. The numerical and native GitHub Actions workflows run only when manually dispatched and invoke the same repository-owned `scripts.verify` entry point. Hosted evidence is useful for checking a compatibility matrix or a cold Linux setup. Record hosted execution separately from the local verdict.
+The [local release gate](../reproduction/current-reproduction.md#verify-a-release-candidate) is the release evidence path. The numerical and native GitHub Actions workflows invoke the same repository-owned `scripts.verify` entry point. Hosted evidence is useful for checking a compatibility matrix or a cold Linux setup. Record hosted execution separately from the local verdict.
 
-The workflow definitions use manual dispatch, so hosted jobs draw on the Actions minutes of the account that dispatches them and never start on their own. The workflows cancel a superseded run on the same ref, keep each matrix leg independent, and do not persist the checkout token.
+The full numerical matrix in `.github/workflows/ci.yml` and the native workflow in `.github/workflows/lean-build.yml` run by manual dispatch, so their hosted jobs draw on the Actions minutes of the account that dispatches them. The advisory workflow in `.github/workflows/pr-advisory.yml` runs automatically on pull requests that touch the filtered source, script, test and lock inputs, and reports under distinct `numerical-advisory` check names that are not required. The native workflow also accepts a pull request labeled `ci:lean`; its job is skipped for any other label. The workflows cancel a superseded run on the same ref, keep each matrix leg independent, and do not persist the checkout token. Every `setup-uv` step enables the `uv.lock` dependency cache.
 
-The numerical workflow runs `scripts.verify numerical` for each supported Python minor of its matrix. The native workflow runs `scripts.verify release` with the exact Python patch recorded in `.python-version` and `config/software_sources.json`. The jobs select their installed interpreters through [setup-uv](https://github.com/astral-sh/setup-uv/tree/v10.4.2).
+The full numerical workflow runs `scripts.verify numerical` for each supported Python minor of its matrix. The advisory workflow runs the same numerical entry point on the `3.12` and `3.15` legs only. The native workflow runs `scripts.verify release` with the exact Python patch recorded in `.python-version` and `config/software_sources.json`. The jobs select their installed interpreters through [setup-uv](https://github.com/astral-sh/setup-uv/tree/v10.4.2).
 
 The native job checks out GNN, fep_formal, cognitive, Active_Inference_Ontology and docxology/template at their admitted revisions. The source manifests define their identities. A prepared local run supplies equivalent checkouts through the root variables and uses its admitted renderer and Lean executables.
 
@@ -44,7 +44,7 @@ After installation, every required TeX package or font must resolve inside the n
 
 ## Lean dependency custody
 
-The optional cold Linux workflow also builds the exploratory Lean library, exact Langevin simulator and executable. It materializes the pinned external fep_formal dependencies before the release gate. The downstream runner fresh-compiles the project import closure into a separate output overlay for local and hosted runs.
+The optional cold Linux workflow also builds the exploratory Lean library, exact Langevin simulator and executable. It runs by manual dispatch or for a pull request labeled `ci:lean`. It materializes the pinned external fep_formal dependencies before the release gate. The downstream runner fresh-compiles the project import closure into a separate output overlay for local and hosted runs.
 
 Lake's [manifest and dependency workflow](https://lean-lang.org/doc/reference/latest/Build-Tools-and-Distribution/Lake/) materializes missing dependencies for builds and executable targets using the retained manifest. CI runs `lake exe cache get` and the existing build targets; it does not use `lake update`, which can change dependency resolutions. `SHA256` checks bind the projects' manifests and toolchain files before and after this materialization. The final runner continues to verify external dependency revisions, all theorem reports, the trusted-axiom allowlist and the rejected negative controls.
 

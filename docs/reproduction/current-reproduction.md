@@ -73,7 +73,7 @@ This runs the offline lock check, Ruff lint and formatting, the locked type base
 
 Review `manuscript.pdf` from that release directory at the recorded digest. The older chapter PDFs and `project_combined.pdf` under `output/pdf/` come from the exploratory renderer.
 
-For numerical checks on the active installed interpreter, run `PYTHONPATH=src uv run --frozen --no-sync python -m scripts.verify numerical`. The Python compatibility matrix can be run locally with the same command in each prepared interpreter environment. The GitHub Actions workflows are manual and provide optional evidence for their hosted environments.
+For numerical checks on the active installed interpreter, run `PYTHONPATH=src uv run --frozen --no-sync python -m scripts.verify numerical`. The Python compatibility matrix can be run locally with the same command in each prepared interpreter environment. The full numerical and native GitHub Actions workflows are manual and provide optional evidence for their hosted environments; the path-filtered pull-request advisory workflow reports the numerical entry point under distinct non-required check names.
 
 The lower-level producer and validators remain available for development and artifact inspection.
 

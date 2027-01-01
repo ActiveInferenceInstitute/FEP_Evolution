@@ -1,0 +1,59 @@
+name: Numerical advisory (pull request)
+
+on:
+  pull_request:
+    paths:
+      - 'src/**'
+      - 'scripts/**'
+      - 'tests/**'
+      - 'pyproject.toml'
+      - 'uv.lock'
+      - '.github/workflows/pr-advisory.yml'
+
+permissions:
+  contents: read
+
+# Superseded runs on the same pull request should not queue behind each other.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+# Advisory, non-required pull-request lane. The full dispatch-only matrix stays
+# in ci.yml; the cold Lean build stays in lean-build.yml behind workflow_dispatch
+# or the ci:lean label.
+jobs:
+  numerical-advisory:
+    name: numerical-advisory (${{ matrix.python }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      PYTHONPATH: ${{ github.workspace }}/src
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.12', '3.15']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # actions/checkout@v7.0.1
+        with:
+          repository: ActiveInferenceInstitute/Generalized_Notation_Notation
+          ref: fe5f9cc0d717e71e3855e0029843da4cc98ef3d4
+          path: .upstream/gnn
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # astral-sh/setup-uv@v10.4.2
+        with:
+          python-version: ${{ matrix.python }}
+          version: "0.13.7"
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+      - run: uv sync --frozen --extra integration --group dev --python "${{ matrix.python }}"
+      - name: Run the numerical verification gate
+        run: >-
+          uv run --frozen --no-sync --python "${{ matrix.python }}"
+          python -m scripts.verify numerical
+        env:
+          GNN_ROOT: ${{ github.workspace }}/.upstream/gnn
+          MPLBACKEND: Agg
+          COVERAGE_FILE: ${{ runner.temp }}/fep-evolution-advisory-${{ matrix.python }}.coverage
