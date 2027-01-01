@@ -94,7 +94,10 @@ def test_pull_request_advisory_workflow_is_path_filtered_to_two_legs() -> None:
 def test_hosted_setup_enables_the_uv_lockfile_cache() -> None:
     for name in ("ci.yml", "lean-build.yml", "pr-advisory.yml"):
         text = _workflow(name)
-        assert "          enable-cache: true\n          cache-dependency-glob: uv.lock\n" in text
+        assert (
+            "          enable-cache: true\n          cache-dependency-glob: uv.lock\n"
+            in text
+        )
 
 
 def test_native_cold_checkout_matches_all_five_admitted_source_pins() -> None:
