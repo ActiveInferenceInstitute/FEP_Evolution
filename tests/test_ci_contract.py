@@ -52,12 +52,20 @@ def test_project_workflows_keep_heavy_lanes_off_automatic_triggers() -> None:
     ci = _workflow("ci.yml")
     assert re.findall(r"^on:[^\n]*$", ci, re.MULTILINE) == ["on: workflow_dispatch"]
     lean = _workflow("lean-build.yml")
-    assert (
-        "on:\n  workflow_dispatch:\n"
-        "  # Pull-request qualification is opt-in through the ci:lean label; the job\n"
-        "  # condition below skips the cold Lean build for every other label event.\n"
-        "  pull_request:\n    types: [labeled]\n" in lean
+    expected_lean_header = (
+        "\n".join(
+            [
+                "on:",
+                "  workflow_dispatch:",
+                "  # Pull-request qualification is opt-in through the ci:lean label; the job",
+                "  # condition below skips the cold Lean build for every other label event.",
+                "  pull_request:",
+                "    types: [labeled]",
+            ]
+        )
+        + "\n"
     )
+    assert expected_lean_header in lean
     assert (
         "    if: github.event_name != 'pull_request' || github.event.label.name == 'ci:lean'\n"
         in lean
