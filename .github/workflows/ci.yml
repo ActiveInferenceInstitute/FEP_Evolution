@@ -5,6 +5,8 @@ on: workflow_dispatch
 permissions:
   contents: read
 
+# Dispatch-only full matrix; pull requests use the advisory lane in
+# pr-advisory.yml instead.
 # Superseded manual runs should not queue behind each other.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -34,6 +36,8 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
           version: "0.13.7"
+          enable-cache: true
+          cache-dependency-glob: uv.lock
       - run: uv sync --frozen --extra integration --group dev --python "${{ matrix.python }}"
       - name: Run the numerical verification gate
         run: >-

@@ -48,10 +48,58 @@ def _checkout_routes(text: str) -> dict[str, tuple[str, str]]:
     return routes
 
 
-def test_project_workflows_are_manual_only() -> None:
-    for name in ("ci.yml", "lean-build.yml"):
-        triggers = re.findall(r"^on:[^\n]*$", _workflow(name), re.MULTILINE)
-        assert triggers == ["on: workflow_dispatch"]
+def test_project_workflows_keep_heavy_lanes_off_automatic_triggers() -> None:
+    ci = _workflow("ci.yml")
+    assert re.findall(r"^on:[^\n]*$", ci, re.MULTILINE) == ["on: workflow_dispatch"]
+    lean = _workflow("lean-build.yml")
+    expected_lean_header = """on:
+  workflow_dispatch:
+  # Pull-request qualification is opt-in through the ci:lean label; the job
+  # condition below skips the cold Lean build for every other label event.
+  pull_request:
+    types: [labeled]
+"""
+    assert expected_lean_header in lean
+    assert (
+        "    if: github.event_name != 'pull_request' || github.event.label.name == 'ci:lean'\n"
+        in lean
+    )
+
+
+def test_pull_request_advisory_workflow_is_path_filtered_to_two_legs() -> None:
+    advisory = _workflow("pr-advisory.yml")
+    assert "on:\n  pull_request:\n    paths:\n" in advisory
+    for path in ("src/**", "scripts/**", "tests/**", "pyproject.toml", "uv.lock"):
+        assert f"      - '{path}'\n" in advisory
+    assert "      - '.github/workflows/pr-advisory.yml'\n" in advisory
+    matrix = re.search(r"^        python: \[(.+)\]$", advisory, re.MULTILINE)
+    assert matrix is not None
+    assert re.findall(r"'([0-9]+\.[0-9]+)'", matrix.group(1)) == ["3.12", "3.15"]
+    assert "    name: numerical-advisory (${{ matrix.python }})\n" in advisory
+    assert (
+        'uv sync --frozen --extra integration --group dev --python "${{ matrix.python }}"'
+        in advisory
+    )
+    assert advisory.count("python -m scripts.verify") == 1
+    assert re.search(
+        r'uv run --frozen --no-sync --python "\$\{\{ matrix\.python \}\}"\s+'
+        + r"python -m scripts\.verify numerical$",
+        advisory,
+        re.MULTILINE,
+    )
+    assert "GNN_ROOT: ${{ github.workspace }}/.upstream/gnn" in advisory
+    assert all(
+        command not in advisory for command in ("pytest", "ruff", "basedpyright")
+    )
+
+
+def test_hosted_setup_enables_the_uv_lockfile_cache() -> None:
+    for name in ("ci.yml", "lean-build.yml", "pr-advisory.yml"):
+        text = _workflow(name)
+        assert (
+            "          enable-cache: true\n          cache-dependency-glob: uv.lock\n"
+            in text
+        )
 
 
 def test_native_cold_checkout_matches_all_five_admitted_source_pins() -> None:
@@ -190,7 +238,7 @@ def test_native_tools_are_admitted_before_rendering_without_distro_substitution(
 
 
 def test_hosted_workflows_do_not_persist_tokens_or_cancel_sibling_legs() -> None:
-    for name in ("ci.yml", "lean-build.yml"):
+    for name in ("ci.yml", "lean-build.yml", "pr-advisory.yml"):
         text = _workflow(name)
         checkouts = text.count("uses: actions/checkout@")
         assert checkouts > 0

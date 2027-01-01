@@ -1,6 +1,11 @@
 name: Native formal and manuscript validation
 
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+  # Pull-request qualification is opt-in through the ci:lean label; the job
+  # condition below skips the cold Lean build for every other label event.
+  pull_request:
+    types: [labeled]
 
 permissions:
   contents: read
@@ -12,6 +17,7 @@ concurrency:
 
 jobs:
   native:
+    if: github.event_name != 'pull_request' || github.event.label.name == 'ci:lean'
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     env:
@@ -64,6 +70,8 @@ jobs:
         with:
           python-version: "3.15.2"
           version: "0.13.7"
+          enable-cache: true
+          cache-dependency-glob: uv.lock
       - run: uv sync --frozen --extra integration --group dev
       - name: Freeze Lean dependency manifests
         run: sha256sum actinf_varsynth/lean-toolchain actinf_varsynth/lake-manifest.json .upstream/fep_formal/lean/lean-toolchain .upstream/fep_formal/lean/lake-manifest.json > "$RUNNER_TEMP/lean-manifests.sha256"
